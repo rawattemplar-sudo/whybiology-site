@@ -73,7 +73,8 @@ textarea:focus{outline:3px solid var(--mus)}
 .pyq{border:2px solid var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
 .pyq .y{display:inline-block;font-size:13px;font-weight:800;background:var(--ink);color:#fff6e4;border-radius:7px;padding:1px 8px;margin-right:6px}
 .pyq .y.rel{background:var(--blue)}
-.pyq p{margin:6px 0 0;font-weight:600}
+.pyq p{margin:6px 0 0;font-weight:600;white-space:pre-line}
+.po{margin:8px 0 0;padding-left:28px;list-style:none;counter-reset:o}.po li{counter-increment:o;position:relative;margin:3px 0;font-size:16px}.po li::before{content:'(' counter(o) ')';position:absolute;left:-28px;font-weight:700;color:var(--mute)}
 .pyq details{margin-top:8px}.pyq summary{cursor:pointer;color:var(--red);font-weight:800;font-size:15px}
 .pyq .ans{margin:6px 0 0;padding:8px 10px;background:#eaf4ef;border-radius:9px;font-size:16px}
 .note h3{font-size:17px;margin:12px 0 4px}.note ul{margin:0;padding-left:20px}.note li{margin:2px 0;font-size:16px}
@@ -260,7 +261,11 @@ function render(sec, alts){
   tab('pyq');
   $('result').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 }
-function card(p, rel){ return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span>${p.full ? '' : ''}<p>${esc(p.q)}</p>${p.o ? '<ol type="1">' + p.o.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : ''}<details><summary>Show answer</summary><div class="ans">${esc(p.a)}</div></details></div>`; }
+function card(p, rel){
+  const opts = p.o ? '<ol class="po">' + p.o.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : '';
+  const ans = p.o ? `<b>Answer: (${p.a + 1}) ${esc(p.o[p.a])}</b>${p.w ? '<br>' + esc(p.w) : ''}` : esc(p.a);
+  return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span><p>${esc(p.q)}</p>${opts}<details><summary>Show answer</summary><div class="ans">${ans}</div></details></div>`;
+}
 function tab(p){ document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); document.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + p)); }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.p); });
 $('rAlt').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) render(SECS.find(s => s.id === b.dataset.s), []); });
