@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhyBiology</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Short videos, free notes and 3D tools that explain the why behind NEET Biology.">
+<meta property="og:title" content="WhyBiology">
+<meta property="og:description" content="Short videos, free notes and 3D tools that explain the why behind NEET Biology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly NEET teacher's notebook — bright, calm, confident
+   IDEA: a page from the WhyBiology lab notebook: stickers, highlighter, ink
+   PICTURE: the real 3D pelvis from the Skeleton Board, stuck on the page like a sticker with tape
+   COLOUR and TYPE: paper #f4efe6 + dot grid, ink #232323, crimson, forest green, mustard, blue-purple; Plus Jakarta Sans
+   LAYOUT: sticky header, hero (words + sticker), tool, shorts, notes, follow, footer */
+:root{color-scheme:light;--paper:#f4efe6;--card:#fffdf8;--ink:#232323;--soft:#3b342c;--mute:#6b645a;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--blush:#f3cfc8;--blue:#4a5aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background-color:#efe8dc;background-image:radial-gradient(#ddd4c5 1px,transparent 1.2px);background-size:30px 30px;color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.hl{background:linear-gradient(transparent 58%,var(--mus) 58%,var(--mus) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--soft)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo .q{width:36px;height:36px;border-radius:50%;background:#fff6e4;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--red)}
+.logo .pill{background:var(--ink);border-radius:999px;padding:5px 13px;font-weight:800;font-size:15px;letter-spacing:.02em;color:#fff6e4}.logo .pill i{font-style:normal;color:var(--mus)}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:9px}
+nav a:hover{background:#fbefc4}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:17px;border:2.5px solid var(--ink);border-radius:12px;padding:12px 18px;min-height:48px;background:var(--card);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}.btn.mus{background:var(--mus)}
+.btn:focus-visible,nav a:focus-visible,.short:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.04;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:800}
+.lead{font-size:19px;max-width:34em;margin:0 0 26px;color:var(--soft)}
+section{padding:clamp(44px,7vw,88px) 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;border:2px solid var(--ink);background:var(--blush);border-radius:999px;padding:3px 13px;font-weight:700;font-size:14px;margin-bottom:16px}
+.sticker{position:relative;background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:18px;transform:rotate(1.2deg)}
+.sticker img{display:block;width:100%;height:auto;border-radius:12px}
+.tape{position:absolute;width:110px;height:30px;background:rgba(242,201,76,.75);border:1px solid rgba(35,35,35,.15);top:-16px}
+.tape.l{left:22px;transform:rotate(-8deg)}.tape.r{right:22px;transform:rotate(7deg)}
+.note{position:absolute;left:-14px;bottom:-22px;background:#fff6e4;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;font-size:15px;transform:rotate(-2.5deg);box-shadow:3px 3px 0 var(--ink);max-width:75%}
+.note b{color:var(--red)}
+.band{background:var(--card);border-block:2px solid var(--soft)}
+.tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,48px);align-items:center}
+.frame{border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:var(--paper)}
+.frame img{display:block;width:100%;height:auto}
+ul.ticks{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+ul.ticks li{padding-left:34px;position:relative;font-size:17px}
+ul.ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border:2px solid var(--ink);border-radius:6px;background:var(--mus)}
+ul.ticks li::after{content:"";position:absolute;left:7px;top:6px;width:6px;height:11px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.shorts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:28px}
+.short{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s}
+.short:hover{transform:translate(-2px,-2px)}
+.short svg{width:120px;height:160px;border-radius:12px;border:2px solid var(--ink);display:block}
+.short p{margin:0;color:var(--mute);font-size:15px}
+.short .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.panel{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;padding:26px;box-shadow:5px 5px 0 var(--ink)}
+.panel.green{background:#eaf4ef}.panel.blush{background:#fbeeea}
+.panel p{margin:0 0 18px;color:var(--soft)}
+.handle{font-weight:800;font-size:20px;display:block;margin-bottom:4px}
+footer{padding:34px 0 46px;color:var(--mute);font-size:14px;border-top:2px solid var(--soft)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:860px){.hero,.tool{grid-template-columns:1fr}.sticker{transform:none;margin:10px 6px 28px}.note{position:static;display:inline-block;margin-top:12px;max-width:none;transform:none}nav{display:none}.lead{font-size:17px}}
+@media(max-width:600px){header .btn{padding:8px 12px;font-size:14px;min-height:40px;margin-left:auto}.short{grid-template-columns:96px minmax(0,1fr)}.short svg{width:96px;height:128px}.btn{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.short{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="WhyBiology home"><span class="q">?</span><span class="pill">WHY<i>BIOLOGY</i></span></a>
+    <nav aria-label="Sections"><a href="#tools">3D tool</a><a href="#shorts">Shorts</a><a href="#notes">Free notes</a><a href="#follow">Follow</a></nav>
+    <a class="btn mus" href="skeleton.html">Skeleton Board</a>
+  </div>
+</header>
+
+<main id="top">
+  <section>
+    <div class="wrap hero">
+      <div>
+        <span class="tag">NEET Biology · NCERT Class 11 + 12</span>
+        <h1>Biology makes sense when you know the <span class="hl">why</span>.</h1>
+        <p class="lead">Short videos, free notes and 3D tools that explain why each NCERT line is true, so you understand it instead of mugging it up.</p>
+        <div class="row">
+          <a class="btn red" href="skeleton.html">Open the 3D Skeleton Board →</a>
+          <a class="btn" href="https://www.youtube.com/@whybiology.medico">Watch on YouTube</a>
+        </div>
+      </div>
+      <figure class="sticker" style="margin:0">
+        <span class="tape l"></span><span class="tape r"></span>
+        <img src="pelvis.webp" width="510" height="320" alt="3D pelvis from the Skeleton Board: ilium in yellow, ischium in blue, pubis in red, sacrum in green, each labelled">
+        <figcaption class="note">Ilium + ischium + pubis = <b>one</b> hip bone</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="tools">
+    <div class="wrap tool">
+      <a class="frame" href="skeleton.html" aria-label="Open the Skeleton Board"><img src="board-preview.webp" width="1200" height="675" loading="lazy" alt="Skeleton Board showing the skull coloured by cranial, facial, hyoid and ossicle bones, with the lesson panel and bone counters"></a>
+      <div>
+        <span class="tag">Free 3D tool</span>
+        <h2>The Skeleton Board</h2>
+        <p class="lead" style="margin-bottom:18px">Turn a real 3D skeleton and learn it bone by bone, in NCERT order.</p>
+        <ul class="ticks">
+          <li>Guided lesson: skull (29) and vertebral column (26), with a live count up to 206</li>
+          <li>Search any bone and isolate it, then add more to compare</li>
+          <li>Ilium, ischium and pubis shown as separate parts</li>
+          <li>Works on a classroom projector and on your phone</li>
+        </ul>
+        <a class="btn red" href="skeleton.html">Open the Skeleton Board →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="shorts">
+    <div class="wrap">
+      <span class="tag">YouTube Shorts</span>
+      <h2>One idea. Under a minute.</h2>
+      <p class="lead" style="margin:0">Each Short takes one NCERT topic and shows why it works the way it does.</p>
+      <div class="shorts">
+        <a class="short" href="https://www.youtube.com/shorts/j4NScJoogvM">
+          <svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#fbeeea"/><path d="M8 110 C 30 110 34 60 52 60 S 70 118 88 104 S 104 70 112 72" fill="none" stroke="#c93b3b" stroke-width="5" stroke-linecap="round"/><path d="M8 124 H112" stroke="#232323" stroke-width="2"/><circle cx="52" cy="60" r="9" fill="#f2c94c" stroke="#232323" stroke-width="2.5"/><text x="60" y="34" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#232323">LH surge</text><text x="60" y="146" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="11" fill="#6b645a">day 14</text></svg>
+          <div><h3>Period kyun aata hai?</h3><p>Menstrual cycle: one hormone runs the whole show.</p><span class="go">Watch Short →</span></div>
+        </a>
+        <a class="short" href="https://www.youtube.com/shorts/CR5ncwFHHEs">
+          <svg viewBox="0 0 120 160" aria-hidden="true"><rect width="120" height="160" fill="#eaf4ef"/><circle cx="30" cy="80" r="14" fill="#fffdf8" stroke="#232323" stroke-width="2.5"/><circle cx="30" cy="80" r="4" fill="#c93b3b"/><path d="M48 80 H58" stroke="#232323" stroke-width="2.5"/><g stroke="#232323" stroke-width="2" fill="#f2c94c"><circle cx="74" cy="72" r="7"/><circle cx="86" cy="72" r="7"/><circle cx="74" cy="86" r="7"/><circle cx="86" cy="86" r="7"/><circle cx="80" cy="79" r="6"/></g><text x="60" y="34" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" fill="#232323">1 cell →</text><text x="60" y="140" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="11" fill="#1e6b52">morula</text></svg>
+          <div><h3>Tum kabhi 1 cell the</h3><p>Zygote → morula → blastocyst in 60 seconds.</p><span class="go">Watch Short →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="notes">
+    <div class="wrap cols">
+      <div class="panel green">
+        <span class="tag" style="background:#fff">Free notes</span>
+        <h2>Every Short has 2-page notes</h2>
+        <p>Clean NCERT-based PDFs you can print or save. Free, no sign-up, no "subscribe first".</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1xm9Pg64XUCwSvHk70eTC7Bmh1u7TeMNf">Open the notes folder →</a>
+      </div>
+      <div class="panel blush" id="follow">
+        <span class="tag" style="background:#fff">Follow</span>
+        <h2>Get the next Short first</h2>
+        <p>Follow wherever you scroll.</p>
+        <div class="row">
+          <a class="btn red" href="https://www.youtube.com/@whybiology.medico"><span><span class="handle" style="font-size:16px;margin:0">YouTube</span><small style="font-weight:600">@whybiology.medico</small></span></a>
+          <a class="btn" href="https://www.instagram.com/why_biology/"><span><span class="handle" style="font-size:16px;margin:0">Instagram</span><small style="font-weight:600">@why_biology</small></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 WhyBiology · NEET Biology, with the why.</span>
+    <span>3D skeleton model: <a href="https://github.com/LluisV/Z-Anatomy">Z-Anatomy</a> / BodyParts3D, CC BY-SA 4.0</span>
+  </div>
+</footer>
+</body>
+</html>

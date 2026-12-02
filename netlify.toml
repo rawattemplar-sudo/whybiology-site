@@ -1,0 +1,13 @@
+# Netlify settings for the WhyBiology site (plain static files, no build step)
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/skeleton.json"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

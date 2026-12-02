@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeleton Teaching Board</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Free 3D Skeleton Board: learn the skull and vertebral column bone by bone, and isolate any of the 206 bones.">
+<meta property="og:title" content="WhyBiology">
+<meta property="og:description" content="Free 3D Skeleton Board: learn the skull and vertebral column bone by bone, and isolate any of the 206 bones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: WhyBiology "Premium Lab Notebook" — friendly, bright, readable from the last bench
+   IDEA: a notebook page where the 3D skeleton is an inked sticker you can turn
+   PICTURE: toon-shaded bones with ink outlines; the bone being taught gets the mustard highlighter
+   COLOUR and TYPE: paper #f4efe6 + dot grid, ink #232323, crimson, forest green, mustard, blush, blue-purple; Plus Jakarta Sans
+   LAYOUT: model left (wide), lesson page right, step strip along the foot */
+:root{color-scheme:light;--paper:#f4efe6;--paper2:#fbf7f0;--ink:#232323;--mute:#6b645a;--line:#232323;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--blush:#f3cfc8;--blue:#4a5aa8;
+--c1:#4a5aa8;--c2:#c93b3b;--c3:#1e6b52;--c4:#d9779a;--c5:#f2c94c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background-color:#efe8dc;background-image:radial-gradient(#ddd4c5 1px,transparent 1.2px);background-size:30px 30px;color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 450px;grid-template-rows:minmax(0,1fr) auto;height:100vh}
+#stage{position:relative;grid-row:1;grid-column:1;background:radial-gradient(60% 65% at 50% 48%,rgba(251,247,240,.85),rgba(251,247,240,0) 75%)}
+#stage>canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+body.pen #pen{pointer-events:auto;cursor:crosshair}
+#pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+#pinlbl{position:absolute;z-index:2;pointer-events:none;font-weight:800;font-size:27px;color:var(--ink);background:var(--paper2);border:2.5px solid var(--ink);border-radius:12px;padding:4px 16px;white-space:nowrap;display:none;box-shadow:2px 2px 0 var(--ink)}
+#pinlbl span{background:linear-gradient(transparent 55%,var(--mus) 55%,var(--mus) 92%,transparent 92%)}
+#tip{position:absolute;z-index:4;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;font-weight:700;padding:5px 11px;border-radius:8px;display:none;white-space:nowrap}
+#panel{grid-row:1;grid-column:2;background:var(--paper2);border-left:2.5px solid var(--ink);padding:22px 28px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .q{width:38px;height:38px;border-radius:50%;background:#fff6e4;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--red);line-height:1}
+.brand .pill{background:var(--ink);border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand .pill b{color:#fff6e4}.brand .pill i{font-style:normal;color:var(--mus)}
+.sec{font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;color:var(--ink);background:var(--blush);font-weight:700}
+h1{font-size:46px;line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 58%,var(--mus) 58%,var(--mus) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.side{font-size:19px;color:var(--red);font-weight:800;margin-top:-4px}
+.card{background:#fffdf8;border:2px solid #3b342c;border-radius:14px;padding:13px 16px;box-shadow:2px 2px 0 #3b342c}
+.card b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:3px}
+.card p{margin:0;font-size:18px;font-weight:500}
+.card.neet{background:#eaf4ef}
+.card.neet b{color:var(--green)}
+.legend{display:grid;gap:7px;font-size:17px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend i{width:16px;height:16px;border-radius:5px;flex:none;border:2px solid var(--ink)}
+#count{margin-top:auto;display:grid;gap:10px;border-top:2.5px dashed var(--ink);padding-top:14px}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px;color:var(--mute);font-weight:600}
+.bar{height:14px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.bar div{height:100%;background:var(--red);width:0;transition:width .6s}
+.row.total .bar div{background:var(--mus)}
+.row em{font-style:normal;color:var(--ink);font-weight:800;text-align:right;white-space:nowrap}
+.row.total{font-size:18px;color:var(--ink)}.row.total em{font-size:26px}
+#foot{grid-row:2;grid-column:1/3;display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:2.5px solid var(--ink);background:var(--paper2)}
+#steps{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:thin;padding:4px 6px 8px 2px}
+#steps button{flex:none;font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--mute);border:2px solid #b9b0a2;border-radius:9px;padding:6px 11px;cursor:pointer;min-height:38px}
+#steps button.done{color:var(--ink);border-color:var(--ink)}
+#steps button.on{background:var(--mus);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#steps .div{flex:none;width:2px;background:var(--ink);margin:0 4px}
+.nav{font:inherit;font-size:20px;font-weight:800;background:var(--red);color:#fff;border:2.5px solid var(--ink);border-radius:12px;min-width:56px;min-height:46px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.nav:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.nav:focus-visible,#steps button:focus-visible,.tool:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#tools{position:absolute;left:16px;top:16px;z-index:5;display:flex;gap:7px;flex-wrap:wrap}
+.tool{font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;min-height:38px}
+.tool.on{background:var(--mus)}
+a.tool{text-decoration:none;display:inline-flex;align-items:center}
+.tool kbd{font:inherit;color:var(--mute);margin-left:5px;font-weight:600}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:6;text-align:center;color:var(--mute);font-size:20px;font-weight:600}
+#loading strong{display:block;color:var(--ink);font-size:32px;font-weight:800;margin-bottom:8px}
+#credit{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--mute);z-index:5}
+#credit a{color:var(--blue)}
+#iso{display:none;flex-direction:column;gap:12px}
+body.iso #iso{display:flex}body.iso #body,body.iso #sec,body.iso #count{display:none}
+#qwrap{position:relative;z-index:3}
+#res{position:absolute;left:0;right:0;top:100%;box-shadow:3px 3px 0 #3b342c}
+#q{width:100%;font:inherit;font-size:20px;font-weight:600;padding:12px 14px;border:2px solid #3b342c;border-radius:12px;background:#fffdf8;color:var(--ink)}
+#q:focus{outline:3px solid var(--mus);outline-offset:1px}
+#res{list-style:none;margin:6px 0 0;padding:0;border:2px solid #3b342c;border-radius:12px;background:#fffdf8;overflow:hidden}
+#res:empty{display:none}
+#res li{padding:9px 14px;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#res li small{color:var(--mute);font-size:13px;white-space:nowrap;align-self:center}
+#res li.sel,#res li:hover{background:#fbefc4}
+#isoList{display:flex;flex-wrap:wrap;gap:8px}
+#isoList span{display:inline-flex;align-items:center;gap:8px;border:2px solid #3b342c;border-radius:999px;padding:4px 6px 4px 12px;font-size:16px;font-weight:700;background:#fffdf8}
+#isoList i{width:14px;height:14px;border-radius:50%;border:2px solid #3b342c;flex:none}
+#isoList button{font:inherit;font-size:16px;line-height:1;border:0;background:#efe6d6;border-radius:50%;width:26px;height:26px;cursor:pointer}
+.isoBtns{display:flex;gap:8px;flex-wrap:wrap}
+.isoBtns button{font:inherit;font-size:15px;font-weight:700;border:2px solid #3b342c;border-radius:10px;background:#fffdf8;padding:8px 12px;cursor:pointer;min-height:42px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.ilbl{position:absolute;z-index:2;pointer-events:none;font-weight:700;font-size:18px;background:#fffdf8;border:2px solid #3b342c;border-left-width:8px;border-radius:9px;padding:2px 10px;white-space:nowrap;transform:translate(14px,-50%)}
+/* phone & tablet portrait: model on top, lesson below, steps pinned to the bottom */
+@media(max-width:900px) and (orientation:portrait){
+ #app{display:block;height:auto}body{overflow:auto}
+ #stage{height:56svh;min-height:320px;position:sticky;top:0;z-index:1;background:#f3ede3;border-bottom:2.5px solid var(--ink)}
+ #panel{border-left:0;padding:16px 16px 90px;gap:12px;overflow:visible}
+ #foot{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ h1{font-size:30px}.side{font-size:17px}.card p{font-size:16px}.legend{font-size:15px}
+ .brand{display:none}
+ #tools{left:8px;right:8px;top:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ #tools::-webkit-scrollbar{display:none}
+ .tool{flex:none;font-size:13px;padding:5px 9px;min-height:36px}.tool kbd,#tFs{display:none}
+ #pinlbl{font-size:17px;padding:2px 10px}.ilbl{font-size:13px;padding:1px 7px;border-left-width:6px}
+ #credit{font-size:10px;bottom:4px;right:6px}
+ #q{font-size:17px;padding:10px 12px}
+ .row{grid-template-columns:118px minmax(0,1fr) auto;font-size:14px}.row.total em{font-size:20px}
+ .nav{min-width:46px}
+ #steps button{font-size:13px;padding:5px 9px}
+ #panel .mob-brand{display:flex}
+}
+/* phone landscape: side by side, slimmer panel */
+@media(max-width:950px) and (orientation:landscape){
+ #app{grid-template-columns:minmax(0,1fr) 300px;height:100svh}
+ #panel{padding:12px 14px;gap:10px}h1{font-size:24px}.side{font-size:15px}.card p{font-size:14px}.card{padding:9px 12px}
+ .brand{display:none}.tool{font-size:12px;padding:4px 8px;min-height:32px}.tool kbd,#tFs{display:none}
+ #tools{flex-wrap:nowrap;overflow-x:auto;right:8px;scrollbar-width:none}
+ #count{gap:6px;padding-top:8px}.row{grid-template-columns:96px minmax(0,1fr) auto;font-size:12px}.row.total em{font-size:16px}
+ #foot{padding:5px 8px}.nav{min-height:38px}#steps button{min-height:32px;font-size:12px}
+ #pinlbl{font-size:16px}.ilbl{font-size:12px}#q{font-size:16px;padding:8px 10px}
+}
+body.pen #pen{touch-action:none}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="loading"><div><strong>Loading the skeleton…</strong><span id="lp">0%</span></div></div>
+    <svg id="pins"></svg>
+    <div id="pinlbl"></div>
+    <div id="ilbls"></div>
+    <canvas id="pen"></canvas>
+    <div id="tip"></div>
+    <div id="tools">
+      <a class="tool" id="tHome" href="index.html">← Home</a>
+      <button class="tool" id="tIso">Isolate<kbd>I</kbd></button>
+      <button class="tool" id="tBody">Body: faint<kbd>G</kbd></button>
+      <button class="tool" id="tRot">Rotate<kbd>Space</kbd></button>
+      <button class="tool" id="tPen">Pen<kbd>P</kbd></button>
+      <button class="tool" id="tClr">Clear pen<kbd>C</kbd></button>
+      <button class="tool" id="tLbl">Label: on<kbd>L</kbd></button>
+      <button class="tool" id="tRst">Re-centre<kbd>R</kbd></button>
+      <button class="tool" id="tFs">Full screen<kbd>F</kbd></button>
+    </div>
+    <div id="credit">3D model: <a href="https://github.com/LluisV/Z-Anatomy">Z-Anatomy</a> / BodyParts3D, CC BY-SA 4.0</div>
+  </div>
+  <aside id="panel">
+    <a class="brand" href="index.html" aria-label="WhyBiology home"><span class="q">?</span><span class="pill"><b>WHY</b><i>BIOLOGY</i></span></a>
+    <div id="qwrap"><input id="q" type="search" autocomplete="off" placeholder="Search any bone: femur, ilium, ribs…" aria-label="Search a bone to isolate"><ul id="res"></ul></div>
+    <div class="sec" id="sec"></div>
+    <h1 id="title"><span>Skeletal system</span></h1>
+    <div class="side" id="side"></div>
+    <div id="body"></div>
+    <div id="iso">
+      <div id="isoList"></div>
+      <p class="hint">Enter adds the top match. Double-click (double-tap on a phone) any bone on the model to add it too. Esc goes back to the lesson.</p>
+      <div class="isoBtns"><button id="isoClear">Clear all</button><button id="isoBack">Back to lesson</button></div>
+    </div>
+    <div id="count">
+      <div class="row"><span>Skull</span><div class="bar"><div id="bSk"></div></div><em id="nSk">0 / 29</em></div>
+      <div class="row"><span>Vertebral column</span><div class="bar"><div id="bVc"></div></div><em id="nVc">0 / 26</em></div>
+      <div class="row"><span>Axial skeleton</span><div class="bar"><div id="bAx"></div></div><em id="nAx">0 / 80</em></div>
+      <div class="row total"><span>Whole body</span><div class="bar"><div id="bTo"></div></div><em id="nTo">0 / 206</em></div>
+    </div>
+  </aside>
+  <div id="foot">
+    <button class="nav" id="prev" aria-label="Previous bone">←</button>
+    <div id="steps"></div>
+    <button class="nav" id="next" aria-label="Next bone">→</button>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+{
+const $ = id => document.getElementById(id);
+const LR = b => [b+'l', b+'r'];
+const V = {front:[0,.08,1], back:[0,.15,-1], left:[1,.12,.15], frontL:[.75,.15,.65], below:[.15,-1,.35], top:[.35,1,-.25], backL:[.7,.25,-.7], frontLow:[0,-.35,1]};
+const CERV = ['Vertebra_C3','Vertebra_C4','Vertebra_C5','Vertebra_C6','Vertebra_C7'];
+const THOR = Array.from({length:12},(_, i)=>'Vertebra_T'+(i+1));
+const LUMB = Array.from({length:5},(_, i)=>'Vertebra_L'+(i+1));
+const CRAN = ['Frontal_bone',...LR('Parietal_bone'),...LR('Temporal_bone'),'Occipital_bone','Sphenoid_bone','Ethmoid_bone'];
+const FACE = [...LR('Nasal_bone'),...LR('Maxilla'),...LR('Zygomatic_bone'),...LR('Lacrimal_bone'),...LR('Palatine_bone'),...LR('Inferior_nasal_concha_bone'),'Vomer','Mandible'];
+const OSS = [...LR('Malleus'),...LR('Incus'),...LR('Stapes')];
+const SKULL = [...CRAN,...FACE,'Hyoid_bone',...OSS];
+const SPINE = ['Atlas_(C1)','Axis_(C2)',...CERV,...THOR,...LUMB,'Sacrum','Coccyx'];
+
+// sec: sk = skull, vc = vertebral column. n = bones this step adds to the count.
+const STEPS = [
+ {sec:'sk',sub:'Overview',short:'Skull',title:'The skull: 29 bones',over:true,m:SKULL,view:V.frontL,
+  tint:[[CRAN,'--c1'],[FACE,'--c2'],[['Hyoid_bone'],'--c3'],[OSS,'--c4']],
+  legend:[['--c1','Cranial bones — 8'],['--c2','Facial bones — 14'],['--c3','Hyoid — 1'],['--c4','Ear ossicles — 3 × 2 = 6']],
+  why:'Cranium protects the brain; facial bones build the front of the skull. Hyoid and the ossicles are counted in the skull too.'},
+ {sec:'sk',sub:'Cranial · 8',title:'Frontal bone',m:['Frontal_bone'],n:1,view:V.front,why:'Forms the forehead and the roof of both eye sockets (orbits).'},
+ {sec:'sk',sub:'Cranial · 8',title:'Parietal bones',side:'Paired · 2',m:LR('Parietal_bone'),n:2,view:V.top,why:'Form the roof and upper sides of the cranium. Left and right meet in the midline at the sagittal suture.'},
+ {sec:'sk',sub:'Cranial · 8',title:'Temporal bones',side:'Paired · 2',m:LR('Temporal_bone'),n:2,view:V.left,why:'Sit at the sides, around the ear. The middle and inner ear are housed inside this bone — the ear ossicles live here.',neet:'The mandible joins the temporal bone at the jaw joint (TMJ).'},
+ {sec:'sk',sub:'Cranial · 8',title:'Occipital bone',m:['Occipital_bone'],n:1,view:[0,-.35,-1],why:'Back and base of the skull. The spinal cord leaves the skull through its large hole, the foramen magnum.',neet:'Two occipital condyles articulate with the atlas — mammals have a dicondylic skull.'},
+ {sec:'sk',sub:'Cranial · 8',title:'Sphenoid bone',m:['Sphenoid_bone'],n:1,view:V.left,xray:true,why:'Bat/butterfly-shaped "keystone" of the cranium — it touches every other cranial bone, like the central stone of an arch. Its saddle (sella turcica) holds the pituitary gland.'},
+ {sec:'sk',sub:'Cranial · 8',title:'Ethmoid bone',m:['Ethmoid_bone'],n:1,view:V.front,xray:true,why:'Light, spongy bone between the two orbits; forms the roof of the nasal cavity. Its sieve-like plate lets the smell (olfactory) nerves pass.'},
+ {sec:'sk',sub:'Facial · 14',title:'Nasal bones',side:'Paired · 2',m:LR('Nasal_bone'),n:2,view:V.front,why:'Two small bones forming the bridge of the nose. The rest of the nose is cartilage, so it does not show on a skull.'},
+ {sec:'sk',sub:'Facial · 14',title:'Maxillae',side:'Paired · 2',m:LR('Maxilla'),n:2,view:V.front,why:'Upper jaw. Holds the upper teeth and forms most of the hard palate (roof of the mouth).'},
+ {sec:'sk',sub:'Facial · 14',title:'Zygomatic bones',side:'Paired · 2',m:LR('Zygomatic_bone'),n:2,view:V.frontL,why:'The cheek bones. Form the outer wall of each orbit.'},
+ {sec:'sk',sub:'Facial · 14',title:'Lacrimal bones',side:'Paired · 2',m:LR('Lacrimal_bone'),n:2,view:V.frontL,fit:['Lacrimal_bonel'],why:'Tiny, thin bones on the inner wall of each orbit. Their groove carries the tear (lacrimal) duct to the nose.'},
+ {sec:'sk',sub:'Facial · 14',title:'Palatine bones',side:'Paired · 2',m:LR('Palatine_bone'),n:2,view:V.below,xray:true,why:'L-shaped bones at the back of the hard palate. Maxillae (front) + palatines (back) = complete hard palate.'},
+ {sec:'sk',sub:'Facial · 14',title:'Inferior nasal conchae',side:'Paired · 2',m:LR('Inferior_nasal_concha_bone'),n:2,view:V.front,xray:true,why:'Scroll-shaped bones on the side walls of the nose. Why scrolls? More surface to warm and moisten the air we breathe in.'},
+ {sec:'sk',sub:'Facial · 14',title:'Vomer',side:'Single, unpaired',m:['Vomer'],n:1,view:V.left,xray:true,why:'Thin plough-shaped bone forming the lower part of the nasal septum, dividing the nose into left and right.'},
+ {sec:'sk',sub:'Facial · 14',title:'Mandible',m:['Mandible'],n:1,view:V.frontL,why:'Lower jaw — the largest and strongest facial bone. It is the only movable bone of the skull.',neet:'Only movable skull bone; joins the temporal bone at the TMJ.'},
+ {sec:'sk',sub:'Hyoid · 1',title:'Hyoid bone',side:'Single, U-shaped',m:['Hyoid_bone'],n:1,view:V.frontLow,why:'Sits at the base of the buccal cavity, supporting the tongue. It is counted in the skull.',neet:'Does not articulate with any other bone.'},
+ {sec:'sk',sub:'Ear ossicles · 6',title:'Ear ossicles',side:'3 in each ear × 2 = 6',m:OSS,n:6,view:[1,.1,.05],xray:true,fit:['Malleusl','Incusl','Stapesl'],dist:20,faint:true,only:LR('Temporal_bone'),
+  why:'Malleus (hammer), incus (anvil), stapes (stirrup) — a chain inside the middle ear that carries sound vibrations from the eardrum to the inner ear.',neet:'Stapes is the smallest bone of the human body.'},
+ {sec:'vc',sub:'Overview',short:'Spine',title:'Vertebral column: 26 bones',over:true,m:SPINE,view:[1,.05,.3],
+  tint:[[['Atlas_(C1)','Axis_(C2)',...CERV],'--c1'],[THOR,'--c2'],[LUMB,'--c3'],[['Sacrum'],'--c4'],[['Coccyx'],'--c5']],
+  legend:[['--c1','Cervical — 7'],['--c2','Thoracic — 12'],['--c3','Lumbar — 5'],['--c4','Sacral — 1 (5 fused)'],['--c5','Coccygeal — 1 (4 fused)']],
+  why:'Formula: C7 T12 L5 S1 Co1 = 26. A child has 33 separate vertebrae; 5 sacral fuse into 1 sacrum and 4 coccygeal into 1 coccyx.',neet:'The column protects the spinal cord in its neural canal and supports the head.'},
+ {sec:'vc',sub:'Cervical · 7',title:'Atlas (C1)',m:['Atlas_(C1)'],n:1,view:[0,.75,-.9],why:'Ring-shaped, with no body. Named after Atlas, who held up the world — this bone holds up the skull. Nodding "yes" happens between atlas and occipital condyles.',neet:'The first vertebra (atlas) articulates with the occipital condyles.'},
+ {sec:'vc',sub:'Cervical · 7',title:'Axis (C2)',m:['Axis_(C2)'],n:1,view:V.backL,why:'Has a peg (dens / odontoid process) that sticks up into the atlas. The atlas turns around this peg when you shake your head "no" — a pivot joint.'},
+ {sec:'vc',sub:'Cervical · 7',title:'Cervical C3 – C7',side:'5 vertebrae',m:CERV,n:5,view:V.left,why:'Neck vertebrae — small bodies and a hole in each transverse process for blood vessels.',neet:'Almost all mammals, including humans, have 7 cervical vertebrae.'},
+ {sec:'vc',sub:'Thoracic · 12',title:'Thoracic T1 – T12',side:'12 vertebrae',m:THOR,n:12,view:V.left,why:'Chest vertebrae. One vertebra for each pair of ribs: 12 thoracic vertebrae, 12 pairs of ribs.',neet:'The 12 pairs of ribs articulate dorsally with the thoracic vertebrae.'},
+ {sec:'vc',sub:'Lumbar · 5',title:'Lumbar L1 – L5',side:'5 vertebrae',m:LUMB,n:5,view:V.left,why:'Lower-back vertebrae with the biggest, thickest bodies. Why so big? They carry the weight of the whole upper body.'},
+ {sec:'vc',sub:'Sacral · 1',title:'Sacrum',side:'5 fused → counted as 1',m:['Sacrum'],n:1,view:V.back,why:'Five sacral vertebrae fuse into one triangle. It wedges between the two hip bones and forms the back of the pelvis.'},
+ {sec:'vc',sub:'Coccygeal · 1',title:'Coccyx',side:'4 fused → counted as 1',m:['Coccyx'],n:1,view:V.backL,why:'The tail bone — four tiny vertebrae fused together at the end of the column.'},
+];
+const SECN = {sk:'Skull', vc:'Vertebral column'};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ---------- 3D ----------
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer:coarse)').matches ? 1.5 : 2));
+renderer.setClearColor(0x000000, 0);
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 2000);
+camera.position.set(80, 130, 260);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.target.set(0, 100, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xeadfce, 1.4));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); camera.add(key); key.position.set(2, 3, 4); scene.add(camera);
+
+// toon shading: 4 soft bands, like a cartoon
+const ramp = new THREE.DataTexture(new Uint8Array([165,165,165,255, 205,205,205,255, 235,235,235,255, 255,255,255,255]), 4, 1);
+ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+// ink outline: back faces pushed out along the normal, constant width on screen
+const inkU = {px:{value:0}};
+const INK = new THREE.ShaderMaterial({uniforms:inkU, side:THREE.BackSide,
+  vertexShader:'uniform float px; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vec3 n = normalize(normalMatrix * normal); mv.xyz += n * px * -mv.z; gl_Position = projectionMatrix * mv; }',
+  fragmentShader:'void main(){ gl_FragColor = vec4(0.23,0.20,0.17,1.0); }'});
+const INK_TOP = INK.clone(); INK_TOP.uniforms = inkU; INK_TOP.transparent = true; // drawn after the see-through bones
+
+const meshes = {}; const all = [];
+const BONE = new THREE.Color('#f7ecd6'), GHOST = new THREE.Color('#d2c7b4'), HI = new THREE.Color(css('--mus'));
+let bodyMode = 0; // 0 faint, 1 hidden, 2 solid
+let showLabel = true, idx = 0, lineW = 1.6;
+
+function resize(){ const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); inkU.px.value = lineW * 2 / (r.height * camera.projectionMatrix.elements[5]); const p = $('pen'); p.width = r.width * devicePixelRatio; p.height = r.height * devicePixelRatio; }
+new ResizeObserver(resize).observe(stage);
+
+function look(mesh, kind, color){
+  const m = mesh.material, ol = mesh.userData.ol; m.emissive.setRGB(0, 0, 0); mesh.visible = true; m.transparent = false; m.opacity = 1; m.depthWrite = true; mesh.renderOrder = 0; ol.visible = true;
+  ol.material = INK; ol.renderOrder = -1;
+  if (kind === 'current'){ m.color.copy(HI); m.emissive.copy(HI).multiplyScalar(.06); mesh.renderOrder = 2;
+    if (STEPS[idx].xray){ m.transparent = true; mesh.renderOrder = 10; ol.material = INK_TOP; ol.renderOrder = 9; } }
+  else if (kind === 'tint'){ m.color.set(color); }
+  else if (kind === 'taught'){ m.color.copy(BONE); }
+  else if (kind === 'dim'){ m.color.copy(BONE); m.transparent = true; m.opacity = STEPS[idx].faint ? .05 : .22; m.depthWrite = false; mesh.renderOrder = 1; ol.visible = false; }
+  else if (kind === 'ghost'){
+    if (bodyMode === 1){ mesh.visible = false; return; }
+    if (bodyMode === 2){ m.color.copy(BONE); return; }
+    m.color.copy(GHOST); m.transparent = true; m.opacity = .11; m.depthWrite = false; mesh.renderOrder = 1; ol.visible = false;
+  }
+}
+function taughtSet(upto){ const s = new Set(); STEPS.slice(0, upto).forEach(st => { if (!st.over) st.m.forEach(n => s.add(n)); }); return s; }
+const TEETH = /tooth|incisor|canine|premolar/i;
+
+function paint(){
+  const st = STEPS[idx], cur = new Set(st.m), done = taughtSet(idx);
+  const maxIdx = STEPS.findIndex(s => s.title === 'Maxillae');
+  if (isoOn){ const col = new Map(); iso.forEach(it => it.names.forEach(n => col.set(n, it.color)));
+    for (const mesh of all){ if (col.has(mesh.name)) look(mesh, 'tint', col.get(mesh.name)); else look(mesh, 'ghost'); } return; }
+  const tint = new Map(); (st.tint || []).forEach(([list, v]) => list.forEach(n => tint.set(n, css(v))));
+  for (const mesh of all){
+    const n = mesh.name;
+    if (st.only && !cur.has(n)){ if (st.only.includes(n)){ look(mesh, 'dim'); mesh.material.opacity = .28; } else mesh.visible = false; continue; }
+    if (st.over && tint.has(n)) look(mesh, 'tint', tint.get(n));
+    else if (!st.over && cur.has(n)) look(mesh, 'current');
+    else if (done.has(n) || (TEETH.test(n) && idx > maxIdx)) look(mesh, st.xray ? 'dim' : 'taught');
+    else look(mesh, 'ghost');
+  }
+}
+
+function fitTo(names, dir, instant, minD){
+  const box = new THREE.Box3(); names.forEach(n => meshes[n] && box.expandByObject(meshes[n]));
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length();
+  const dist = Math.max(size * 1.9 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / 2, minD || 7);
+  const to = c.clone().add(new THREE.Vector3(...dir).normalize().multiplyScalar(dist));
+  fly(to, c, instant ? 0 : 1000);
+}
+let anim = null;
+function fly(pos, tgt, ms){
+  const p0 = camera.position.clone(), t0 = controls.target.clone(), s = performance.now();
+  anim = now => { let k = ms ? Math.min(1, (now - s) / ms) : 1; k = k < .5 ? 4*k*k*k : 1 - (-2*k + 2)**3 / 2;
+    camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, tgt, k); if (k >= 1) anim = null; };
+}
+
+// pins: dot on each highlighted bone + label
+const NS = 'http://www.w3.org/2000/svg';
+function pins(){
+  const svg = $('pins'), lbl = $('pinlbl'); svg.innerHTML = '';
+  const il = $('ilbls'); if (!isoOn || !showLabel || anim){ il.innerHTML = ''; il.dataset.k = ''; }
+  else { lbl.style.display = 'none'; isoPins(svg, il); return; }
+  const st = STEPS[idx]; if (!showLabel || st.over || anim || isoOn){ lbl.style.display = 'none'; return; }
+  const r = stage.getBoundingClientRect(); const pts = [];
+  const list = (st.fit || st.m).length <= 2 ? (st.fit || st.m) : null;
+  const groups = list ? list.map(n => [n]) : [st.fit || st.m];
+  for (const g of groups){ const b = new THREE.Box3(); g.forEach(n => meshes[n] && b.expandByObject(meshes[n])); if (b.isEmpty()) continue;
+    const v = b.getCenter(new THREE.Vector3()).project(camera); if (v.z > 1) continue;
+    pts.push([(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]); }
+  if (!pts.length){ lbl.style.display = 'none'; return; }
+  const ax = Math.max(...pts.map(p => p[0])) + 70, ay = Math.min(...pts.map(p => p[1])) - 70;
+  const lx = Math.min(ax, r.width - 300), ly = Math.max(ay, 60);
+  for (const [x, y] of pts){
+    const l = document.createElementNS(NS, 'line'); Object.entries({x1:x, y1:y, x2:lx, y2:ly + 20, stroke:'#232323', 'stroke-width':3}).forEach(([k, v]) => l.setAttribute(k, v)); svg.append(l);
+    const c = document.createElementNS(NS, 'circle'); Object.entries({cx:x, cy:y, r:8, fill:css('--mus'), stroke:'#232323', 'stroke-width':3}).forEach(([k, v]) => c.setAttribute(k, v)); svg.append(c);
+  }
+  lbl.innerHTML = '<span>' + esc(st.title) + '</span>'; lbl.style.display = 'block'; lbl.style.left = lx + 'px'; lbl.style.top = ly + 'px';
+}
+
+function isoPins(svg, il){
+  const r = stage.getBoundingClientRect(), k = iso.map(i => i.label).join('|');
+  if (il.dataset.k !== k){ il.innerHTML = iso.map(i => `<div class="ilbl" style="border-left-color:${i.color}">${esc(i.label)}</div>`).join(''); il.dataset.k = k; }
+  const divs = il.children, P = v => [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height], lab = [];
+  iso.forEach((it, j) => {
+    const parts = it.names.length <= 2 ? it.names.map(n => [n]) : [it.names]; const dots = [];
+    for (const g of parts){ const b = new THREE.Box3(); g.forEach(n => meshes[n] && b.expandByObject(meshes[n])); const v = b.getCenter(new THREE.Vector3()).project(camera); if (v.z < 1) dots.push(P(v)); }
+    const d = divs[j]; if (!d) return; if (!dots.length || iso.length > 12){ d.style.display = 'none'; return; }
+    dots.forEach(([x, y]) => { const c = document.createElementNS(NS, 'circle'); Object.entries({cx:x, cy:y, r:6, fill:it.color, stroke:'#3b342c', 'stroke-width':2.5}).forEach(([a, w]) => c.setAttribute(a, w)); svg.append(c); });
+    const a = dots.reduce((m, p) => p[0] > m[0] ? p : m); lab.push({d, x:a[0], y:a[1], ay:a[1]});
+  });
+  lab.sort((p, q) => p.y - q.y); for (let i = 1; i < lab.length; i++) if (lab[i].y - lab[i - 1].y < 36) lab[i].y = lab[i - 1].y + 36;
+  for (const L of lab){ L.d.style.display = 'block'; L.d.style.left = L.x + 'px'; L.d.style.top = L.y + 'px';
+    if (Math.abs(L.y - L.ay) > 2){ const l = document.createElementNS(NS, 'line'); Object.entries({x1:L.x, y1:L.ay, x2:L.x + 14, y2:L.y, stroke:'#3b342c', 'stroke-width':2}).forEach(([a, w]) => l.setAttribute(a, w)); svg.append(l); } }
+}
+
+// ---------- isolate ----------
+const PAL = ['#f2c94c', '#4a5aa8', '#c93b3b', '#1e6b52', '#d9779a', '#e0893a', '#7b5cc4', '#3aa7a0'];
+let isoOn = false, iso = [], catalog = [], savedBody = 0, sel = 0, hits = [];
+const RENAME = {Bones_of_free_part_of_upper_limb:'Arm and hand bones', Bones_of_free_part_of_lower_limb:'Leg bones (femur, patella, tibia, fibula)', Auditory_ossicles:'Ear ossicles', Bones_of_cranium:'Skull bones (cranium + upper face)', Extracranial_bones_of_head:'Mandible and hyoid', Hip_bone:'Hip bones, both sides (6 parts)'};
+const ALIAS = {Clavicle:'collar bone', Scapula:'shoulder blade', Femur:'thigh bone', Patella:'knee cap kneecap', Sternum:'breast bone', Body_of_sternum:'breast bone sternum', Manubrium_of_sternum:'sternum', Xiphoid_process:'sternum', Mandible:'lower jaw', Maxilla:'upper jaw', Zygomatic_bone:'cheek bone', Coccyx:'tail bone', Ilium:'hip bone coxal innominate pelvis iliac', Ischium:'hip bone coxal innominate pelvis ischial', Pubis:'hip bone coxal innominate pelvis pubic', Humerus:'upper arm', Radius:'forearm', Ulna:'forearm elbow', Tibia:'shin', Fibula:'calf', Calcaneus:'heel', Talus:'ankle', Hyoid_bone:'tongue', Stapes:'ear ossicle stirrup', Incus:'ear ossicle anvil', Malleus:'ear ossicle hammer', 'Atlas_(C1)':'first vertebra c1', 'Axis_(C2)':'second vertebra c2 odontoid dens'};
+function buildCatalog(){
+  const groups = {}, base = n => (/[lr]$/.test(n) && (meshes[n.slice(0, -1) + 'l'] && meshes[n.slice(0, -1) + 'r'])) ? n.slice(0, -1) : n;
+  for (const m of all){ const g = m.userData.group; if (g) (groups[g] = groups[g] || []).push(m.name);
+    const key = (ALIAS[base(m.name)] || '');
+    catalog.push({label:nice(m.name), names:[m.name], key});
+    if (/l$/.test(m.name) && meshes[m.name.slice(0, -1) + 'r']) catalog.push({label:nice(m.name).replace(' (left)', '') + ' (both sides)', names:[m.name, m.name.slice(0, -1) + 'r'], key}); }
+  const pick = re => all.map(m => m.name).filter(n => re.test(n));
+  const extra = {'Carpal bones (wrist)':pick(/^(Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate)_bone[lr]$/), 'Metacarpal bones (palm)':pick(/metacarpal/i),
+    'Phalanges of hand (fingers)':pick(/phalanx.*of_hand/), 'Ribs (all 12 pairs)':pick(/_rib[lr]$/), 'Cranial bones':CRAN, 'Facial bones':FACE, 'Skull (all 29)':SKULL, 'Vertebral column (all 26)':SPINE,
+    'Upper limb (left)':pick(/(Humerus|Radius|Ulna|metacarpal|of_hand|^(Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate)_bone)l$/i), 'Lower limb (left)':pick(/(Femur|Patella|Tibia|Fibula|Calcaneus|Talus|Cuboid_bone|Navicular_bone|cuneiform_bone|metatarsal_bone|of_foot)l$/i)};
+  for (const [label, names] of Object.entries(extra)) if (names.length) catalog.push({label, names, group:true, key:''});
+  for (const [sd, w] of [['l', 'left'], ['r', 'right']]) catalog.push({label:'Hip bone (' + w + ') — ilium + ischium + pubis', names:['Ilium', 'Ischium', 'Pubis'].map(x => x + sd), key:'coxal innominate pelvis', parts:true});
+  catalog.push({label:'Hip bones (both) — ilium + ischium + pubis', names:['Ilium', 'Ischium', 'Pubis'].flatMap(x => [x + 'l', x + 'r']), key:'coxal innominate pelvis', parts:true, both:true});
+  for (const [g, list] of Object.entries(groups)) if (list.length > 1 && !/teeth|cartilage|^Hip_bone$/i.test(g)) catalog.push({label:RENAME[g] || g.replace(/_/g, ' '), names:list, group:true, key:''});
+}
+function search(q){
+  const t = q.toLowerCase().trim().split(/\s+/).filter(Boolean); if (!t.length) return [];
+  return catalog.filter(c => t.every(w => (c.label + ' ' + c.key).toLowerCase().includes(w)))
+    .sort((a, b) => (b.label.toLowerCase().startsWith(t[0]) - a.label.toLowerCase().startsWith(t[0])) || a.label.length - b.label.length).slice(0, 8);
+}
+function showRes(){ hits = search($('q').value); sel = 0;
+  $('res').innerHTML = hits.map((h, i) => `<li data-i="${i}" class="${i ? '' : 'sel'}">${esc(h.label)}<small>${h.group ? h.names.length + ' bones' : h.names.length === 2 ? '2 bones' : ''}</small></li>`).join(''); }
+function isoPanel(){
+  $('title').innerHTML = '<span>Isolate</span>';
+  const n = new Set(iso.flatMap(i => i.names)).size; $('side').textContent = n ? n + (n === 1 ? ' bone on the board' : ' bones on the board') : 'Search a bone to begin';
+  $('isoList').innerHTML = iso.map((it, j) => `<span><i style="background:${it.color}"></i>${esc(it.label)}<button data-j="${j}" aria-label="Remove ${esc(it.label)}">×</button></span>`).join('');
+}
+function isoFit(){ const names = iso.flatMap(i => i.names); if (!names.length) return;
+  const dir = camera.position.clone().sub(controls.target); fitTo(names, [dir.x, dir.y, dir.z], false, 7); }
+function enterIso(){ if (!isoOn){ isoOn = true; document.body.classList.add('iso'); $('tIso').classList.add('on'); savedBody = bodyMode; bodyMode = 1; $('tBody').firstChild.textContent = bodyNames[bodyMode]; paint(); isoPanel(); } }
+function exitIso(){ if (!isoOn) return; isoOn = false; document.body.classList.remove('iso'); $('tIso').classList.remove('on'); bodyMode = savedBody; $('tBody').firstChild.textContent = bodyNames[bodyMode]; go(idx); }
+function addIso(item){
+  if (item.parts){ const P = ['Ilium', 'Ischium', 'Pubis']; P.forEach(x => addIso({label:x + (item.both ? ' (both sides)' : item.label.includes('left') ? ' (left)' : ' (right)'), names:item.names.filter(n => n.startsWith(x))})); return; }
+  enterIso(); const have = new Set(iso.flatMap(i => i.names)); const names = item.names.filter(n => !have.has(n)); if (!names.length) return;
+  iso.push({label:item.label, names, color:PAL[iso.length % PAL.length]}); $('q').value = ''; showRes(); paint(); isoPanel(); isoFit(); }
+$('tIso').onclick = () => { if (isoOn) exitIso(); else { enterIso(); $('q').focus(); } };
+$('q').addEventListener('input', showRes);
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if (!hits.length) return; sel = (sel + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length;
+    [...$('res').children].forEach((li, i) => li.classList.toggle('sel', i === sel)); }
+  else if (e.key === 'Enter'){ e.preventDefault(); if (hits[sel]) addIso(hits[sel]); }
+  else if (e.key === 'Escape'){ $('q').blur(); }
+  e.stopPropagation();
+});
+$('res').addEventListener('click', e => { const li = e.target.closest('li'); if (li) addIso(hits[+li.dataset.i]); });
+$('isoList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; iso.splice(+b.dataset.j, 1); iso.forEach((it, j) => it.color = PAL[j % PAL.length]); paint(); isoPanel(); isoFit(); });
+$('isoClear').onclick = () => { iso = []; paint(); isoPanel(); $('q').focus(); };
+$('isoBack').onclick = exitIso;
+
+// ---------- panel ----------
+function counts(upto){ let sk = 0, vc = 0; STEPS.slice(0, upto + 1).forEach(s => { if (s.n){ if (s.sec === 'sk') sk += s.n; else vc += s.n; } }); return {sk, vc}; }
+function bar(id, nid, v, max){ $(id).style.width = (v / max * 100) + '%'; $(nid).textContent = v + ' / ' + max; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function panel(){
+  const st = STEPS[idx];
+  $('sec').innerHTML = `<span>${SECN[st.sec]}</span><span class="chip">${esc(st.sub)}</span>`;
+  $('title').innerHTML = '<span>' + esc(st.title) + '</span>'; $('side').textContent = st.side || (st.n === 1 ? '1 bone' : '');
+  let h = '';
+  if (st.legend) h += `<div class="legend card">${st.legend.map(([c, t]) => `<span><i style="background:var(${c})"></i>${esc(t)}</span>`).join('')}</div>`;
+  h += `<div class="card"><b>Why it matters</b><p>${esc(st.why)}</p></div>`;
+  if (st.neet) h += `<div class="card neet"><b>NEET point</b><p>${esc(st.neet)}</p></div>`;
+  $('body').innerHTML = h;
+  const c = counts(idx); bar('bSk', 'nSk', c.sk, 29); bar('bVc', 'nVc', c.vc, 26); bar('bAx', 'nAx', c.sk + c.vc, 80); bar('bTo', 'nTo', c.sk + c.vc, 206);
+  document.querySelectorAll('#steps button').forEach((b, i) => { b.className = i === idx ? 'on' : i < idx ? 'done' : ''; });
+  document.querySelector('#steps button.on')?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+}
+$('steps').innerHTML = STEPS.map((s, i) => (i && s.sec !== STEPS[i - 1].sec ? '<span class="div"></span>' : '') + `<button data-i="${i}">${esc(s.short || s.title.replace(/ bones?$| \(.*\)$/, '').replace('Inferior nasal conchae', 'Conchae'))}</button>`).join('');
+$('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+
+function go(i, instant){ if (isoOn){ isoOn = false; document.body.classList.remove('iso'); $('tIso').classList.remove('on'); bodyMode = savedBody; $('tBody').firstChild.textContent = bodyNames[bodyMode]; }
+  idx = Math.max(0, Math.min(STEPS.length - 1, i)); paint(); panel(); const st = STEPS[idx]; fitTo(st.fit || st.m, st.view, instant, st.dist); }
+$('prev').onclick = () => go(idx - 1); $('next').onclick = () => go(idx + 1);
+
+// ---------- tools ----------
+const bodyNames = ['Body: faint', 'Body: hidden', 'Body: solid'];
+function toggleBody(){ bodyMode = (bodyMode + 1) % 3; $('tBody').firstChild.textContent = bodyNames[bodyMode]; paint(); }
+function toggleRot(){ controls.autoRotate = !controls.autoRotate; controls.autoRotateSpeed = 1.2; $('tRot').classList.toggle('on', controls.autoRotate); }
+function togglePen(){ document.body.classList.toggle('pen'); $('tPen').classList.toggle('on'); }
+const pctx = $('pen').getContext('2d');
+function clearPen(){ pctx.clearRect(0, 0, $('pen').width, $('pen').height); }
+function toggleLbl(){ showLabel = !showLabel; $('tLbl').firstChild.textContent = showLabel ? 'Label: on' : 'Label: off'; }
+function fs(){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} }
+$('tBody').onclick = toggleBody; $('tRot').onclick = toggleRot; $('tPen').onclick = togglePen; $('tClr').onclick = clearPen; $('tLbl').onclick = toggleLbl; $('tRst').onclick = () => go(idx); $('tFs').onclick = fs;
+let drawing = false;
+$('pen').addEventListener('pointerdown', e => { drawing = true; pctx.beginPath(); const d = devicePixelRatio; pctx.moveTo(e.offsetX * d, e.offsetY * d); });
+$('pen').addEventListener('pointermove', e => { if (!drawing) return; const d = devicePixelRatio; pctx.lineTo(e.offsetX * d, e.offsetY * d); pctx.strokeStyle = '#c93b3b'; pctx.lineWidth = 5 * d; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.stroke(); });
+addEventListener('pointerup', () => drawing = false);
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowright' || k === 'pagedown'){ e.preventDefault(); go(idx + 1); }
+  else if (k === 'arrowleft' || k === 'pageup'){ e.preventDefault(); go(idx - 1); }
+  else if (k === ' '){ e.preventDefault(); toggleRot(); }
+  else if (k === 'g') toggleBody(); else if (k === 'p') togglePen(); else if (k === 'c') clearPen();
+  else if (k === 'l') toggleLbl(); else if (k === 'r') go(idx); else if (k === 'f') fs();
+  else if (k === 'i'){ e.preventDefault(); enterIso(); $('q').focus(); }
+  else if (k === 'escape') exitIso();
+  else if (k === 'home') go(0); else if (k === 'end') go(STEPS.length - 1);
+});
+
+// hover/click any bone → name
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+const nice = n => { const sideL = /l$/.test(n) && meshes[n.slice(0, -1) + 'r'], sideR = /r$/.test(n) && meshes[n.slice(0, -1) + 'l'];
+  let b = (sideL || sideR) ? n.slice(0, -1) : n; b = b.replace(/_/g, ' ').replace(/^Vertebra /, 'Vertebra ');
+  return b + (sideL ? ' (left)' : sideR ? ' (right)' : ''); };
+renderer.domElement.addEventListener('pointermove', e => {
+  const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(all.filter(m => m.visible && (!m.material.transparent || m.material.opacity > .1)), false)[0];
+  const tip = $('tip'); if (hit){ tip.textContent = nice(hit.object.name); tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; } else tip.style.display = 'none';
+});
+// touch: single tap shows the bone's name, double tap isolates it
+let lastTap = 0, lastXY = [0, 0], downXY = [0, 0];
+renderer.domElement.addEventListener('pointerdown', e => { downXY = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (e.pointerType === 'mouse' || Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10) return;
+  const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(all.filter(m => m.visible && (!m.material.transparent || m.material.opacity > .1)), false)[0];
+  const now = performance.now(), dbl = now - lastTap < 350 && Math.hypot(e.clientX - lastXY[0], e.clientY - lastXY[1]) < 30;
+  lastTap = dbl ? 0 : now; lastXY = [e.clientX, e.clientY];
+  const tip = $('tip');
+  if (!hit){ tip.style.display = 'none'; return; }
+  if (dbl){ tip.style.display = 'none'; addIso({label:nice(hit.object.name), names:[hit.object.name]}); return; }
+  tip.textContent = nice(hit.object.name); tip.style.display = 'block'; tip.style.left = Math.min(e.clientX - r.left + 10, r.width - 180) + 'px'; tip.style.top = (e.clientY - r.top - 40) + 'px';
+  clearTimeout(tip._t); tip._t = setTimeout(() => tip.style.display = 'none', 1800);
+});
+renderer.domElement.addEventListener('dblclick', e => {
+  const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(all.filter(m => m.visible), false)[0];
+  if (hit) addIso({label:nice(hit.object.name), names:[hit.object.name]});
+});
+renderer.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
+
+// ---------- load ----------
+// The model is a glTF JSON with its binary inside as base64. Decode it here and hand
+// the loader one GLB buffer, so nothing is fetched from a data: URL (the page blocks that).
+function toGLB(j){
+  const b64 = j.buffers[0].uri.split(',')[1]; const raw = atob(b64); const bin = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+  delete j.buffers[0].uri;
+  let js = new TextEncoder().encode(JSON.stringify(j)); const jp = (4 - js.length % 4) % 4, bp = (4 - bin.length % 4) % 4;
+  const total = 12 + 8 + js.length + jp + 8 + bin.length + bp; const out = new ArrayBuffer(total); const dv = new DataView(out); const u8 = new Uint8Array(out);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true);
+  dv.setUint32(12, js.length + jp, true); dv.setUint32(16, 0x4E4F534A, true); u8.set(js, 20); u8.fill(0x20, 20 + js.length, 20 + js.length + jp);
+  const o = 20 + js.length + jp; dv.setUint32(o, bin.length + bp, true); dv.setUint32(o + 4, 0x004E4942, true); u8.set(bin, o + 8);
+  return out;
+}
+async function load(){
+  try {
+    const res = await fetch('skeleton.json'); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = +res.headers.get('content-length') || 6900000; const rd = res.body.getReader(); const parts = []; let got = 0;
+    for (;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; $('lp').textContent = Math.min(99, Math.round(got / total * 100)) + '%'; }
+    const txt = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    $('lp').textContent = 'Preparing bones…';
+    new GLTFLoader().parse(toGLB(JSON.parse(txt)), '', g => {
+      const found = []; g.scene.traverse(o => { if (o.isMesh) found.push(o); });
+      found.forEach(o => {
+        o.material = new THREE.MeshToonMaterial({color:BONE, gradientMap:ramp});
+        const ol = new THREE.Mesh(o.geometry, INK); ol.renderOrder = -1; o.add(ol); o.userData.ol = ol;
+        meshes[o.name] = o; all.push(o); });
+      scene.add(g.scene); g.scene.updateMatrixWorld(true); buildCatalog(); $('loading').remove(); resize(); go(0, true);
+    }, e => fail(e));
+  } catch (e) { fail(e); }
+}
+function fail(e){ $('lp').textContent = 'Could not load the 3D model (' + (e && e.message || e) + '). Reload the page to try again.'; }
+load();
+
+renderer.setAnimationLoop(now => { if (anim) anim(now); controls.update(); renderer.render(scene, camera); pins(); });
+controls.addEventListener('start', () => { anim = null; });
+}
+</script>
+</body>
+</html>
