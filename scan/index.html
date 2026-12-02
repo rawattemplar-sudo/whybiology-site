@@ -145,7 +145,7 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:2px solid
         </div>
         <div class="tabs" role="tablist">
           <button role="tab" aria-selected="true" data-p="pyq">PYQs</button>
-          <button role="tab" aria-selected="false" data-p="note">One-page note</button>
+          <button role="tab" aria-selected="false" data-p="note">Notes</button>
           <button role="tab" aria-selected="false" data-p="quiz">Quiz</button>
         </div>
         <div class="pane on" id="p-pyq"></div>
@@ -251,10 +251,16 @@ function render(sec, alts){
   }
   h += `<p class="small">Chapter weightage: ${esc(ch.perPaper)}. Based on ${esc(DATA.papers)}.</p>`;
   $('p-pyq').innerHTML = h;
-  // note
-  $('p-note').innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="font-size:21px">${esc(ch.name)}: one-page note</h2><button class="btn sm" id="printBtn">Print / save PDF</button></div><p class="small"><span class="star">★</span> = asked in NEET. Highlighted = the part you scanned.</p><div class="note">` +
-    ch.note.map(n => `<div class="${n.s === sec.id ? 'me' : ''}"><h3>${esc(n.h)}</h3><ul>${n.pts.map(p => `<li>${esc(p).replace(/★/g, '<span class="star">★</span>')}</li>`).join('')}</ul></div>`).join('') + '</div>';
-  $('printBtn').onclick = () => { tab('note'); window.print(); };
+  // notes: the scanned section's hand-drawn card + full notes + PDF download
+  const pages = {breathing: 2, bodyfluids: 3, locomotion: 2}[ch.id] || 2;
+  $('p-note').innerHTML = `<h2 style="font-size:21px">${esc(ch.name)}: notes</h2>
+    <p class="small" style="margin:2px 0 10px">The part you scanned, explained with a diagram. ★ = asked in NEET.</p>
+    <iframe id="noteFrame" title="Notes for ${esc(sec.title)}" src="notes/${ch.id}.html?only=${encodeURIComponent(sec.id)}" style="width:100%;height:520px;border:0;display:block" loading="lazy"></iframe>
+    <div class="row" style="margin-top:12px">
+      <a class="btn red" href="notes/${ch.id}.pdf" download>Download notes PDF</a>
+      <a class="btn sm" href="notes/${ch.id}.html#${encodeURIComponent(sec.id)}">Open full chapter notes</a>
+    </div>
+    <p class="small" style="margin-top:8px">Full chapter · ${pages} A4 pages · hand-drawn diagrams for every NCERT section · free, no sign-up.</p>`;
   // quiz: this section first, then the rest of the chapter
   const qs = [...ch.quiz.filter(q => q.s === sec.id), ...ch.quiz.filter(q => q.s !== sec.id)].slice(0, 5);
   $('p-quiz').innerHTML = `<h2 style="font-size:21px">Quick quiz · 5 questions</h2>` + qs.map((q, i) => `<div class="qq" data-a="${q.a}"><p>${i + 1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="why">${esc(q.w)}</div></div>`).join('') + '<div class="score" id="score"></div>';
@@ -294,6 +300,7 @@ addEventListener('paste', e => { if (e.target === $('txt')) return; const it = [
 $('goTxt').addEventListener('click', () => { const t = $('txt').value.trim(); if (t) show(t, false); });
 $('txt').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('goTxt').click(); });
 
+addEventListener('message', e => { const f = $('noteFrame'); if (f && e.data && e.data.nh && e.source === f.contentWindow) f.style.height = e.data.nh + 'px'; });
 fetch('data.json').then(r => r.json()).then(d => {
   DATA = d; d.chapters.forEach(ch => ch.sections.forEach(s => { s.ch = ch; SECS.push(s); }));
   $('chSel').innerHTML += d.chapters.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
