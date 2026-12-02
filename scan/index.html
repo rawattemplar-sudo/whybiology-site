@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PYQ Scanner · WhyBiology</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="description" content="Snap any NCERT paragraph or diagram and see the NEET PYQs asked from it, a one-page note and a quick quiz. Free.">
+<meta property="og:title" content="PYQ Scanner · WhyBiology">
+<meta property="og:description" content="Is this NCERT line important? Snap it and see the NEET PYQs asked from it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a study buddy — calm, quick, honest about what was found
+   IDEA: a notebook page you drop a cutting onto; the answer is stamped next to it
+   PICTURE: the drop zone itself, then the matched NCERT section with an importance meter
+   COLOUR and TYPE: WhyBiology notebook — paper, ink, mustard highlighter, crimson, forest green; Plus Jakarta Sans
+   LAYOUT: header, tool (drop zone | result), tabs: PYQs / one-page note / quiz */
+:root{color-scheme:light;--paper:#f4efe6;--card:#fffdf8;--ink:#232323;--soft:#3b342c;--mute:#6b645a;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--blush:#f3cfc8;--blue:#4a5aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background-color:#efe8dc;background-image:radial-gradient(#ddd4c5 1px,transparent 1.2px);background-size:30px 30px;color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.hl{background:linear-gradient(transparent 58%,var(--mus) 58%,var(--mus) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--soft)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo .q{width:34px;height:34px;border-radius:50%;background:#fff6e4;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:21px;color:var(--red)}
+.logo .pill{background:var(--ink);border-radius:999px;padding:5px 13px;font-weight:800;font-size:15px;color:#fff6e4}.logo .pill i{font-style:normal;color:var(--mus)}
+header nav{margin-left:auto;display:flex;gap:4px}header nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:9px}header nav a:hover{background:#fbefc4}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;margin:0 0 4px;font-weight:800}
+.lead{font-size:18px;color:var(--soft);margin:0 0 6px;max-width:40em}
+.tag{display:inline-block;border:2px solid var(--ink);background:var(--blush);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.top{padding:34px 0 18px}
+.tool{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;padding-bottom:60px}
+.box{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:20px}
+#drop{display:grid;place-items:center;text-align:center;gap:10px;min-height:300px;border:3px dashed #b9ad98;border-radius:14px;background:#fbf7ef;padding:22px;cursor:pointer;transition:background .15s,border-color .15s}
+#drop.over{background:#fbefc4;border-color:var(--ink)}
+#drop img{max-width:100%;max-height:260px;border-radius:10px;border:2px solid var(--ink)}
+#drop b{font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:inherit;font-weight:800;font-size:17px;border:2.5px solid var(--ink);border-radius:12px;padding:11px 18px;min-height:48px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}.btn.mus{background:var(--mus)}.btn.sm{font-size:14px;padding:6px 12px;min-height:38px;box-shadow:2px 2px 0 var(--ink)}
+.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:var(--mute);font-size:14px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:2px;background:#ddd2c0}
+textarea{width:100%;min-height:86px;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--soft);border-radius:12px;background:#fff;resize:vertical}
+textarea:focus{outline:3px solid var(--mus)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cover{margin-top:14px;font-size:14px;color:var(--mute)}.cover b{color:var(--ink)}
+#prog{display:none;margin-top:14px}#prog.on{display:block}
+.bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.bar div{height:100%;width:0;background:var(--mus);transition:width .3s}
+/* result */
+#empty{display:grid;gap:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:var(--mus);display:grid;place-items:center;font-weight:800}
+#result{display:none;scroll-margin-top:80px}#result.on{display:block}
+.match{display:grid;gap:8px}
+.where{font-size:14px;color:var(--mute);font-weight:700}
+.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;padding:12px 14px;border-radius:12px;border:2px solid var(--ink)}
+.meter.hi{background:#fde8e3}.meter.mid{background:#fbf1cf}.meter.lo{background:#eef0f7}
+.dots{display:flex;gap:5px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:#fff}.dots i.on{background:var(--red)}
+.meter strong{font-size:19px}
+.alt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--soft);border-radius:999px;background:#fff;padding:5px 12px;cursor:pointer;min-height:36px}
+.chip:hover{background:#fbefc4}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;border-bottom:2.5px solid var(--ink)}
+.tabs button{font:inherit;font-weight:800;font-size:16px;border:2.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:#efe6d6;padding:9px 14px;cursor:pointer;margin-bottom:-2.5px;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--card)}
+.pane{display:none}.pane.on{display:block}
+.pyq{border:2px solid var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.pyq .y{display:inline-block;font-size:13px;font-weight:800;background:var(--ink);color:#fff6e4;border-radius:7px;padding:1px 8px;margin-right:6px}
+.pyq .y.rel{background:var(--blue)}
+.pyq p{margin:6px 0 0;font-weight:600}
+.pyq details{margin-top:8px}.pyq summary{cursor:pointer;color:var(--red);font-weight:800;font-size:15px}
+.pyq .ans{margin:6px 0 0;padding:8px 10px;background:#eaf4ef;border-radius:9px;font-size:16px}
+.note h3{font-size:17px;margin:12px 0 4px}.note ul{margin:0;padding-left:20px}.note li{margin:2px 0;font-size:16px}
+.note .me{background:#fbefc4;border-radius:10px;padding:4px 10px 8px;margin:6px -10px}
+.star{color:var(--red);font-weight:800}
+.qq{border:2px solid var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.qq p{margin:0 0 8px;font-weight:700}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:16px;text-align:left;border:2px solid #cfc4b1;border-radius:10px;background:#fbf7ef;padding:8px 12px;cursor:pointer;min-height:44px}
+.opt.right{background:#d8eee3;border-color:var(--green)}.opt.wrong{background:#f7d9d4;border-color:var(--red)}
+.why{display:none;margin-top:8px;font-size:15px;color:var(--soft)}.why.on{display:block}
+.score{font-weight:800;font-size:18px;margin-top:6px}
+.read{margin-top:14px}.read summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mute)}.read pre{white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace;background:#f4efe6;border-radius:10px;padding:10px;max-height:180px;overflow:auto}
+.pick{margin-top:12px}.pick select{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--soft);border-radius:10px;background:#fff;min-height:44px;max-width:100%}
+.secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:2px solid var(--soft)}
+@media(max-width:900px){.tool{grid-template-columns:1fr}#drop{min-height:220px}header nav{display:none}}
+@media print{header,.tool>.box:first-child,.tabs,footer,.alt,.read,.pick,#printBtn{display:none!important}body{background:#fff}.box{box-shadow:none;border:0}.pane{display:none!important}.pane.note-p{display:block!important}}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../" aria-label="WhyBiology home"><span class="q">?</span><span class="pill">WHY<i>BIOLOGY</i></span></a>
+  <nav><a href="../">Home</a><a href="../skeleton">Skeleton Board</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="top">
+    <span class="tag">New · PYQ Scanner</span>
+    <h1>Is this NCERT line <span class="hl">important</span>?</h1>
+    <p class="lead">Snap any NCERT paragraph or diagram. See the NEET questions asked from it, a one-page note and a quick quiz.</p>
+  </div>
+
+  <div class="tool">
+    <div class="box">
+      <input id="file" type="file" accept="image/*" hidden>
+      <div id="drop" tabindex="0" role="button" aria-label="Upload or take a photo of an NCERT page">
+        <div id="dropInner">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="40" rx="8" fill="#fff6e4" stroke="#232323" stroke-width="3"/><circle cx="32" cy="34" r="11" fill="#f2c94c" stroke="#232323" stroke-width="3"/><rect x="20" y="8" width="18" height="9" rx="3" fill="#232323"/></svg>
+          <div><b>Upload or snap an NCERT page</b></div>
+          <div class="small">Screenshot, photo or diagram · or paste with Ctrl + V</div>
+        </div>
+      </div>
+      <div id="prog"><div class="small" id="progTxt" style="margin-bottom:6px">Reading your screenshot…</div><div class="bar"><div id="progBar"></div></div></div>
+      <div class="or">or type / paste a line</div>
+      <textarea id="txt" placeholder="e.g. The partial pressure of oxygen in alveoli is 104 mm Hg…"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn mus sm" id="goTxt">Find PYQs</button><span class="small">Your image never leaves your phone.</span></div>
+      <p class="cover">Now covering: <b>Breathing and Exchange of Gases · Body Fluids and Circulation · Locomotion and Movement</b>. More chapters coming.</p>
+    </div>
+
+    <div class="box" aria-live="polite">
+      <div id="empty">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Snap or upload a paragraph or diagram from your NCERT.</li>
+          <li>We find the exact NCERT section it comes from.</li>
+          <li>See every NEET PYQ asked from it, then revise and test yourself.</li>
+        </ol>
+        <div class="pick"><label class="small" for="chSel">No screenshot? Pick a chapter:</label><br><select id="chSel"><option value="">Choose a chapter…</option></select><div class="secs" id="secList"></div></div>
+      </div>
+      <div id="result">
+        <div class="match">
+          <div class="where" id="rWhere"></div>
+          <h2 id="rTitle"></h2>
+          <div class="meter" id="rMeter"></div>
+          <div class="alt" id="rAlt"></div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-p="pyq">PYQs</button>
+          <button role="tab" aria-selected="false" data-p="note">One-page note</button>
+          <button role="tab" aria-selected="false" data-p="quiz">Quiz</button>
+        </div>
+        <div class="pane on" id="p-pyq"></div>
+        <div class="pane note-p" id="p-note"></div>
+        <div class="pane" id="p-quiz"></div>
+        <details class="read"><summary>What we read from your screenshot</summary><pre id="rRead"></pre></details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">PYQs: NEET papers 2017–2026 (NTA), mapped by WhyBiology. NCERT text is not stored here — the scanner only matches key terms to NCERT sections. Notes and quiz questions are WhyBiology's own.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA = null, SECS = [], worker = null, lastRead = '';
+
+// ---------- matching ----------
+const norm = t => ' ' + t.toLowerCase().replace(/[‐-―−]/g, '-').replace(/[^a-z0-9+\-./ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+function lev1(a, b){ // true if edit distance <= 1
+  if (a === b) return true; const la = a.length, lb = b.length; if (Math.abs(la - lb) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < la && j < lb){ if (a[i] === b[j]){ i++; j++; continue; } if (++e > 1) return false; if (la > lb) i++; else if (lb > la) j++; else { i++; j++; } }
+  return e + (la - i) + (lb - j) <= 1;
+}
+function prep(){
+  const df = {};
+  for (const s of SECS){ s.terms = [...new Set([...s.kw, ...s.title.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 5)])].map(k => norm(k).trim()); s.terms.forEach(k => df[k] = (df[k] || 0) + 1); }
+  for (const s of SECS) s.w = s.terms.map(k => Math.log(1 + SECS.length / df[k]) * Math.sqrt(k.split(' ').length));
+}
+function match(text){
+  const T = norm(text), toks = [...new Set(T.trim().split(' ').filter(w => w.length >= 7))];
+  const res = SECS.map(s => {
+    let sc = 0, hits = [];
+    s.terms.forEach((k, i) => {
+      let ok = T.includes(' ' + k + ' ') || (k.length > 4 && T.includes(' ' + k)) ;
+      if (!ok && !k.includes(' ') && k.length >= 7) ok = toks.some(t => lev1(t, k));
+      if (ok){ sc += s.w[i]; hits.push(k); }
+    });
+    return {s, sc, hits};
+  }).sort((a, b) => b.sc - a.sc);
+  // chapter vote: boost sections whose chapter has the most total evidence
+  const chSc = {}; res.forEach(r => chSc[r.s.ch.id] = (chSc[r.s.ch.id] || 0) + r.sc);
+  res.forEach(r => r.total = r.sc + 0.15 * chSc[r.s.ch.id]);
+  res.sort((a, b) => b.total - a.total);
+  return res;
+}
+
+// ---------- OCR ----------
+async function toCanvas(file){
+  const img = await createImageBitmap(file);
+  const scale = Math.min(3, Math.max(1, 1800 / img.width));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+  const x = c.getContext('2d'); x.filter = 'grayscale(1) contrast(1.35)'; x.drawImage(img, 0, 0, c.width, c.height);
+  return c;
+}
+function progress(p, t){ $('prog').classList.add('on'); $('progBar').style.width = Math.round(p * 100) + '%'; if (t) $('progTxt').textContent = t; }
+async function readImage(file){
+  const url = URL.createObjectURL(file);
+  $('dropInner').innerHTML = `<img src="${url}" alt="Your screenshot"><div class="small" style="margin-top:8px">Tap to try another</div>`;
+  progress(0.03, 'Getting the reader ready… (first time takes a few seconds)');
+  try {
+    if (!worker){
+      worker = await Tesseract.createWorker('eng', 1, Object.assign({logger: m => { if (m.status === 'recognizing text') progress(.25 + m.progress * .75, 'Reading your screenshot… ' + Math.round(m.progress * 100) + '%'); else if (m.progress != null) progress(.05 + m.progress * .2, 'Getting the reader ready…'); }}, window.TESS_PATHS || {}));
+    }
+    const {data} = await worker.recognize(await toCanvas(file));
+    progress(1, 'Done'); setTimeout(() => $('prog').classList.remove('on'), 600);
+    show(data.text || '', true);
+  } catch (e){ $('progTxt').textContent = 'Could not read this image. Try a clearer screenshot, or type a line below.'; }
+}
+
+// ---------- render ----------
+function level(n){ return n >= 3 ? ['hi', 'Very important', 5] : n >= 1 ? ['mid', 'Asked before', n + 1] : ['lo', 'Not asked yet', 0]; }
+function show(text, fromImage){
+  lastRead = text; $('rRead').textContent = text.trim() || '(no text found)';
+  const r = match(text), best = r[0];
+  if (!best || best.sc < 1.2){
+    $('empty').style.display = ''; $('result').classList.remove('on');
+    const ch = r[0] && r[0].sc > 0 ? r[0].s.ch : null;
+    $('empty').querySelector('h2').textContent = ch ? 'Not sure which part this is' : 'We couldn’t match this yet';
+    $('empty').querySelector('.steps').innerHTML = `<li>${ch ? 'It looks like <b>' + esc(ch.name) + '</b>. Pick the section below.' : 'This may be from a chapter we haven’t added yet, or the image was unclear.'}</li><li>Try a sharper, straight screenshot, or type one line from the page.</li>`;
+    if (ch){ $('chSel').value = ch.id; listSecs(ch.id); }
+    return;
+  }
+  render(best.s, r.slice(1, 4).filter(x => x.sc > best.sc * .45 && x.sc > 1).map(x => x.s));
+}
+function render(sec, alts){
+  const ch = sec.ch, pyqs = ch.pyqs.filter(p => p.s === sec.id), [cls, label, dots] = level(pyqs.length);
+  $('empty').style.display = 'none'; $('result').classList.add('on');
+  $('rWhere').textContent = `${ch.cls} · ${ch.name} · NCERT ${sec.num}`;
+  $('rTitle').textContent = sec.title;
+  $('rMeter').className = 'meter ' + cls;
+  $('rMeter').innerHTML = `<span class="dots">${[0,1,2,3,4].map(i => `<i class="${i < Math.min(dots, 5) ? 'on' : ''}"></i>`).join('')}</span><strong>${label}</strong><span>${pyqs.length ? `Asked <b>${pyqs.length}</b> time${pyqs.length > 1 ? 's' : ''} in ${DATA.nPapers} NEET papers` : 'No question from this exact part in the last ' + DATA.nPapers + ' papers — still read it, NEET can ask any NCERT line'}</span>`;
+  $('rAlt').innerHTML = alts.length ? '<span class="small">Not this part?</span>' + alts.map(a => `<button class="chip" data-s="${a.id}">${esc(a.num)} ${esc(a.title)}</button>`).join('') : '';
+  // PYQs
+  let h = pyqs.map(p => card(p, false)).join('');
+  if (!pyqs.length){
+    const idx = ch.sections.indexOf(sec), near = ch.pyqs.map(p => [p, Math.abs(ch.sections.findIndex(s => s.id === p.s) - idx)]).sort((a, b) => a[1] - b[1]).slice(0, 3).map(x => x[0]);
+    h = `<p class="small">Closest questions asked from nearby parts of this chapter:</p>` + near.map(p => card(p, true)).join('');
+  }
+  h += `<p class="small">Chapter weightage: ${esc(ch.perPaper)}. Based on ${esc(DATA.papers)}.</p>`;
+  $('p-pyq').innerHTML = h;
+  // note
+  $('p-note').innerHTML = `<div class="row" style="justify-content:space-between"><h2 style="font-size:21px">${esc(ch.name)}: one-page note</h2><button class="btn sm" id="printBtn">Print / save PDF</button></div><p class="small"><span class="star">★</span> = asked in NEET. Highlighted = the part you scanned.</p><div class="note">` +
+    ch.note.map(n => `<div class="${n.s === sec.id ? 'me' : ''}"><h3>${esc(n.h)}</h3><ul>${n.pts.map(p => `<li>${esc(p).replace(/★/g, '<span class="star">★</span>')}</li>`).join('')}</ul></div>`).join('') + '</div>';
+  $('printBtn').onclick = () => { tab('note'); window.print(); };
+  // quiz: this section first, then the rest of the chapter
+  const qs = [...ch.quiz.filter(q => q.s === sec.id), ...ch.quiz.filter(q => q.s !== sec.id)].slice(0, 5);
+  $('p-quiz').innerHTML = `<h2 style="font-size:21px">Quick quiz · 5 questions</h2>` + qs.map((q, i) => `<div class="qq" data-a="${q.a}"><p>${i + 1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o, j) => `<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="why">${esc(q.w)}</div></div>`).join('') + '<div class="score" id="score"></div>';
+  tab('pyq');
+  $('result').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+function card(p, rel){ return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span>${p.full ? '' : ''}<p>${esc(p.q)}</p>${p.o ? '<ol type="1">' + p.o.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : ''}<details><summary>Show answer</summary><div class="ans">${esc(p.a)}</div></details></div>`; }
+function tab(p){ document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); document.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + p)); }
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.p); });
+$('rAlt').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) render(SECS.find(s => s.id === b.dataset.s), []); });
+$('p-quiz').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b) return; const q = b.closest('.qq'); if (q.dataset.done) return; q.dataset.done = 1;
+  const a = +q.dataset.a, j = +b.dataset.j; q.querySelectorAll('.opt')[a].classList.add('right'); if (j !== a) b.classList.add('wrong'); else q.dataset.ok = 1;
+  q.querySelector('.why').classList.add('on');
+  const all = $('p-quiz').querySelectorAll('.qq'), done = [...all].filter(x => x.dataset.done).length, ok = [...all].filter(x => x.dataset.ok).length;
+  $('score').textContent = done === all.length ? `Score: ${ok} / ${all.length}${ok === all.length ? ' — perfect!' : ok >= 3 ? ' — good, read the ★ points once more.' : ' — revise the one-page note and try again.'}` : '';
+});
+
+// ---------- manual picker ----------
+function listSecs(id){ const ch = DATA.chapters.find(c => c.id === id); $('secList').innerHTML = ch ? ch.sections.map(s => `<button class="chip" data-s="${s.id}">${esc(s.num)} ${esc(s.title)}</button>`).join('') : ''; }
+$('chSel').addEventListener('change', e => listSecs(e.target.value));
+$('secList').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) render(SECS.find(s => s.id === b.dataset.s), []); });
+
+// ---------- inputs ----------
+const drop = $('drop');
+drop.addEventListener('click', () => $('file').click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('file').click(); } });
+$('file').addEventListener('change', e => { const f = e.target.files[0]; if (f) readImage(f); e.target.value = ''; });
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = [...e.dataTransfer.files].find(f => f.type.startsWith('image/')); if (f) readImage(f); });
+addEventListener('paste', e => { if (e.target === $('txt')) return; const it = [...(e.clipboardData || {}).items || []].find(i => i.type.startsWith('image/')); if (it){ e.preventDefault(); readImage(it.getAsFile()); } });
+$('goTxt').addEventListener('click', () => { const t = $('txt').value.trim(); if (t) show(t, false); });
+$('txt').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('goTxt').click(); });
+
+fetch('data.json').then(r => r.json()).then(d => {
+  DATA = d; d.chapters.forEach(ch => ch.sections.forEach(s => { s.ch = ch; SECS.push(s); }));
+  $('chSel').innerHTML += d.chapters.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+  prep();
+}).catch(() => { $('empty').querySelector('h2').textContent = 'Could not load the PYQ data. Please reload.'; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1857 @@
+{
+ "papers": "NEET 2017, 2018, 2019, 2020, 2021, 2022, 2024, 2025 and Re-NEET 2026 (9 papers; NEET 2023 not yet included)",
+ "nPapers": 9,
+ "chapters": [
+  {
+   "id": "breathing",
+   "name": "Breathing and Exchange of Gases",
+   "cls": "Class 11 · Chapter 14",
+   "perPaper": "about 1.8 questions (≈7 marks) per paper",
+   "sections": [
+    {
+     "id": "b14.1",
+     "num": "14.1",
+     "title": "Respiratory organs (across animals)",
+     "kw": [
+      "respiratory organs",
+      "body surface",
+      "simple diffusion",
+      "sponges",
+      "coelenterates",
+      "flatworms",
+      "earthworm",
+      "earthworms",
+      "moist cuticle",
+      "tracheal tubes",
+      "insects",
+      "gills",
+      "aquatic arthropods",
+      "molluscs",
+      "vascularised bags",
+      "lungs",
+      "terrestrial forms",
+      "fishes use gills",
+      "amphibians",
+      "moist skin",
+      "habitat and level of organisation"
+     ]
+    },
+    {
+     "id": "b14.1.1",
+     "num": "14.1.1",
+     "title": "Human respiratory system",
+     "kw": [
+      "external nostrils",
+      "nasal chamber",
+      "nasal passage",
+      "pharynx",
+      "larynx",
+      "sound box",
+      "cartilaginous box",
+      "glottis",
+      "epiglottis",
+      "thin elastic cartilaginous flap",
+      "trachea",
+      "straight tube",
+      "mid-thoracic cavity",
+      "5th thoracic vertebra",
+      "primary bronchi",
+      "secondary bronchi",
+      "tertiary bronchi",
+      "bronchioles",
+      "terminal bronchiole",
+      "incomplete cartilaginous rings",
+      "alveoli",
+      "alveolus",
+      "pleura",
+      "pleural fluid",
+      "double layered",
+      "conducting part",
+      "respiratory or exchange part",
+      "humidifies",
+      "foreign particles",
+      "thoracic chamber",
+      "air-tight chamber",
+      "vertebral column dorsally",
+      "sternum ventrally",
+      "dome-shaped diaphragm",
+      "bronchial tree",
+      "bronchus",
+      "lung",
+      "heart",
+      "cut end of rib"
+     ]
+    },
+    {
+     "id": "b14.2",
+     "num": "14.2",
+     "title": "Mechanism of breathing",
+     "kw": [
+      "mechanism of breathing",
+      "inspiration",
+      "expiration",
+      "intra-pulmonary pressure",
+      "intrapulmonary pressure",
+      "atmospheric pressure",
+      "pressure gradient",
+      "contraction of diaphragm",
+      "external inter-costal muscles",
+      "external intercostal muscles",
+      "internal intercostal",
+      "inter-costal muscles",
+      "antero-posterior axis",
+      "dorso-ventral axis",
+      "lifts up the ribs",
+      "thoracic volume",
+      "pulmonary volume",
+      "abdominal muscles",
+      "relaxation of the diaphragm",
+      "12-16 times",
+      "breathe 12",
+      "rib and sternum returned",
+      "ribs and sternum raised",
+      "diaphragm contracted",
+      "diaphragm relaxed",
+      "air entering lungs",
+      "air expelled",
+      "intercostal"
+     ]
+    },
+    {
+     "id": "b14.2.1",
+     "num": "14.2.1",
+     "title": "Respiratory volumes and capacities",
+     "kw": [
+      "spirometer",
+      "respiratory volumes",
+      "tidal volume",
+      "inspiratory reserve volume",
+      "expiratory reserve volume",
+      "residual volume",
+      "inspiratory capacity",
+      "expiratory capacity",
+      "functional residual capacity",
+      "vital capacity",
+      "total lung capacity",
+      "500 ml",
+      "2500 ml",
+      "3000 ml",
+      "1000 ml",
+      "1100 ml",
+      "1200 ml",
+      "6000 to 8000",
+      "forcible inspiration",
+      "forcible expiration",
+      "forcibly inspire",
+      "forcibly expire",
+      "tv+irv",
+      "erv+rv",
+      "clinical assessment of pulmonary functions",
+      "6000 ml",
+      "per minute"
+     ]
+    },
+    {
+     "id": "b14.3",
+     "num": "14.3",
+     "title": "Exchange of gases (partial pressures)",
+     "kw": [
+      "exchange of gases",
+      "primary sites",
+      "partial pressure",
+      "partial pressures",
+      "po2",
+      "pco2",
+      "p02",
+      "pc02",
+      "solubility of the gases",
+      "thickness of the membranes",
+      "concentration gradient",
+      "20-25 times",
+      "diffusion membrane",
+      "three major layers",
+      "thin squamous epithelium",
+      "endothelium of alveolar capillaries",
+      "basement substance",
+      "less than a millimetre",
+      "104",
+      "159",
+      "deoxygenated blood",
+      "oxygenated blood",
+      "alveolar air",
+      "table 14.1",
+      "alveolus wall",
+      "capillary wall",
+      "red blood cell",
+      "tissues"
+     ]
+    },
+    {
+     "id": "b14.4.1",
+     "num": "14.4.1",
+     "title": "Transport of oxygen",
+     "kw": [
+      "transport of gases",
+      "transport of oxygen",
+      "haemoglobin",
+      "hemoglobin",
+      "oxyhaemoglobin",
+      "oxyhemoglobin",
+      "red coloured iron containing pigment",
+      "four molecules of o2",
+      "97 per cent",
+      "3 per cent",
+      "dissolved state",
+      "oxygen dissociation curve",
+      "sigmoid curve",
+      "percentage saturation",
+      "h+ concentration",
+      "hydrogen ion concentration",
+      "lower temperature",
+      "higher temperature",
+      "dissociation of oxygen",
+      "5 ml of o2",
+      "every 100 ml",
+      "favourable for the formation",
+      "binding of oxygen",
+      "saturation of haemoglobin",
+      "partial pressure of oxygen"
+     ]
+    },
+    {
+     "id": "b14.4.2",
+     "num": "14.4.2",
+     "title": "Transport of carbon dioxide",
+     "kw": [
+      "transport of carbon dioxide",
+      "carbamino-haemoglobin",
+      "carbaminohaemoglobin",
+      "carbamino",
+      "20-25 per cent",
+      "70 per cent",
+      "7 per cent",
+      "carbonic anhydrase",
+      "bicarbonate",
+      "hco3",
+      "h2co3",
+      "carbonic acid",
+      "4 ml of co2",
+      "rbcs contain a very high concentration",
+      "plasma in small quantities"
+     ]
+    },
+    {
+     "id": "b14.5",
+     "num": "14.5",
+     "title": "Regulation of respiration",
+     "kw": [
+      "regulation of respiration",
+      "respiratory rhythm centre",
+      "medulla",
+      "pons",
+      "pneumotaxic centre",
+      "chemosensitive area",
+      "aortic arch",
+      "carotid artery",
+      "receptors",
+      "role of oxygen",
+      "quite insignificant",
+      "duration of inspiration",
+      "neural system",
+      "rhythm"
+     ]
+    },
+    {
+     "id": "b14.6",
+     "num": "14.6",
+     "title": "Disorders of the respiratory system",
+     "kw": [
+      "disorders of respiratory system",
+      "asthma",
+      "wheezing",
+      "inflammation of bronchi",
+      "bronchioles",
+      "emphysema",
+      "chronic disorder",
+      "alveolar walls are damaged",
+      "respiratory surface is decreased",
+      "cigarette smoking",
+      "occupational respiratory disorders",
+      "stone grinding",
+      "stone-breaking",
+      "dust",
+      "fibrosis",
+      "proliferation of fibrous tissues",
+      "silicosis",
+      "protective masks"
+     ]
+    }
+   ],
+   "pyqs": [
+    {
+     "y": "NEET 2017",
+     "s": "b14.2.1",
+     "q": "Lungs (alveoli) do not collapse even after the most forceful expiration because of which volume?",
+     "a": "Residual volume (RV) — the air that always stays in the lungs."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "b14.2.1",
+     "q": "Match the volumes TV, IRV, ERV and RV with their values.",
+     "a": "TV ≈ 500 mL · IRV ≈ 2500–3000 mL · ERV ≈ 1000–1100 mL · RV ≈ 1100–1200 mL."
+    },
+    {
+     "y": "NEET 2019",
+     "s": "b14.2.1",
+     "q": "If tidal volume is 500 mL and expiratory reserve volume is 1000 mL, which capacity is 1500 mL?",
+     "a": "Expiratory capacity (EC = TV + ERV)."
+    },
+    {
+     "y": "NEET 2024",
+     "s": "b14.2.1",
+     "q": "Match EC, FRC, VC and IC with their volume combinations.",
+     "a": "EC = TV + ERV · FRC = ERV + RV · VC = ERV + TV + IRV · IC = TV + IRV."
+    },
+    {
+     "y": "NEET 2020",
+     "s": "b14.2",
+     "q": "Which events take place during inspiration?",
+     "a": "The diaphragm and the external intercostal muscles contract, thoracic volume increases and intra-pulmonary pressure falls."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "b14.3",
+     "q": "What are pO₂ and pCO₂ (mm Hg) in alveolar air?",
+     "a": "pO₂ = 104 and pCO₂ = 40."
+    },
+    {
+     "y": "NEET 2020",
+     "s": "b14.4.1",
+     "q": "Pick the WRONG statement about oxygen transport.",
+     "a": "Wrong: 'higher H⁺ concentration in alveoli favours oxyhaemoglobin formation'. Less H⁺ favours it."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "b14.4.1",
+     "q": "Which conditions in the alveoli favour formation of oxyhaemoglobin?",
+     "a": "High pO₂, low pCO₂, lesser H⁺ concentration and lower temperature."
+    },
+    {
+     "y": "NEET 2024",
+     "s": "b14.4.1",
+     "q": "Select the factors favourable for oxyhaemoglobin formation in the alveoli.",
+     "a": "High pO₂, low pCO₂, less H⁺, lower temperature."
+    },
+    {
+     "y": "NEET 2022",
+     "s": "b14.4.1",
+     "q": "Under normal physiological conditions, every 100 mL of oxygenated blood delivers how much O₂ to the tissues?",
+     "a": "About 5 mL of O₂."
+    },
+    {
+     "y": "NEET 2022",
+     "s": "b14.1.1",
+     "q": "Which is NOT a function of the conducting part of the respiratory system?",
+     "a": "Providing the surface for diffusion of O₂ and CO₂ (that is the exchange part: alveoli)."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "b14.1",
+     "q": "How do sponges exchange O₂ and CO₂?",
+     "a": "By simple diffusion over their entire body surface."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "b14.6",
+     "q": "Asthma vs emphysema: which lung condition is described correctly?",
+     "a": "Emphysema: alveolar walls damaged, respiratory surface decreased. Asthma: inflamed bronchi and bronchioles, difficulty breathing with wheezing."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "b14.6",
+     "q": "Identify the occupational respiratory disorder.",
+     "a": "Long exposure to dust (e.g. stone grinding) causes inflammation leading to fibrosis — silicosis-type occupational disorder."
+    },
+    {
+     "y": "NEET 2019",
+     "s": "b14.6",
+     "q": "Difficulty in breathing with wheezing due to inflammation of bronchi and bronchioles is…",
+     "a": "Asthma."
+    },
+    {
+     "y": "NEET 2025",
+     "s": "b14.6",
+     "q": "Disorders match (one row): emphysema.",
+     "a": "Emphysema = alveolar walls damaged, reduced respiratory surface (chronic, mostly due to smoking)."
+    }
+   ],
+   "note": [
+    {
+     "s": "b14.1",
+     "h": "Respiratory organs",
+     "pts": [
+      "Sponges, coelenterates, flatworms: simple diffusion over the whole body surface ★",
+      "Earthworm: moist cuticle · Insects: tracheal tubes · Aquatic arthropods, molluscs: gills",
+      "Fishes: gills · Amphibians, reptiles, birds, mammals: lungs (frogs also use moist skin)"
+     ]
+    },
+    {
+     "s": "b14.1.1",
+     "h": "Human respiratory system",
+     "pts": [
+      "Nostrils → nasal chamber → pharynx → larynx (sound box) → trachea → bronchi → bronchioles → alveoli",
+      "Glottis is covered by the epiglottis during swallowing; trachea divides at the 5th thoracic vertebra",
+      "Conducting part (nostrils → terminal bronchioles): carries, filters, warms, humidifies air. Exchange part: alveoli ★",
+      "Lungs are covered by double-layered pleura with pleural fluid (reduces friction)"
+     ]
+    },
+    {
+     "s": "b14.2",
+     "h": "Mechanism of breathing",
+     "pts": [
+      "Inspiration: diaphragm + external intercostals contract → thoracic volume ↑ → intra-pulmonary pressure ↓ → air in ★",
+      "Expiration: they relax → volume ↓ → pressure ↑ → air out; internal intercostals + abdominal muscles help forced expiration",
+      "Healthy adult: 12–16 breaths per minute"
+     ]
+    },
+    {
+     "s": "b14.2.1",
+     "h": "Volumes and capacities",
+     "pts": [
+      "TV 500 mL · IRV 2500–3000 · ERV 1000–1100 · RV 1100–1200 mL ★",
+      "IC = TV + IRV · EC = TV + ERV · FRC = ERV + RV · VC = ERV + TV + IRV · TLC = VC + RV ★",
+      "Residual volume keeps alveoli from collapsing ★ · Minute volume ≈ 6000–8000 mL"
+     ]
+    },
+    {
+     "s": "b14.3",
+     "h": "Exchange of gases",
+     "pts": [
+      "Alveolar air: pO₂ 104, pCO₂ 40 mm Hg ★ · Atmosphere: pO₂ 159",
+      "Deoxygenated blood: pO₂ 40, pCO₂ 45 · Tissues: pO₂ 40, pCO₂ 45",
+      "CO₂ is 20–25× more soluble than O₂ · Diffusion membrane = alveolar squamous epithelium + basement substance + capillary endothelium (< 1 mm thick)"
+     ]
+    },
+    {
+     "s": "b14.4.1",
+     "h": "Transport of O₂",
+     "pts": [
+      "97% as oxyhaemoglobin, 3% dissolved in plasma · each Hb carries up to 4 O₂",
+      "Favours oxyHb (alveoli): high pO₂, low pCO₂, less H⁺, lower temperature ★",
+      "Favours release (tissues): low pO₂, high pCO₂, more H⁺, higher temperature · O₂ dissociation curve is sigmoid",
+      "Every 100 mL oxygenated blood delivers ~5 mL O₂ ★"
+     ]
+    },
+    {
+     "s": "b14.4.2",
+     "h": "Transport of CO₂",
+     "pts": [
+      "20–25% as carbamino-haemoglobin · ~70% as bicarbonate · ~7% dissolved",
+      "Carbonic anhydrase (high in RBCs): CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺",
+      "Every 100 mL deoxygenated blood delivers ~4 mL CO₂ to alveoli"
+     ]
+    },
+    {
+     "s": "b14.5",
+     "h": "Regulation",
+     "pts": [
+      "Respiratory rhythm centre: medulla · Pneumotaxic centre: pons (shortens inspiration)",
+      "Chemosensitive area (near rhythm centre) responds to CO₂ and H⁺; receptors in aortic arch and carotid artery",
+      "Role of O₂ in regulation is quite insignificant"
+     ]
+    },
+    {
+     "s": "b14.6",
+     "h": "Disorders",
+     "pts": [
+      "Asthma: inflamed bronchi/bronchioles, wheezing ★",
+      "Emphysema: alveolar walls damaged, respiratory surface ↓; main cause: smoking ★",
+      "Occupational disorders: dust (stone grinding) → inflammation → fibrosis; use protective masks ★"
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "s": "b14.2.1",
+     "q": "Vital capacity equals:",
+     "o": [
+      "TV + IRV",
+      "ERV + RV",
+      "ERV + TV + IRV",
+      "TV + ERV + RV"
+     ],
+     "a": 2,
+     "w": "VC is the most air you can breathe out after a forced inspiration: ERV + TV + IRV."
+    },
+    {
+     "s": "b14.2.1",
+     "q": "Which volume CANNOT be measured with a simple spirometer?",
+     "o": [
+      "Tidal volume",
+      "Residual volume",
+      "Inspiratory reserve volume",
+      "Expiratory reserve volume"
+     ],
+     "a": 1,
+     "w": "Residual volume never leaves the lungs, so a spirometer can't record it."
+    },
+    {
+     "s": "b14.2",
+     "q": "During normal inspiration, intra-pulmonary pressure becomes:",
+     "o": [
+      "Higher than atmospheric",
+      "Lower than atmospheric",
+      "Equal to atmospheric",
+      "Equal to pleural pressure"
+     ],
+     "a": 1,
+     "w": "Thoracic volume increases, so pressure in the lungs falls below atmospheric and air flows in."
+    },
+    {
+     "s": "b14.3",
+     "q": "Why does CO₂ diffuse across the alveolar membrane easily despite a small pressure gradient?",
+     "o": [
+      "It is lighter than O₂",
+      "It is 20–25 times more soluble than O₂",
+      "Haemoglobin pushes it out",
+      "The membrane is thicker"
+     ],
+     "a": 1,
+     "w": "Higher solubility means more CO₂ diffuses per unit difference in partial pressure."
+    },
+    {
+     "s": "b14.4.1",
+     "q": "Which condition shifts haemoglobin towards RELEASING oxygen?",
+     "o": [
+      "High pO₂",
+      "Low H⁺",
+      "Low temperature",
+      "High pCO₂"
+     ],
+     "a": 3,
+     "w": "In tissues: high pCO₂, more H⁺ and higher temperature favour dissociation of oxyhaemoglobin."
+    },
+    {
+     "s": "b14.4.2",
+     "q": "About how much CO₂ is carried as bicarbonate?",
+     "o": [
+      "7%",
+      "20–25%",
+      "70%",
+      "97%"
+     ],
+     "a": 2,
+     "w": "~70% as bicarbonate, 20–25% as carbamino-haemoglobin, ~7% dissolved."
+    },
+    {
+     "s": "b14.5",
+     "q": "The pneumotaxic centre is located in the:",
+     "o": [
+      "Medulla",
+      "Pons",
+      "Cerebellum",
+      "Hypothalamus"
+     ],
+     "a": 1,
+     "w": "Pons; it can reduce the duration of inspiration and so change the breathing rate."
+    },
+    {
+     "s": "b14.6",
+     "q": "Damage to alveolar walls reducing the respiratory surface is seen in:",
+     "o": [
+      "Asthma",
+      "Emphysema",
+      "Bronchitis",
+      "Pneumonia"
+     ],
+     "a": 1,
+     "w": "Emphysema — a chronic disorder, smoking is a major cause."
+    },
+    {
+     "s": "b14.1.1",
+     "q": "Which is part of the EXCHANGE part of the respiratory system?",
+     "o": [
+      "Trachea",
+      "Bronchi",
+      "Terminal bronchioles",
+      "Alveoli"
+     ],
+     "a": 3,
+     "w": "Alveoli and their ducts are the exchange part; everything up to terminal bronchioles conducts air."
+    },
+    {
+     "s": "b14.1",
+     "q": "Gas exchange in insects happens through:",
+     "o": [
+      "Gills",
+      "Moist cuticle",
+      "Tracheal tubes",
+      "Book lungs only"
+     ],
+     "a": 2,
+     "w": "Insects use a network of tracheal tubes."
+    }
+   ]
+  },
+  {
+   "id": "bodyfluids",
+   "name": "Body Fluids and Circulation",
+   "cls": "Class 11 · Chapter 15",
+   "perPaper": "about 2.1 questions (≈8 marks) per paper — asked in every paper",
+   "sections": [
+    {
+     "id": "f15.1.1",
+     "num": "15.1.1",
+     "title": "Blood: plasma",
+     "kw": [
+      "plasma",
+      "straw coloured",
+      "viscous fluid",
+      "55 per cent",
+      "90-92 per cent",
+      "6-8 per cent",
+      "fibrinogen",
+      "globulins",
+      "albumins",
+      "osmotic balance",
+      "defence mechanisms",
+      "clotting or coagulation",
+      "minerals",
+      "na+",
+      "ca++",
+      "mg++",
+      "hco3",
+      "glucose, amino acids, lipids",
+      "serum",
+      "connective tissue"
+     ]
+    },
+    {
+     "id": "f15.1.2",
+     "num": "15.1.2",
+     "title": "Blood: formed elements (RBC, WBC, platelets)",
+     "kw": [
+      "formed elements",
+      "erythrocytes",
+      "red blood cells",
+      "rbc",
+      "rbcs",
+      "red bone marrow",
+      "5 millions to 5.5 millions",
+      "biconcave",
+      "devoid of nucleus",
+      "enucleate",
+      "haemoglobin",
+      "12-16 gms",
+      "120 days",
+      "spleen",
+      "graveyard",
+      "leucocytes",
+      "white blood cells",
+      "wbc",
+      "6000-8000",
+      "granulocytes",
+      "agranulocytes",
+      "neutrophils",
+      "eosinophils",
+      "basophils",
+      "lymphocytes",
+      "monocytes",
+      "60-65 per cent",
+      "2-3 per cent",
+      "0.5-1 per cent",
+      "6-8 per cent",
+      "histamine",
+      "serotonin",
+      "heparin",
+      "phagocytic",
+      "inflammatory reactions",
+      "allergic reactions",
+      "immune responses",
+      "platelets",
+      "thrombocytes",
+      "megakaryocytes",
+      "1,500,00-3,500,00",
+      "clotting disorders"
+     ]
+    },
+    {
+     "id": "f15.1.3",
+     "num": "15.1.3",
+     "title": "Blood groups (ABO, Rh)",
+     "kw": [
+      "blood groups",
+      "abo grouping",
+      "abo",
+      "antigens",
+      "antibodies",
+      "anti-a",
+      "anti-b",
+      "universal donor",
+      "universal recipient",
+      "donor's group",
+      "table 15.1",
+      "rh grouping",
+      "rh antigen",
+      "rh factor",
+      "rhesus monkeys",
+      "rh-ve",
+      "rh+ve",
+      "erythroblastosis foetalis",
+      "anti-rh antibodies",
+      "first pregnancy",
+      "subsequent pregnancies",
+      "foetus",
+      "blood transfusion"
+     ]
+    },
+    {
+     "id": "f15.1.4",
+     "num": "15.1.4",
+     "title": "Coagulation of blood",
+     "kw": [
+      "coagulation of blood",
+      "coagulation",
+      "clot",
+      "coagulum",
+      "fibrins",
+      "fibrin",
+      "fibrinogens",
+      "thrombin",
+      "thrombins",
+      "prothrombin",
+      "thrombokinase",
+      "cascade process",
+      "calcium ions",
+      "injury or a trauma",
+      "dark reddish brown scum",
+      "excessive loss of blood",
+      "inactive factors"
+     ]
+    },
+    {
+     "id": "f15.2",
+     "num": "15.2",
+     "title": "Lymph (tissue fluid)",
+     "kw": [
+      "lymph",
+      "tissue fluid",
+      "interstitial fluid",
+      "lymphatic system",
+      "lymphatic capillaries",
+      "lacteals",
+      "major veins",
+      "specialised lymphocytes",
+      "immune responses",
+      "fats are absorbed",
+      "intestinal villi",
+      "colourless fluid"
+     ]
+    },
+    {
+     "id": "f15.3",
+     "num": "15.3 · 15.3.1",
+     "title": "Circulatory pathways and the human heart (nodal tissue)",
+     "kw": [
+      "circulatory pathways",
+      "open circulatory system",
+      "closed circulatory system",
+      "arthropods and molluscs",
+      "annelids and chordates",
+      "two-chambered heart",
+      "three-chambered heart",
+      "four-chambered heart",
+      "single circulation",
+      "incomplete double circulation",
+      "fishes",
+      "amphibians",
+      "reptiles",
+      "crocodiles",
+      "human circulatory system",
+      "pericardium",
+      "pericardial fluid",
+      "atria",
+      "atrium",
+      "ventricles",
+      "inter-atrial septum",
+      "inter-ventricular septum",
+      "atrio-ventricular septum",
+      "tricuspid",
+      "bicuspid",
+      "mitral valve",
+      "semilunar valves",
+      "pulmonary artery",
+      "aorta",
+      "nodal tissue",
+      "sino-atrial node",
+      "san",
+      "atrio-ventricular node",
+      "avn",
+      "atrio-ventricular bundle",
+      "bundle of his",
+      "av bundle",
+      "bundle branches",
+      "purkinje fibres",
+      "pacemaker",
+      "70-75 min",
+      "myogenic",
+      "chordae tendinae",
+      "papillary muscles",
+      "superior vena cava",
+      "inferior vena cava",
+      "right atrium",
+      "left ventricle",
+      "cardiac musculature"
+     ]
+    },
+    {
+     "id": "f15.4",
+     "num": "15.4",
+     "title": "Cardiac cycle",
+     "kw": [
+      "cardiac cycle",
+      "joint diastole",
+      "atrial systole",
+      "ventricular systole",
+      "ventricular diastole",
+      "stroke volume",
+      "cardiac output",
+      "70 ml",
+      "5000 ml",
+      "lub",
+      "dub",
+      "heart sounds",
+      "0.8 seconds",
+      "0.8 sec",
+      "72 times",
+      "sequential event",
+      "end of systole",
+      "pressure inside the ventricles"
+     ]
+    },
+    {
+     "id": "f15.5",
+     "num": "15.5",
+     "title": "Electrocardiograph (ECG)",
+     "kw": [
+      "electrocardiograph",
+      "electrocardiogram",
+      "ecg",
+      "p-wave",
+      "p wave",
+      "qrs complex",
+      "qrs",
+      "t-wave",
+      "t wave",
+      "depolarisation of the atria",
+      "depolarisation of the ventricles",
+      "repolarisation",
+      "heart beat rate",
+      "leads",
+      "chest",
+      "wrist",
+      "standard ecg",
+      "clinical significance"
+     ]
+    },
+    {
+     "id": "f15.6",
+     "num": "15.6",
+     "title": "Double circulation (portal, coronary)",
+     "kw": [
+      "double circulation",
+      "pulmonary circulation",
+      "systemic circulation",
+      "hepatic portal system",
+      "hepatic portal vein",
+      "portal vein",
+      "intestine to the liver",
+      "coronary system",
+      "coronary circulation",
+      "cardiac musculature",
+      "oxygenated blood entering the aorta",
+      "systemic veins"
+     ]
+    },
+    {
+     "id": "f15.7",
+     "num": "15.7",
+     "title": "Regulation of cardiac activity",
+     "kw": [
+      "regulation of cardiac activity",
+      "intrinsically regulated",
+      "auto regulated",
+      "medulla oblangata",
+      "medulla oblongata",
+      "sympathetic nerves",
+      "parasympathetic",
+      "adrenal medullary hormones",
+      "autonomic nervous system",
+      "neural signals"
+     ]
+    },
+    {
+     "id": "f15.8",
+     "num": "15.8",
+     "title": "Disorders of the circulatory system",
+     "kw": [
+      "disorders of circulatory system",
+      "high blood pressure",
+      "hypertension",
+      "120/80",
+      "140/90",
+      "systolic",
+      "diastolic",
+      "coronary artery disease",
+      "cad",
+      "atherosclerosis",
+      "deposits of calcium, fat, cholesterol",
+      "angina",
+      "angina pectoris",
+      "acute chest pain",
+      "heart failure",
+      "congestive heart failure",
+      "cardiac arrest",
+      "heart attack",
+      "heart muscle is suddenly damaged"
+     ]
+    }
+   ],
+   "pyqs": [
+    {
+     "y": "NEET 2017",
+     "s": "f15.3",
+     "q": "A frog's heart taken out of the body keeps beating for some time. The best reason is…",
+     "a": "The heart is myogenic and autoexcitable (options (c) and (d))."
+    },
+    {
+     "y": "NEET 2024",
+     "s": "f15.3",
+     "q": "Choose the correct order of conduction of the cardiac impulse.",
+     "a": "SAN → AVN → AV bundle (bundle of His) → bundle branches → Purkinje fibres."
+    },
+    {
+     "y": "NEET 2025",
+     "s": "f15.3",
+     "q": "Cardiac activities of the heart are regulated by…",
+     "a": "Nodal tissue — the SAN and AVN (the heart is auto-regulated)."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "f15.3",
+     "q": "How many action potentials does the SA node generate per minute?",
+     "a": "About 70–75."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "f15.3",
+     "q": "Match tricuspid, bicuspid and semilunar valves with their locations.",
+     "a": "Tricuspid: right atrium–right ventricle · Bicuspid (mitral): left atrium–left ventricle · Semilunar: at the openings of the pulmonary artery and aorta."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "f15.3",
+     "q": "The opening between the right atrium and the right ventricle is guarded by…",
+     "a": "The tricuspid valve."
+    },
+    {
+     "y": "NEET 2017",
+     "s": "f15.1.2",
+     "q": "Adult human RBCs are enucleate. The best explanation is…",
+     "a": "It leaves all the internal space for haemoglobin to carry oxygen."
+    },
+    {
+     "y": "NEET 2020",
+     "s": "f15.1.2",
+     "q": "Match eosinophils, basophils, neutrophils and lymphocytes with their functions.",
+     "a": "Eosinophils: resist infections, allergy · Basophils: secrete histamine, serotonin, heparin (inflammation) · Neutrophils: phagocytosis · Lymphocytes: immune responses."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "f15.1.1",
+     "q": "Match fibrinogen, globulin and albumin with their functions.",
+     "a": "Fibrinogen: clotting · Globulins: defence · Albumins: osmotic balance."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "f15.1.4",
+     "q": "Which enzyme converts fibrinogen to fibrin?",
+     "a": "Thrombin."
+    },
+    {
+     "y": "NEET 2022",
+     "s": "f15.1.4",
+     "q": "Spot the false statement about coagulation: 'the coagulum is a network of threads called thrombins'.",
+     "a": "False — the threads are fibrins."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "f15.1.4",
+     "q": "Pick the INCORRECT statement about coagulation.",
+     "a": "'Fibrinogen is produced from fibrin' is incorrect — fibrin forms from fibrinogen (by thrombin)."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "f15.1.3",
+     "q": "Why is a person with AB blood group called a universal recipient?",
+     "a": "Their plasma has no anti-A or anti-B antibodies."
+    },
+    {
+     "y": "NEET 2019",
+     "s": "f15.4",
+     "q": "Cardiac output 5 L, end-diastolic volume 100 mL, end-systolic volume 50 mL. What is the heart rate?",
+     "a": "Stroke volume = 100 − 50 = 50 mL, so heart rate = 5000 ÷ 50 = 100 beats/min."
+    },
+    {
+     "y": "NEET 2022",
+     "s": "f15.4",
+     "q": "Pick the correct statement about the cardiac cycle.",
+     "a": "During joint diastole, blood flows freely from the atria into the ventricles."
+    },
+    {
+     "y": "NEET 2019",
+     "s": "f15.5",
+     "q": "Match P-wave, QRS complex, T-wave and a reduced T-wave.",
+     "a": "P: atrial depolarisation · QRS: ventricular depolarisation · T: ventricular repolarisation · Reduced T: coronary ischaemia."
+    },
+    {
+     "y": "NEET 2020",
+     "s": "f15.5",
+     "q": "The QRS complex in a standard ECG represents…",
+     "a": "Depolarisation of the ventricles."
+    },
+    {
+     "y": "NEET 2017",
+     "s": "f15.6",
+     "q": "The hepatic portal vein drains blood to the liver from…",
+     "a": "The intestine."
+    },
+    {
+     "y": "NEET 2025",
+     "s": "f15.8",
+     "q": "Disorders match (one row): angina pectoris.",
+     "a": "Angina = acute chest pain when not enough oxygen reaches the heart muscle."
+    }
+   ],
+   "note": [
+    {
+     "s": "f15.1.1",
+     "h": "Plasma (55% of blood)",
+     "pts": [
+      "90–92% water, 6–8% proteins",
+      "Fibrinogen: clotting · Globulins: defence · Albumins: osmotic balance ★",
+      "Plasma without clotting factors = serum"
+     ]
+    },
+    {
+     "s": "f15.1.2",
+     "h": "Formed elements",
+     "pts": [
+      "RBC: 5–5.5 million/mm³, biconcave, no nucleus (more space for Hb) ★, life 120 days, destroyed in spleen",
+      "Hb: 12–16 g/100 mL · WBC: 6000–8000/mm³ · Platelets: 1.5–3.5 lakh/mm³ (from megakaryocytes)",
+      "Neutrophils 60–65% (phagocytes) · Lymphocytes 20–25% (immunity) · Monocytes 6–8% · Eosinophils 2–3% (allergy) · Basophils 0.5–1% (histamine, serotonin, heparin) ★"
+     ]
+    },
+    {
+     "s": "f15.1.3",
+     "h": "Blood groups",
+     "pts": [
+      "A: antigen A, anti-B · B: antigen B, anti-A · AB: both antigens, no antibodies → universal recipient ★ · O: no antigens, both antibodies → universal donor",
+      "Rh–ve mother + Rh+ve foetus: anti-Rh antibodies form after the first delivery → erythroblastosis foetalis in the next pregnancy"
+     ]
+    },
+    {
+     "s": "f15.1.4",
+     "h": "Coagulation",
+     "pts": [
+      "Injury → thrombokinase (cascade) → prothrombin → thrombin",
+      "Thrombin converts fibrinogen → fibrin; network of fibrins traps formed elements = clot ★",
+      "Calcium ions are essential"
+     ]
+    },
+    {
+     "s": "f15.2",
+     "h": "Lymph",
+     "pts": [
+      "Tissue (interstitial) fluid drains into lymphatic capillaries → lymph → major veins",
+      "Carries lymphocytes; lacteals in intestinal villi absorb fats"
+     ]
+    },
+    {
+     "s": "f15.3",
+     "h": "Heart and nodal tissue",
+     "pts": [
+      "Fish 2 chambers (single circulation) · Amphibians, most reptiles 3 (incomplete double) · Crocodiles, birds, mammals 4",
+      "Tricuspid: RA–RV ★ · Bicuspid/mitral: LA–LV · Semilunar valves at pulmonary artery and aorta ★",
+      "SAN (pacemaker, 70–75 impulses/min ★) → AVN → AV bundle → bundle branches → Purkinje fibres ★",
+      "Heart is myogenic and autoexcitable — beats even outside the body ★"
+     ]
+    },
+    {
+     "s": "f15.4",
+     "h": "Cardiac cycle",
+     "pts": [
+      "One cycle ≈ 0.8 s at 72 beats/min · joint diastole: blood flows from atria to ventricles ★",
+      "Stroke volume ≈ 70 mL · Cardiac output = stroke volume × heart rate ≈ 5 L/min ★",
+      "Lub: AV valves close · Dub: semilunar valves close"
+     ]
+    },
+    {
+     "s": "f15.5",
+     "h": "ECG",
+     "pts": [
+      "P: atrial depolarisation · QRS: ventricular depolarisation ★ · T: ventricular repolarisation ★",
+      "Count QRS complexes in a time period to get heart rate"
+     ]
+    },
+    {
+     "s": "f15.6",
+     "h": "Double circulation",
+     "pts": [
+      "Pulmonary: RV → lungs → LA · Systemic: LV → body → RA",
+      "Hepatic portal vein: intestine → liver ★ · Coronary system supplies heart muscle"
+     ]
+    },
+    {
+     "s": "f15.7",
+     "h": "Regulation",
+     "pts": [
+      "Auto-regulated by nodal tissue; medulla can alter it",
+      "Sympathetic and adrenal medullary hormones ↑ rate and output · Parasympathetic ↓"
+     ]
+    },
+    {
+     "s": "f15.8",
+     "h": "Disorders",
+     "pts": [
+      "Hypertension ≥ 140/90 mm Hg (normal 120/80)",
+      "CAD/atherosclerosis: deposits narrow coronary arteries · Angina: chest pain from low O₂ to heart muscle ★",
+      "Heart failure ≠ cardiac arrest (heart stops) ≠ heart attack (muscle suddenly damaged)"
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "s": "f15.3",
+     "q": "Which structure is called the pacemaker of the heart?",
+     "o": [
+      "AV node",
+      "SA node",
+      "Bundle of His",
+      "Purkinje fibres"
+     ],
+     "a": 1,
+     "w": "The SAN generates the most impulses (70–75/min), so it sets the rhythm."
+    },
+    {
+     "s": "f15.3",
+     "q": "The bicuspid (mitral) valve lies between:",
+     "o": [
+      "RA and RV",
+      "LA and LV",
+      "LV and aorta",
+      "RV and pulmonary artery"
+     ],
+     "a": 1,
+     "w": "Left atrium and left ventricle. Tricuspid is on the right side."
+    },
+    {
+     "s": "f15.4",
+     "q": "Stroke volume 70 mL and heart rate 72/min give a cardiac output of about:",
+     "o": [
+      "504 mL/min",
+      "5 L/min",
+      "7.2 L/min",
+      "50 L/min"
+     ],
+     "a": 1,
+     "w": "70 × 72 = 5040 mL ≈ 5 L/min."
+    },
+    {
+     "s": "f15.5",
+     "q": "Which ECG wave represents ventricular repolarisation?",
+     "o": [
+      "P-wave",
+      "QRS complex",
+      "T-wave",
+      "PR interval"
+     ],
+     "a": 2,
+     "w": "T-wave = ventricles returning to rest (repolarisation)."
+    },
+    {
+     "s": "f15.1.2",
+     "q": "Which WBC is the most abundant?",
+     "o": [
+      "Lymphocytes",
+      "Monocytes",
+      "Neutrophils",
+      "Basophils"
+     ],
+     "a": 2,
+     "w": "Neutrophils make up 60–65% of WBCs."
+    },
+    {
+     "s": "f15.1.3",
+     "q": "Blood group O is called universal donor because its RBCs have:",
+     "o": [
+      "Both antigens",
+      "No A or B antigens",
+      "No antibodies",
+      "Rh antigen"
+     ],
+     "a": 1,
+     "w": "No A/B antigens on RBCs, so recipient antibodies have nothing to react with."
+    },
+    {
+     "s": "f15.1.4",
+     "q": "Which ion is essential for blood clotting?",
+     "o": [
+      "Na⁺",
+      "K⁺",
+      "Ca²⁺",
+      "Cl⁻"
+     ],
+     "a": 2,
+     "w": "Calcium ions play a key role in the clotting cascade."
+    },
+    {
+     "s": "f15.6",
+     "q": "The hepatic portal system carries blood from the:",
+     "o": [
+      "Liver to intestine",
+      "Intestine to liver",
+      "Liver to heart",
+      "Kidney to liver"
+     ],
+     "a": 1,
+     "w": "Hepatic portal vein brings blood from the intestine to the liver before it returns to the heart."
+    },
+    {
+     "s": "f15.8",
+     "q": "Acute chest pain due to insufficient O₂ reaching the heart muscle is:",
+     "o": [
+      "Angina",
+      "Heart failure",
+      "Cardiac arrest",
+      "Hypertension"
+     ],
+     "a": 0,
+     "w": "Angina (angina pectoris)."
+    },
+    {
+     "s": "f15.1.1",
+     "q": "Which plasma protein mainly maintains osmotic balance?",
+     "o": [
+      "Fibrinogen",
+      "Globulin",
+      "Albumin",
+      "Thrombin"
+     ],
+     "a": 2,
+     "w": "Albumins maintain osmotic balance."
+    }
+   ]
+  },
+  {
+   "id": "locomotion",
+   "name": "Locomotion and Movement",
+   "cls": "Class 11 · Chapter 17",
+   "perPaper": "about 2.3 questions (≈9 marks) per paper",
+   "sections": [
+    {
+     "id": "l17.1",
+     "num": "17.1",
+     "title": "Types of movement",
+     "kw": [
+      "types of movement",
+      "amoeboid",
+      "amoeboid movement",
+      "pseudopodia",
+      "streaming of protoplasm",
+      "macrophages",
+      "leucocytes",
+      "ciliary",
+      "ciliary movement",
+      "cilia",
+      "flagella",
+      "flagellar",
+      "trachea",
+      "ova",
+      "female reproductive tract",
+      "muscular movement",
+      "locomotion",
+      "tentacles",
+      "hydra",
+      "paramoecium",
+      "sperm",
+      "swimming",
+      "jaws and limbs"
+     ]
+    },
+    {
+     "id": "l17.2",
+     "num": "17.2",
+     "title": "Muscle: types and structure",
+     "kw": [
+      "muscle",
+      "mesodermal",
+      "skeletal muscles",
+      "visceral muscles",
+      "cardiac muscles",
+      "striated",
+      "striped",
+      "smooth muscles",
+      "non-striated",
+      "involuntary",
+      "voluntary",
+      "fascicles",
+      "fascia",
+      "muscle fibre",
+      "sarcolemma",
+      "sarcoplasm",
+      "syncitium",
+      "syncytium",
+      "sarcoplasmic reticulum",
+      "myofibrils",
+      "myofilaments",
+      "dark band",
+      "light band",
+      "a band",
+      "a-band",
+      "i band",
+      "i-band",
+      "anisotropic",
+      "isotropic",
+      "z line",
+      "z-line",
+      "sarcomere",
+      "m line",
+      "h zone",
+      "h-zone",
+      "intercalated"
+     ]
+    },
+    {
+     "id": "l17.2.1",
+     "num": "17.2.1",
+     "title": "Contractile proteins (actin, myosin)",
+     "kw": [
+      "structure of contractile proteins",
+      "contractile proteins",
+      "actin",
+      "myosin",
+      "thin filament",
+      "thick filament",
+      "f actin",
+      "f-actin",
+      "g actin",
+      "g-actin",
+      "tropomyosin",
+      "troponin",
+      "meromyosin",
+      "heavy meromyosin",
+      "light meromyosin",
+      "hmm",
+      "lmm",
+      "cross arm",
+      "head",
+      "atpase",
+      "binding sites for atp",
+      "active sites for actin",
+      "polymerised protein",
+      "monomeric proteins"
+     ]
+    },
+    {
+     "id": "l17.2.2",
+     "num": "17.2.2",
+     "title": "Mechanism of muscle contraction",
+     "kw": [
+      "mechanism of muscle contraction",
+      "sliding filament theory",
+      "sliding filament",
+      "motor neuron",
+      "motor unit",
+      "neuromuscular junction",
+      "motor-end plate",
+      "motor end plate",
+      "acetylcholine",
+      "action potential",
+      "calcium ions",
+      "ca++",
+      "masking",
+      "cross bridge",
+      "cross-bridge",
+      "hydrolysis of atp",
+      "adp and pi",
+      "z lines",
+      "pulled towards",
+      "relaxation",
+      "fatigue",
+      "lactic acid",
+      "anaerobic breakdown of glycogen",
+      "myoglobin",
+      "red fibres",
+      "white fibres",
+      "aerobic muscles",
+      "mitochondria",
+      "sarcoplasmic reticulum"
+     ]
+    },
+    {
+     "id": "l17.3",
+     "num": "17.3",
+     "title": "Skeletal system (bones)",
+     "kw": [
+      "skeletal system",
+      "206 bones",
+      "axial skeleton",
+      "appendicular skeleton",
+      "80 bones",
+      "skull",
+      "cranial bones",
+      "facial bones",
+      "hyoid",
+      "u-shaped",
+      "ear ossicles",
+      "malleus",
+      "incus",
+      "stapes",
+      "occipital condyles",
+      "dicondylic",
+      "vertebral column",
+      "26 serially",
+      "vertebrae",
+      "vertebra",
+      "neural canal",
+      "atlas",
+      "cervical",
+      "thoracic",
+      "lumbar",
+      "sacral",
+      "coccygeal",
+      "c7t12l5s1co1",
+      "sternum",
+      "ribs",
+      "12 pairs",
+      "true ribs",
+      "vertebrosternal",
+      "vertebrochondral",
+      "false ribs",
+      "floating ribs",
+      "rib cage",
+      "bicephalic",
+      "girdles",
+      "pectoral girdle",
+      "pelvic girdle",
+      "clavicle",
+      "collar bone",
+      "scapula",
+      "acromion",
+      "glenoid cavity",
+      "humerus",
+      "radius",
+      "ulna",
+      "carpals",
+      "metacarpals",
+      "phalanges",
+      "femur",
+      "thigh bone",
+      "longest bone",
+      "tibia",
+      "fibula",
+      "tarsals",
+      "metatarsals",
+      "patella",
+      "knee cap",
+      "coxal bones",
+      "ilium",
+      "ischium",
+      "pubis",
+      "acetabulum",
+      "pubic symphysis",
+      "spine of the scapula"
+     ]
+    },
+    {
+     "id": "l17.4",
+     "num": "17.4",
+     "title": "Joints",
+     "kw": [
+      "joints",
+      "joint",
+      "fulcrum",
+      "fibrous joints",
+      "cartilaginous joints",
+      "synovial joints",
+      "synovial cavity",
+      "synovial fluid",
+      "flat skull bones",
+      "sutures",
+      "cranium",
+      "adjacent vertebrae",
+      "ball and socket",
+      "ball and socket joint",
+      "hinge joint",
+      "pivot joint",
+      "gliding joint",
+      "saddle joint",
+      "humerus and pectoral girdle",
+      "knee joint",
+      "atlas and axis",
+      "between the carpals",
+      "carpal and metacarpal of thumb",
+      "considerable movement",
+      "do not allow any movement",
+      "limited movements"
+     ]
+    },
+    {
+     "id": "l17.5",
+     "num": "17.5",
+     "title": "Disorders of muscular and skeletal system",
+     "kw": [
+      "disorders of muscular and skeletal system",
+      "myasthenia gravis",
+      "auto immune disorder",
+      "autoimmune",
+      "neuromuscular junction",
+      "paralysis",
+      "muscular dystrophy",
+      "progressive degeneration",
+      "genetic disorder",
+      "tetany",
+      "rapid spasms",
+      "wild contractions",
+      "low ca++",
+      "arthritis",
+      "inflammation of joints",
+      "osteoporosis",
+      "age-related",
+      "decreased bone mass",
+      "increased chances of fractures",
+      "estrogen",
+      "gout",
+      "uric acid crystals"
+     ]
+    }
+   ],
+   "pyqs": [
+    {
+     "y": "NEET 2017",
+     "s": "l17.3",
+     "q": "There are X pairs of ribs, of which Y pairs are true ribs. Find X and Y.",
+     "a": "X = 12, Y = 7. True ribs attach dorsally to the vertebral column and ventrally to the sternum."
+    },
+    {
+     "y": "NEET 2019",
+     "s": "l17.3",
+     "q": "Pick the correct statement about ribs.",
+     "a": "7 pairs vertebrosternal (true), 3 pairs vertebrochondral (false), 2 pairs vertebral (floating)."
+    },
+    {
+     "y": "NEET 2020",
+     "s": "l17.3",
+     "q": "Match floating ribs, acromion, scapula and glenoid cavity.",
+     "a": "Floating ribs: not connected to the sternum · Acromion: part of scapula, articulates with clavicle · Scapula: between 2nd and 7th ribs · Glenoid cavity: articulates with head of humerus."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "l17.3",
+     "q": "Match scapula, cranium, sternum and vertebral column.",
+     "a": "Scapula: large triangular flat bone · Cranium: fibrous joints · Sternum: flat bone · Vertebral column: cartilaginous joints."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "l17.3",
+     "q": "How many vertebrae make up the human vertebral column?",
+     "a": "26."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "l17.3",
+     "q": "Arrange the lower limb bones from top to bottom.",
+     "a": "Femur → patella → tibia → tarsals."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "l17.3",
+     "q": "Correct order of regions of the vertebral column (top to bottom)?",
+     "a": "Cervical → thoracic → lumbar → sacrum."
+    },
+    {
+     "y": "NEET 2017",
+     "s": "l17.4",
+     "q": "The joint between the atlas and the axis is of which type?",
+     "a": "Synovial (pivot) joint."
+    },
+    {
+     "y": "NEET 2024",
+     "s": "l17.4",
+     "q": "Match fibrous, cartilaginous, hinge and ball-and-socket joints with examples.",
+     "a": "Fibrous: skull bones · Cartilaginous: between vertebrae · Hinge: knee · Ball and socket: shoulder (humerus–pectoral girdle)."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "l17.2.2",
+     "q": "Why are calcium ions important in muscle contraction?",
+     "a": "Ca²⁺ binds troponin on actin filaments and removes the masking of the active sites for myosin."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "l17.2.2",
+     "q": "Which events occur during muscle contraction?",
+     "a": "I-bands shorten, Z-lines come closer, H-zone shortens, sarcomere shortens — the A-band length stays the same."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "l17.2.2",
+     "q": "Muscle contraction is initiated by a signal sent through the motor neuron, which releases…",
+     "a": "Acetylcholine at the neuromuscular junction."
+    },
+    {
+     "y": "Re-NEET 2026",
+     "s": "l17.1",
+     "q": "Movement of sperms is an example of which type of movement?",
+     "a": "Flagellar movement."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "l17.5",
+     "q": "Which hormones are important in osteoporosis?",
+     "a": "Estrogen and parathyroid hormone (PTH)."
+    },
+    {
+     "y": "NEET 2022",
+     "s": "l17.5",
+     "q": "Assertion–Reason on osteoporosis and estrogen.",
+     "a": "Assertion correct, Reason wrong (as per the paper's statements)."
+    },
+    {
+     "y": "NEET 2019",
+     "s": "l17.5",
+     "q": "Which is an inherited muscular disorder?",
+     "a": "Muscular dystrophy (progressive degeneration of skeletal muscle, mostly genetic)."
+    },
+    {
+     "y": "NEET 2021",
+     "s": "l17.5",
+     "q": "An autoimmune disorder affecting the neuromuscular junction is…",
+     "a": "Myasthenia gravis (fatigue, weakness, paralysis of skeletal muscle)."
+    },
+    {
+     "y": "NEET 2022",
+     "s": "l17.5",
+     "q": "Pick the correct disease–symptom match.",
+     "a": "Arthritis — inflammation of joints."
+    },
+    {
+     "y": "NEET 2024",
+     "s": "l17.5",
+     "q": "Which of these are autoimmune disorders?",
+     "a": "Myasthenia gravis, rheumatoid arthritis and SLE."
+    },
+    {
+     "y": "NEET 2018",
+     "s": "l17.5",
+     "q": "Disorders match (one row): gout.",
+     "a": "Gout = inflammation of joints due to accumulation of uric acid crystals."
+    },
+    {
+     "y": "NEET 2025",
+     "s": "l17.5",
+     "q": "Disorders match (one row): tetany.",
+     "a": "Tetany = rapid spasms (wild contractions) due to low Ca²⁺ in body fluid."
+    }
+   ],
+   "note": [
+    {
+     "s": "l17.1",
+     "h": "Types of movement",
+     "pts": [
+      "Amoeboid: pseudopodia (macrophages, leucocytes) · Ciliary: trachea (dust removal), ova through oviduct",
+      "Flagellar: sperm ★ · Muscular: limbs, jaws, tongue"
+     ]
+    },
+    {
+     "s": "l17.2",
+     "h": "Muscle types and structure",
+     "pts": [
+      "Skeletal (striated, voluntary) · Visceral (smooth, involuntary) · Cardiac (striated, involuntary)",
+      "Muscle → fascicles → muscle fibres (syncytium) → myofibrils",
+      "Sarcomere = one Z-line to the next · A-band (dark, myosin) · I-band (light, actin) · H-zone in the middle of A-band"
+     ]
+    },
+    {
+     "s": "l17.2.1",
+     "h": "Contractile proteins",
+     "pts": [
+      "Actin (thin): 2 F-actins + tropomyosin + troponin (troponin masks active sites at rest)",
+      "Myosin (thick): meromyosins; head + short arm (HMM) is the cross arm with ATPase and actin-binding sites; tail = LMM"
+     ]
+    },
+    {
+     "s": "l17.2.2",
+     "h": "Contraction",
+     "pts": [
+      "Motor neuron → acetylcholine at neuromuscular junction ★ → action potential → Ca²⁺ released from sarcoplasmic reticulum",
+      "Ca²⁺ binds troponin → unmasks actin sites ★ → myosin heads form cross bridges (ATP used) → actin slides to the centre",
+      "During contraction: I-band and H-zone shorten, A-band stays same ★ · Red fibres: myoglobin, many mitochondria (aerobic) · White: less myoglobin",
+      "Repeated activity → lactic acid → fatigue"
+     ]
+    },
+    {
+     "s": "l17.3",
+     "h": "Skeleton (206 bones)",
+     "pts": [
+      "Axial 80: skull 29 (cranial 8, facial 14, hyoid 1, ossicles 6) · vertebrae 26 ★ · sternum 1 · ribs 24",
+      "Vertebral formula C7 T12 L5 S1 Co1 · order: cervical → thoracic → lumbar → sacral → coccygeal ★",
+      "Ribs 12 pairs: 7 true (vertebrosternal) ★, 3 false (vertebrochondral), 2 floating ★",
+      "Appendicular 126: limbs 30 each · pectoral girdle (clavicle + scapula; glenoid cavity takes humerus head ★) · pelvic girdle (ilium + ischium + pubis = coxal bone; acetabulum)",
+      "Lower limb order: femur (longest) → patella → tibia/fibula → tarsals ★"
+     ]
+    },
+    {
+     "s": "l17.4",
+     "h": "Joints",
+     "pts": [
+      "Fibrous: no movement — skull sutures ★ · Cartilaginous: limited — between vertebrae ★",
+      "Synovial (fluid-filled cavity): ball and socket — shoulder/hip ★ · hinge — knee ★ · pivot — atlas–axis ★ · gliding — between carpals · saddle — carpal–metacarpal of thumb"
+     ]
+    },
+    {
+     "s": "l17.5",
+     "h": "Disorders",
+     "pts": [
+      "Myasthenia gravis: autoimmune, neuromuscular junction ★ · Muscular dystrophy: genetic degeneration ★",
+      "Tetany: low Ca²⁺ → spasms ★ · Arthritis: inflamed joints ★ · Gout: uric acid crystals in joints ★",
+      "Osteoporosis: low bone mass, fractures; low estrogen is a common cause ★"
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "s": "l17.2.2",
+     "q": "During muscle contraction, which band does NOT change in length?",
+     "o": [
+      "I-band",
+      "H-zone",
+      "A-band",
+      "Sarcomere"
+     ],
+     "a": 2,
+     "w": "Filaments slide; the thick (myosin) filaments don't shorten, so the A-band stays the same."
+    },
+    {
+     "s": "l17.2.1",
+     "q": "At rest, which protein masks the active sites on actin?",
+     "o": [
+      "Myosin",
+      "Troponin",
+      "Tropomyosin only",
+      "Myoglobin"
+     ],
+     "a": 1,
+     "w": "A subunit of troponin masks the myosin-binding active sites on F-actin."
+    },
+    {
+     "s": "l17.2.2",
+     "q": "Red muscle fibres are red because they contain plenty of:",
+     "o": [
+      "Haemoglobin",
+      "Myoglobin",
+      "Cytochrome only",
+      "Melanin"
+     ],
+     "a": 1,
+     "w": "Myoglobin stores oxygen; red fibres are aerobic with many mitochondria."
+    },
+    {
+     "s": "l17.3",
+     "q": "How many bones are in the human skull (as per NCERT)?",
+     "o": [
+      "22",
+      "26",
+      "29",
+      "33"
+     ],
+     "a": 2,
+     "w": "8 cranial + 14 facial + 1 hyoid + 6 ear ossicles = 29."
+    },
+    {
+     "s": "l17.3",
+     "q": "Floating ribs are the:",
+     "o": [
+      "1st–7th pairs",
+      "8th–10th pairs",
+      "11th–12th pairs",
+      "1st pair only"
+     ],
+     "a": 2,
+     "w": "The last 2 pairs are not connected ventrally."
+    },
+    {
+     "s": "l17.3",
+     "q": "The glenoid cavity articulates with the:",
+     "o": [
+      "Head of femur",
+      "Head of humerus",
+      "Ulna",
+      "Clavicle"
+     ],
+     "a": 1,
+     "w": "Glenoid cavity of the scapula receives the head of the humerus — shoulder joint."
+    },
+    {
+     "s": "l17.4",
+     "q": "The knee joint is an example of a:",
+     "o": [
+      "Pivot joint",
+      "Hinge joint",
+      "Saddle joint",
+      "Gliding joint"
+     ],
+     "a": 1,
+     "w": "Knee = hinge joint (movement in one plane)."
+    },
+    {
+     "s": "l17.4",
+     "q": "Joints between adjacent vertebrae are:",
+     "o": [
+      "Fibrous",
+      "Cartilaginous",
+      "Ball and socket",
+      "Saddle"
+     ],
+     "a": 1,
+     "w": "Cartilaginous joints allow limited movement."
+    },
+    {
+     "s": "l17.5",
+     "q": "Rapid spasms due to low Ca²⁺ in body fluid is called:",
+     "o": [
+      "Tetany",
+      "Gout",
+      "Myasthenia gravis",
+      "Arthritis"
+     ],
+     "a": 0,
+     "w": "Tetany."
+    },
+    {
+     "s": "l17.1",
+     "q": "Macrophages and leucocytes in blood show:",
+     "o": [
+      "Ciliary movement",
+      "Flagellar movement",
+      "Amoeboid movement",
+      "Muscular movement"
+     ],
+     "a": 2,
+     "w": "They move by pseudopodia — amoeboid movement."
+    }
+   ]
+  }
+ ]
+}
