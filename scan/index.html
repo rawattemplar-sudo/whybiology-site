@@ -233,7 +233,7 @@ function useAI(a){
     render(sec, a.alts.map(id => SECS.find(s => s.id === id)).filter(Boolean), a.seen);
     return true;
   }
-  if (!a.id && a.chapter && !DATA.chapters.some(c => c.name.toLowerCase() === a.chapter.toLowerCase())){
+  if (!a.id && a.chapter && !DATA.chapters.some(c => a.chapter.toLowerCase().includes(c.name.toLowerCase().split(' and ')[0]))){
     $('empty').style.display = ''; $('result').classList.remove('on');
     $('empty').querySelector('h2').textContent = 'This chapter is coming soon';
     $('empty').querySelector('.steps').innerHTML = `<li>Our AI thinks this is from <b>${esc(a.chapter)}</b>${a.seen ? ' (' + esc(a.seen) + ')' : ''}.</li><li>Right now the scanner covers Breathing, Body Fluids and Locomotion. More chapters are being added.</li>`;
