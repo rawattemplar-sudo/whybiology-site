@@ -184,7 +184,7 @@ function match(text){
   const res = SECS.map(s => {
     let sc = 0, hits = [];
     s.terms.forEach((k, i) => {
-      let ok = T.includes(' ' + k + ' ') || (k.length > 4 && T.includes(' ' + k)) ;
+      let ok = T.includes(' ' + k + ' ') || T.includes(' ' + k + 's ') || T.includes(' ' + k + 'es ');
       if (!ok && !k.includes(' ') && k.length >= 7) ok = toks.some(t => lev1(t, k));
       if (ok){ sc += s.w[i]; hits.push(k); }
     });
