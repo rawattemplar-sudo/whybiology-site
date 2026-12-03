@@ -16,85 +16,96 @@
    PICTURE: the drop zone itself, then the matched NCERT section with an importance meter
    COLOUR and TYPE: WhyBiology notebook — paper, ink, mustard highlighter, crimson, forest green; Plus Jakarta Sans
    LAYOUT: header, tool (drop zone | result), tabs: PYQs / one-page note / quiz */
-:root{color-scheme:light;--paper:#f4efe6;--card:#fffdf8;--ink:#232323;--soft:#3b342c;--mute:#6b645a;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--blush:#f3cfc8;--blue:#4a5aa8}
+:root{color-scheme:light;--paper:#f6f2ea;--card:#fffdf9;--ink:#232323;--soft:#3b342c;--mute:#706a60;--line:#e6ddcf;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--mus2:#fbefc6;--blue:#4a5aa8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background-color:#efe8dc;background-image:radial-gradient(#ddd4c5 1px,transparent 1.2px);background-size:30px 30px;color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper) radial-gradient(#e4dccd 1px,transparent 1.2px) 0 0/28px 28px;color:var(--ink);font:16.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.hl{background:linear-gradient(transparent 58%,var(--mus) 58%,var(--mus) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-header{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--soft)}
-header .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
-.logo .q{width:34px;height:34px;border-radius:50%;background:#fff6e4;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:21px;color:var(--red)}
-.logo .pill{background:var(--ink);border-radius:999px;padding:5px 13px;font-weight:800;font-size:15px;color:#fff6e4}.logo .pill i{font-style:normal;color:var(--mus)}
-header nav{margin-left:auto;display:flex;gap:4px}header nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:9px}header nav a:hover{background:#fbefc4}
-h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
-h2{font-size:26px;line-height:1.15;margin:0 0 4px;font-weight:800}
-.lead{font-size:18px;color:var(--soft);margin:0 0 6px;max-width:40em}
-.tag{display:inline-block;border:2px solid var(--ink);background:var(--blush);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
-.top{padding:34px 0 18px}
-.tool{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;padding-bottom:60px}
-.box{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:20px}
-#drop{display:grid;place-items:center;text-align:center;gap:10px;min-height:300px;border:3px dashed #b9ad98;border-radius:14px;background:#fbf7ef;padding:22px;cursor:pointer;transition:background .15s,border-color .15s}
-#drop.over{background:#fbefc4;border-color:var(--ink)}
-#drop img{max-width:100%;max-height:260px;border-radius:10px;border:2px solid var(--ink)}
-#drop b{font-size:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:inherit;font-weight:800;font-size:17px;border:2.5px solid var(--ink);border-radius:12px;padding:11px 18px;min-height:48px;background:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.btn.red{background:var(--red);color:#fff}.btn.mus{background:var(--mus)}.btn.sm{font-size:14px;padding:6px 12px;min-height:38px;box-shadow:2px 2px 0 var(--ink)}
-.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.small{font-size:14px;color:var(--mute)}
-.or{display:flex;align-items:center;gap:10px;margin:14px 0 8px;color:var(--mute);font-size:14px;font-weight:600}.or::before,.or::after{content:"";flex:1;height:2px;background:#ddd2c0}
-textarea{width:100%;min-height:86px;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--soft);border-radius:12px;background:#fff;resize:vertical}
-textarea:focus{outline:3px solid var(--mus)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+main.wrap{max-width:760px}
+.hl{background:linear-gradient(transparent 60%,var(--mus) 60%,var(--mus) 92%,transparent 92%)}
+header{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:58px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo .q{width:30px;height:30px;border-radius:50%;background:#fff6e4;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--red)}
+.logo .pill{background:var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;color:#fff6e4}.logo .pill i{font-style:normal;color:var(--mus)}
+header nav{margin-left:auto;display:flex;gap:2px}header nav a{text-decoration:none;font-weight:600;font-size:15px;padding:7px 11px;border-radius:9px;color:var(--soft)}header nav a:hover{background:var(--mus2)}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:0;font-weight:800;letter-spacing:-.01em}
+.lead{font-size:16.5px;color:var(--mute);margin:0}
+.top{padding:30px 0 18px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 2px rgba(60,45,20,.04),0 8px 24px -12px rgba(60,45,20,.12);padding:18px}
+.stack{display:grid;gap:16px;padding-bottom:56px}
+#drop{display:grid;place-items:center;text-align:center;gap:8px;min-height:190px;border:2px dashed #d6cab6;border-radius:14px;background:#fbf8f2;padding:20px;cursor:pointer;transition:background .15s,border-color .15s}
+#drop:hover,#drop.over{background:var(--mus2);border-color:#c9a648}
+#drop img{max-width:100%;max-height:240px;border-radius:10px;display:block;margin:0 auto}
+#drop b{font-size:18px}
+.camicon{width:52px;height:52px;border-radius:14px;background:var(--mus);display:grid;place-items:center;margin:0 auto 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;background:#fff;color:var(--ink);cursor:pointer;transition:background .15s}
+.btn:hover{background:#f8f3ea}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:#b33333}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}.btn.dark:hover{background:#3a3a3a}
+.btn.sm{font-size:14px;padding:6px 12px;min-height:38px}
+.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible,.opt:focus-visible,#drop:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.small{font-size:13.5px;color:var(--mute)}
+.typerow{display:flex;gap:8px;margin-top:12px;align-items:stretch}
+textarea{flex:1;min-height:46px;height:46px;font:inherit;font-size:15.5px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;resize:none;line-height:1.4}
+textarea:focus{outline:2px solid var(--mus);border-color:#d9b84e}
+.meta{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.covers{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.covers span{font-size:12.5px;font-weight:600;background:#f1ebe0;color:var(--soft);border-radius:999px;padding:3px 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.cover{margin-top:14px;font-size:14px;color:var(--mute)}.cover b{color:var(--ink)}
-#prog{display:none;margin-top:14px}#prog.on{display:block}
-.bar{height:14px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.bar div{height:100%;width:0;background:var(--mus);transition:width .3s}
-/* result */
-#empty{display:grid;gap:14px}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
-.steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:var(--mus);display:grid;place-items:center;font-weight:800}
-#result{display:none;scroll-margin-top:80px}#result.on{display:block}
-.match{display:grid;gap:8px}
-.where{font-size:14px;color:var(--mute);font-weight:700}
-.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;padding:12px 14px;border-radius:12px;border:2px solid var(--ink)}
-.meter.hi{background:#fde8e3}.meter.mid{background:#fbf1cf}.meter.lo{background:#eef0f7}
-.dots{display:flex;gap:5px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:#fff}.dots i.on{background:var(--red)}
-.meter strong{font-size:19px}
-.alt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
-.aitag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#5b4a1a;background:#fbefc6;border-radius:999px;padding:3px 10px;margin:2px 0 6px}
-.aibtn{font:inherit;font-size:14px;font-weight:700;border:2px dashed #b8892a;border-radius:999px;background:#fffaf0;color:#5b4a1a;padding:5px 12px;cursor:pointer;min-height:36px}
-.chip{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--soft);border-radius:999px;background:#fff;padding:5px 12px;cursor:pointer;min-height:36px}
-.chip:hover{background:#fbefc4}
-.tabs{display:flex;gap:6px;margin:18px 0 12px;border-bottom:2.5px solid var(--ink)}
-.tabs button{font:inherit;font-weight:800;font-size:16px;border:2.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:#efe6d6;padding:9px 14px;cursor:pointer;margin-bottom:-2.5px;min-height:44px}
-.tabs button[aria-selected=true]{background:var(--card)}
-.pane{display:none}.pane.on{display:block}
-.pyq{border:2px solid var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
-.pyq .y{display:inline-block;font-size:13px;font-weight:800;background:var(--ink);color:#fff6e4;border-radius:7px;padding:1px 8px;margin-right:6px}
-.pyq .y.rel{background:var(--blue)}
-.pyq p{margin:6px 0 0;font-weight:600;white-space:pre-line}
-.po{margin:8px 0 0;padding-left:28px;list-style:none;counter-reset:o}.po li{counter-increment:o;position:relative;margin:3px 0;font-size:16px}.po li::before{content:'(' counter(o) ')';position:absolute;left:-28px;font-weight:700;color:var(--mute)}
-.pyq details{margin-top:8px}.pyq summary{cursor:pointer;color:var(--red);font-weight:800;font-size:15px}
-.pyq .ans{margin:6px 0 0;padding:8px 10px;background:#eaf4ef;border-radius:9px;font-size:16px}
-.note h3{font-size:17px;margin:12px 0 4px}.note ul{margin:0;padding-left:20px}.note li{margin:2px 0;font-size:16px}
-.note .me{background:#fbefc4;border-radius:10px;padding:4px 10px 8px;margin:6px -10px}
-.star{color:var(--red);font-weight:800}
-.qq{border:2px solid var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}
-.qq p{margin:0 0 8px;font-weight:700}
-.opts{display:grid;gap:6px}
-.opt{font:inherit;font-size:16px;text-align:left;border:2px solid #cfc4b1;border-radius:10px;background:#fbf7ef;padding:8px 12px;cursor:pointer;min-height:44px}
-.opt.right{background:#d8eee3;border-color:var(--green)}.opt.wrong{background:#f7d9d4;border-color:var(--red)}
-.why{display:none;margin-top:8px;font-size:15px;color:var(--soft)}.why.on{display:block}
-.score{font-weight:800;font-size:18px;margin-top:6px}
-.read{margin-top:14px}.read summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mute)}.read pre{white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace;background:#f4efe6;border-radius:10px;padding:10px;max-height:180px;overflow:auto}
-.pick{margin-top:12px}.pick select{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--soft);border-radius:10px;background:#fff;min-height:44px;max-width:100%}
+#prog{display:none;margin-top:12px}#prog.on{display:block}
+.bar{height:6px;border-radius:6px;background:#efe7d9;overflow:hidden}.bar div{height:100%;width:0;background:var(--mus);transition:width .3s}
+/* intro / not sure */
+#empty{display:grid;gap:12px}
+#empty h2{font-size:18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{font-size:14px;color:var(--soft);font-weight:600;display:grid;gap:6px;align-content:start}
+.steps li::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--mus2);color:#6b5414;display:grid;place-items:center;font-weight:800;font-size:13px}
+#empty.warn .steps{grid-template-columns:1fr}#empty.warn .steps li{display:block}#empty.warn .steps li::before{display:none}
+.pick summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--soft);list-style:none}.pick summary::-webkit-details-marker{display:none}.pick summary::after{content:" ▾";color:var(--mute)}
+.pick select{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:42px;max-width:100%;margin-top:10px}
 .secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:2px solid var(--soft)}
-@media(max-width:900px){.tool{grid-template-columns:1fr}#drop{min-height:220px}header nav{display:none}}
-@media print{header,.tool>.box:first-child,.tabs,footer,.alt,.read,.pick,#printBtn{display:none!important}body{background:#fff}.box{box-shadow:none;border:0}.pane{display:none!important}.pane.note-p{display:block!important}}
+/* result */
+#result{display:none;scroll-margin-top:76px}#result.on{display:block}
+.match{display:grid;gap:10px}
+.where{font-size:12.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.meter{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;font-size:14.5px;color:var(--soft)}
+.meter.hi{background:#fcebe6}.meter.mid{background:#fbf3d9}.meter.lo{background:#eef0f6}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;background:#e2d8c8}.dots i.on{background:var(--red)}
+.meter strong{font-size:15.5px;color:var(--ink)}
+.alt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.alt:empty,#rAi:empty{display:none}
+.aitag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#6b5414}
+.aibtn{font:inherit;font-size:13.5px;font-weight:700;border:1px dashed #c9a648;border-radius:999px;background:#fffaf0;color:#6b5414;padding:5px 12px;cursor:pointer;min-height:34px}
+.chip{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;background:#fff;padding:5px 12px;cursor:pointer;min-height:34px;color:var(--soft)}
+.chip:hover{background:var(--mus2);border-color:#e2cf8f}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px 0 14px;background:#f1ebe0;border-radius:12px;padding:4px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:9px;background:transparent;color:var(--mute);padding:8px 10px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(60,45,20,.12)}
+.pane{display:none}.pane.on{display:block}
+.pyq,.qq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.pyq .y{display:inline-block;font-size:12px;font-weight:700;background:#f1ebe0;color:var(--soft);border-radius:6px;padding:2px 8px}
+.pyq .y.rel{background:#e7eaf6;color:var(--blue)}
+.pyq p{margin:8px 0 0;font-weight:600;white-space:pre-line}
+.po{margin:10px 0 0;padding:0;list-style:none;counter-reset:o;display:grid;gap:2px}.po li{counter-increment:o;position:relative;padding:4px 0 4px 30px;font-size:15.5px}.po li::before{content:counter(o);position:absolute;left:0;top:5px;width:21px;height:21px;border-radius:50%;background:#f4efe6;font-size:12px;font-weight:700;color:var(--mute);display:grid;place-items:center}
+.pyq details{margin-top:8px}.pyq summary{cursor:pointer;color:var(--red);font-weight:700;font-size:14px;list-style:none}.pyq summary::-webkit-details-marker{display:none}.pyq summary::before{content:"Show answer"}.pyq details[open] summary::before{content:"Hide answer"}
+.pyq .ans{margin:8px 0 0;padding:10px 12px;background:#edf6f1;border-radius:10px;font-size:15px}
+.star{color:var(--red);font-weight:800}
+.qq p{margin:0 0 10px;font-weight:700}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;font-size:15.5px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fbf8f2;padding:9px 12px;cursor:pointer;min-height:44px}
+.opt:hover{background:var(--mus2)}
+.opt.right{background:#dcefe5;border-color:#7fb69c}.opt.wrong{background:#f8dfda;border-color:#de9a8f}
+.why{display:none;margin-top:8px;font-size:14.5px;color:var(--soft)}.why.on{display:block}
+.score{font-weight:800;font-size:17px;margin-top:6px}
+.read{margin-top:14px}.read summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mute)}.read pre{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,monospace;background:#f6f2ea;border-radius:10px;padding:10px;max-height:160px;overflow:auto}
+footer{padding:22px 0 36px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);text-align:center}
+/* after a result: shrink the scanner */
+body.done .top .lead{display:none}body.done .top{padding:18px 0 12px}
+body.done #drop{min-height:0;padding:10px}body.done #drop img{max-height:110px}body.done #dropInner .small{margin-top:4px!important}
+@media(max-width:640px){header nav{display:none}.covers .soon{display:none}.steps{grid-template-columns:1fr}.steps li{grid-template-columns:26px 1fr;align-items:center}.card{padding:14px;border-radius:16px}#drop{min-height:160px}.top{padding:22px 0 14px}}
+@media print{header,#scanCard,.tabs,footer,.alt,.read,.pick{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}.pane{display:none!important}.pane.note-p{display:block!important}}
 @media(prefers-reduced-motion:reduce){.bar div{transition:none}}
 </style>
 </head>
@@ -106,37 +117,40 @@ footer{padding:26px 0 40px;color:var(--mute);font-size:13px;border-top:2px solid
 
 <main class="wrap">
   <div class="top">
-    <span class="tag">New · PYQ Scanner</span>
     <h1>Is this NCERT line <span class="hl">important</span>?</h1>
-    <p class="lead">Snap any NCERT paragraph or diagram. See the NEET questions asked from it, a one-page note and a quick quiz.</p>
+    <p class="lead">Snap a paragraph or diagram. See the NEET PYQs asked from it, a note and a quick quiz.</p>
   </div>
 
-  <div class="tool">
-    <div class="box">
+  <div class="stack">
+    <div class="card" id="scanCard">
       <input id="file" type="file" accept="image/*" hidden>
       <div id="drop" tabindex="0" role="button" aria-label="Upload or take a photo of an NCERT page">
         <div id="dropInner">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="40" rx="8" fill="#fff6e4" stroke="#232323" stroke-width="3"/><circle cx="32" cy="34" r="11" fill="#f2c94c" stroke="#232323" stroke-width="3"/><rect x="20" y="8" width="18" height="9" rx="3" fill="#232323"/></svg>
+          <div class="camicon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#232323" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
           <div><b>Upload or snap an NCERT page</b></div>
-          <div class="small">Screenshot, photo or diagram · or paste with Ctrl + V</div>
+          <div class="small">Paragraph, diagram or photo · paste with Ctrl + V</div>
         </div>
       </div>
       <div id="prog"><div class="small" id="progTxt" style="margin-bottom:6px">Reading your screenshot…</div><div class="bar"><div id="progBar"></div></div></div>
-      <div class="or">or type / paste a line</div>
-      <textarea id="txt" placeholder="e.g. The partial pressure of oxygen in alveoli is 104 mm Hg…"></textarea>
-      <div class="row" style="margin-top:10px"><button class="btn mus sm" id="goTxt">Find PYQs</button><span class="small">Photos are checked by our AI helper only to find the NCERT part. We don’t store them.</span></div>
-      <p class="cover">Now covering: <b>Breathing and Exchange of Gases · Body Fluids and Circulation · Locomotion and Movement</b>. More chapters coming.</p>
+      <div class="typerow">
+        <textarea id="txt" rows="1" aria-label="Or type a line from NCERT" placeholder="…or type a line from NCERT"></textarea>
+        <button class="btn dark" id="goTxt">Find</button>
+      </div>
+      <div class="meta">
+        <div class="covers"><span>Breathing</span><span>Body Fluids</span><span>Locomotion</span><span class="soon" style="background:none;padding-left:2px">· more soon</span></div>
+        <span class="small">Photos aren’t stored.</span>
+      </div>
     </div>
 
-    <div class="box" aria-live="polite">
+    <div class="card" aria-live="polite">
       <div id="empty">
         <h2>How it works</h2>
         <ol class="steps">
-          <li>Snap or upload a paragraph or diagram from your NCERT.</li>
-          <li>We find the exact NCERT section it comes from.</li>
-          <li>See every NEET PYQ asked from it, then revise and test yourself.</li>
+          <li>Snap a paragraph or diagram from NCERT.</li>
+          <li>We find the exact NCERT section.</li>
+          <li>See its NEET PYQs, revise and test yourself.</li>
         </ol>
-        <div class="pick"><label class="small" for="chSel">No screenshot? Pick a chapter:</label><br><select id="chSel"><option value="">Choose a chapter…</option></select><div class="secs" id="secList"></div></div>
+        <details class="pick" id="pickBox"><summary>Or browse by chapter</summary><select id="chSel" aria-label="Chapter"><option value="">Choose a chapter…</option></select><div class="secs" id="secList"></div></details>
       </div>
       <div id="result">
         <div class="match">
@@ -234,7 +248,7 @@ function useAI(a){
     return true;
   }
   if (!a.id && a.chapter && !DATA.chapters.some(c => a.chapter.toLowerCase().includes(c.name.toLowerCase().split(' and ')[0]))){
-    $('empty').style.display = ''; $('result').classList.remove('on');
+    $('empty').style.display = ''; $('empty').classList.add('warn'); $('result').classList.remove('on');
     $('empty').querySelector('h2').textContent = 'This chapter is coming soon';
     $('empty').querySelector('.steps').innerHTML = `<li>Our AI thinks this is from <b>${esc(a.chapter)}</b>${a.seen ? ' (' + esc(a.seen) + ')' : ''}.</li><li>Right now the scanner covers Breathing, Body Fluids and Locomotion. More chapters are being added.</li>`;
     return true;
@@ -245,7 +259,7 @@ function useAI(a){
 async function readImage(file){
   lastFile = file; lastText = ''; aiUsed = false;
   const url = URL.createObjectURL(file);
-  $('dropInner').innerHTML = `<img src="${url}" alt="Your screenshot"><div class="small" style="margin-top:8px">Tap to try another</div>`;
+  $('dropInner').innerHTML = `<img src="${url}" alt="Your screenshot"><div class="small" style="margin-top:8px">Tap to scan another</div>`;
   progress(0.15, 'Looking at your page…');
   let a = null;
   try { a = await askAI({image: await toJpeg(file), mediaType: 'image/jpeg'}); } catch (e){ a = {error: 'resize'}; }
@@ -284,11 +298,11 @@ function show(text, fromImage){
     return;
   }
   if (!best || best.sc < 1.2){
-    $('empty').style.display = ''; $('result').classList.remove('on');
+    $('empty').style.display = ''; $('empty').classList.add('warn'); $('result').classList.remove('on');
     const ch = r[0] && r[0].sc > 0 ? r[0].s.ch : null;
     $('empty').querySelector('h2').textContent = ch ? 'Not sure which part this is' : 'We couldn’t match this yet';
     $('empty').querySelector('.steps').innerHTML = `<li>${ch ? 'It looks like <b>' + esc(ch.name) + '</b>. Pick the section below.' : 'This may be from a chapter we haven’t added yet, or the image was unclear.'}</li><li>Try a sharper, straight screenshot, or type one line from the page.</li>`;
-    if (ch){ $('chSel').value = ch.id; listSecs(ch.id); }
+    $('pickBox').open = true; if (ch){ $('chSel').value = ch.id; listSecs(ch.id); }
     if (!aiUsed && (lastFile || lastText)) $('empty').querySelector('.steps').insertAdjacentHTML('beforeend', '<li><button class="aibtn" id="aiBtn2">Let AI check ✨</button></li>');
     return;
   }
@@ -296,11 +310,11 @@ function show(text, fromImage){
 }
 function render(sec, alts, seen, byKeywords){
   const ch = sec.ch, pyqs = ch.pyqs.filter(p => p.s === sec.id), [cls, label, dots] = level(pyqs.length);
-  $('empty').style.display = 'none'; $('result').classList.add('on');
+  $('empty').style.display = 'none'; $('result').classList.add('on'); document.body.classList.add('done');
   $('rWhere').textContent = `${ch.cls} · ${ch.name} · NCERT ${sec.num}`;
   $('rTitle').textContent = sec.title;
   $('rMeter').className = 'meter ' + cls;
-  $('rMeter').innerHTML = `<span class="dots">${[0,1,2,3,4].map(i => `<i class="${i < Math.min(dots, 5) ? 'on' : ''}"></i>`).join('')}</span><strong>${label}</strong><span>${pyqs.length ? `Asked <b>${pyqs.length}</b> time${pyqs.length > 1 ? 's' : ''} in ${DATA.nPapers} NEET papers` : 'No question from this exact part in the last ' + DATA.nPapers + ' papers — still read it, NEET can ask any NCERT line'}</span>`;
+  $('rMeter').innerHTML = `<span class="dots" aria-hidden="true">${[0,1,2,3,4].map(i => `<i class="${i < Math.min(dots, 5) ? 'on' : ''}"></i>`).join('')}</span><strong>${label}</strong><span>${pyqs.length ? `Asked <b>${pyqs.length}</b> time${pyqs.length > 1 ? 's' : ''} in ${DATA.nPapers} NEET papers` : 'No question from this exact part in the last ' + DATA.nPapers + ' papers — still read it, NEET can ask any NCERT line'}</span>`;
   $('rAi').innerHTML = seen ? `<span class="aitag">✨ AI match · ${esc(seen)}</span>` : (byKeywords && !aiUsed && (lastFile || lastText) ? '<button class="aibtn" id="aiBtn">Wrong part? Let AI check ✨</button>' : '');
   $('rAlt').innerHTML = alts.length ? '<span class="small">Not this part?</span>' + alts.map(a => `<button class="chip" data-s="${a.id}">${esc(a.num)} ${esc(a.title)}</button>`).join('') : '';
   // PYQs
@@ -330,7 +344,7 @@ function render(sec, alts, seen, byKeywords){
 function card(p, rel){
   const opts = p.o ? '<ol class="po">' + p.o.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : '';
   const ans = p.o ? `<b>Answer: (${p.a + 1}) ${esc(p.o[p.a])}</b>${p.w ? '<br>' + esc(p.w) : ''}` : esc(p.a);
-  return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span><p>${esc(p.q)}</p>${opts}<details><summary>Show answer</summary><div class="ans">${ans}</div></details></div>`;
+  return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span><p>${esc(p.q)}</p>${opts}<details><summary></summary><div class="ans">${ans}</div></details></div>`;
 }
 function tab(p){ document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); document.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + p)); }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.p); });
