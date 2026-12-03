@@ -6,6 +6,53 @@ import re, sys, asyncio, subprocess
 D = '/home/claude/whybiology-site/scan/notes'
 name = sys.argv[1]
 raw = open(f'{D}/src/{name}.secs.html').read()
+import json, html as _h
+_data = json.load(open('/home/claude/whybiology-site/scan/data.json'))
+_ch = next((c for c in _data['chapters'] if c['id'] == name), None)
+def _short(q):
+    q = q.split('\n')[0].strip()
+    for pre in ['Which of the following ', 'Which one of the following ', 'Select the ', 'Identify the ', 'Choose the ']:
+        if q.startswith(pre): q = q[len(pre)].upper() + q[len(pre)+1:]
+    if len(q) > 95: q = q[:92].rsplit(' ', 1)[0] + '…'
+    return q
+def _asked(m):
+    sid = m.group(1); ps = [p for p in _ch['pyqs'] if p['s'] == sid]
+    if not ps: return ''
+    order = lambda p: (0 if p['y'].startswith('Re') else 1, p['y'])
+    ps = sorted(ps, key=lambda p: p['y'].replace('Re-NEET 2026', 'NEET 2026b'), reverse=True)
+    rows = []
+    for p in ps:
+        y = p['y'].replace('NEET ', '')
+        q = p['q']; ans = p['o'][p['a']]
+        if q.startswith(('Match', 'Statement', 'Assertion', 'Given below')) or re.match(r'^([A-Ea-e]|[ivx]+)(,? ?(and )?([A-Ea-e]|[ivx]+))*( only| are true| are correct)?$', ans) or len(ans) > 70 or ans.startswith(('Both', 'A is', 'Statement')) or ans[:2] in ('A-', 'a-', 'i-') or ',' in ans and len(ans) < 14:
+            line = f"{_h.escape(_short(q))} → {_h.escape(p['w'])}"
+            if q.startswith(('Statement', 'Assertion')): line = _h.escape(p['w'])
+        else:
+            line = f"{_h.escape(_short(q))} → <b>{_h.escape(ans)}</b>"
+        rows.append(f'<p><span class="yr">{y}</span>{line}</p>')
+    n = len(ps)
+    return f'<div class="asked"><h4>Asked in NEET{f" ({n} times)" if n > 1 else ""}</h4>' + ''.join(rows) + '</div>'
+raw = re.sub(r'<!--asked:([\w.]+)-->', _asked, raw)
+def _badge(m):
+    n = len([p for p in _ch['pyqs'] if p['s'] == m.group(1)])
+    return f'<span class="pyq{" hot" if n >= 4 else ""}">NEET ×{n}</span>' if n else '<span class="pyq none">Not asked yet</span>'
+def _where(m):
+    secs = _ch['sections']; cnt = [len([p for p in _ch['pyqs'] if p['s'] == x['id']]) for x in secs]
+    tot = sum(cnt); mx = max(cnt) or 1; rows = len(secs); H = rows * 15 + 8
+    top3 = sorted(zip(cnt, secs), key=lambda t: -t[0])[:3]; t3 = sum(c for c, _ in top3)
+    bars = ''; txt = ''
+    for i, (c, x) in enumerate(zip(cnt, secs)):
+        y = 4 + i * 15; w = round(360 * c / mx)
+        if c: bars += f'<rect class="ink {"wr" if c >= 4 else "wm"}" x="250" y="{y}" width="{w}" height="11" rx="3"/>'
+        t = _h.escape(x['title']); t = t if len(t) <= 38 else t[:36] + '…'
+        txt += f'<text class="lbl s" x="4" y="{y+10}">{x["num"]} {t}</text>'
+        txt += f'<text class="lbl s{" r" if c >= 4 else ""}" x="{256 + w if c else 256}" y="{y+10}">{("×" + str(c)) if c else "not asked yet"}</text>'
+    names = ', '.join(_h.escape(x['title'].split(':')[0].lower()) for _, x in top3)
+    return (f'<section class="sec"><div class="sh"><span class="n" style="background:var(--ink)">★</span><h2>Where NEET asks from in this chapter'
+            f'<small>{tot} questions in 11 papers · {names} give {t3} of them</small></h2></div>'
+            f'<figure class="full" style="margin:1mm 0 0"><svg viewBox="0 0 700 {H}" role="img" aria-label="Number of NEET questions from each section"><g class="rough">{bars}</g>{txt}</svg></figure></section>')
+raw = re.sub(r'<!--where-->', _where, raw)
+raw = re.sub(r'<!--badge:([\w.]+)-->', _badge, raw)
 meta = re.search(r'<!--meta[^>]*-->', raw).group(0)
 tag = re.search(r'tag="([^"]+)"', meta).group(1)
 title = re.search(r'<!--title-->(.*?)<!--/title-->', raw, re.S).group(1)

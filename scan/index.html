@@ -182,7 +182,7 @@ body.done #drop{min-height:0;padding:10px}body.done #drop img{max-height:110px}b
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const NOTES = {breathing: 5, bodyfluids: 7, locomotion: 6};
+const NOTES = {breathing: 5, bodyfluids: 7, locomotion: 6, humanrepro: 7, inheritance: 8, biotech: 8};
 let DATA = null, SECS = [], worker = null, lastRead = '', lastFile = null, lastText = '', aiUsed = false;
 
 // ---------- matching ----------
