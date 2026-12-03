@@ -86,6 +86,8 @@ textarea:focus{outline:2px solid var(--mus);border-color:#d9b84e}
 .pane{display:none}.pane.on{display:block}
 .pyq,.qq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
 .pyq .y{display:inline-block;font-size:12px;font-weight:700;background:#f1ebe0;color:var(--soft);border-radius:6px;padding:2px 8px}
+.pyq .qfig{display:block;max-width:100%;max-height:260px;margin:10px 0 2px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.pyq .y.dg{background:#fbefc6;color:#6b5414;margin-left:4px}
 .pyq .y.rel{background:#e7eaf6;color:var(--blue)}
 .pyq p{margin:8px 0 0;font-weight:600;white-space:pre-line}
 .po{margin:10px 0 0;padding:0;list-style:none;counter-reset:o;display:grid;gap:2px}.po li{counter-increment:o;position:relative;padding:4px 0 4px 30px;font-size:15.5px}.po li::before{content:counter(o);position:absolute;left:0;top:5px;width:21px;height:21px;border-radius:50%;background:#f4efe6;font-size:12px;font-weight:700;color:var(--mute);display:grid;place-items:center}
@@ -137,7 +139,7 @@ body.done #drop{min-height:0;padding:10px}body.done #drop img{max-height:110px}b
         <button class="btn dark" id="goTxt">Find</button>
       </div>
       <div class="meta">
-        <div class="covers"><span>Breathing</span><span>Body Fluids</span><span>Locomotion</span><span class="soon" style="background:none;padding-left:2px">· more soon</span></div>
+        <div class="covers"><span>Breathing</span><span>Body Fluids</span><span>Locomotion</span><span>Human Reproduction</span><span>Genetics</span><span>Biotech</span><span class="soon" style="background:none;padding-left:2px">· more soon</span></div>
         <span class="small">Photos aren’t stored.</span>
       </div>
     </div>
@@ -180,6 +182,7 @@ body.done #drop{min-height:0;padding:10px}body.done #drop img{max-height:110px}b
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NOTES = {breathing: 5, bodyfluids: 7, locomotion: 6};
 let DATA = null, SECS = [], worker = null, lastRead = '', lastFile = null, lastText = '', aiUsed = false;
 
 // ---------- matching ----------
@@ -250,7 +253,7 @@ function useAI(a){
   if (!a.id && a.chapter && !DATA.chapters.some(c => a.chapter.toLowerCase().includes(c.name.toLowerCase().split(' and ')[0]))){
     $('empty').style.display = ''; $('empty').classList.add('warn'); $('result').classList.remove('on');
     $('empty').querySelector('h2').textContent = 'This chapter is coming soon';
-    $('empty').querySelector('.steps').innerHTML = `<li>Our AI thinks this is from <b>${esc(a.chapter)}</b>${a.seen ? ' (' + esc(a.seen) + ')' : ''}.</li><li>Right now the scanner covers Breathing, Body Fluids and Locomotion. More chapters are being added.</li>`;
+    $('empty').querySelector('.steps').innerHTML = `<li>Our AI thinks this is from <b>${esc(a.chapter)}</b>${a.seen ? ' (' + esc(a.seen) + ')' : ''}.</li><li>Right now the scanner covers ${DATA.chapters.map(c => esc(c.name)).join(', ')}. More chapters are being added.</li>`;
     return true;
   }
   if (sec){ render(sec, a.alts.map(id => SECS.find(s => s.id === id)).filter(Boolean), a.seen); return true; }
@@ -326,8 +329,8 @@ function render(sec, alts, seen, byKeywords){
   h += `<p class="small">Chapter weightage: ${esc(ch.perPaper)}. Based on ${esc(DATA.papers)}.</p>`;
   $('p-pyq').innerHTML = h;
   // notes: the scanned section's hand-drawn card + full notes + PDF download
-  const pages = {breathing: 5, bodyfluids: 7, locomotion: 6}[ch.id] || 2;
-  $('p-note').innerHTML = `<h2 style="font-size:21px">${esc(ch.name)}: notes</h2>
+  const pages = NOTES[ch.id];
+  $('p-note').innerHTML = !pages ? `<h2 style="font-size:21px">${esc(ch.name)}: notes</h2><p class="small" style="margin-top:6px">Hand-drawn notes for this chapter are being made and will appear here soon. The PYQs and quiz are ready now.</p>` : `<h2 style="font-size:21px">${esc(ch.name)}: notes</h2>
     <p class="small" style="margin:2px 0 10px">The part you scanned, explained with a diagram. ★ = asked in NEET.</p>
     <iframe id="noteFrame" title="Notes for ${esc(sec.title)}" src="notes/${ch.id}.html?only=${encodeURIComponent(sec.id)}" style="width:100%;height:520px;border:0;display:block" loading="lazy"></iframe>
     <div class="row" style="margin-top:12px">
@@ -344,7 +347,8 @@ function render(sec, alts, seen, byKeywords){
 function card(p, rel){
   const opts = p.o ? '<ol class="po">' + p.o.map(o => `<li>${esc(o)}</li>`).join('') + '</ol>' : '';
   const ans = p.o ? `<b>Answer: (${p.a + 1}) ${esc(p.o[p.a])}</b>${p.w ? '<br>' + esc(p.w) : ''}` : esc(p.a);
-  return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span><p>${esc(p.q)}</p>${opts}<details><summary></summary><div class="ans">${ans}</div></details></div>`;
+  const fig = p.img ? `<img class="qfig" src="${esc(p.img)}" alt="Diagram given with this NEET question" loading="lazy">` : '';
+  return `<div class="pyq"><span class="y ${rel ? 'rel' : ''}">${esc(p.y)}</span>${p.img ? '<span class="y dg">Diagram</span>' : ''}<p>${esc(p.q)}</p>${fig}${opts}<details><summary></summary><div class="ans">${ans}</div></details></div>`;
 }
 function tab(p){ document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === p)); document.querySelectorAll('.pane').forEach(x => x.classList.toggle('on', x.id === 'p-' + p)); }
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tab(b.dataset.p); });
