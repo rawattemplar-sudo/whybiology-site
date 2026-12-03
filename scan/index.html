@@ -326,7 +326,7 @@ function render(sec, alts, seen, byKeywords){
   h += `<p class="small">Chapter weightage: ${esc(ch.perPaper)}. Based on ${esc(DATA.papers)}.</p>`;
   $('p-pyq').innerHTML = h;
   // notes: the scanned section's hand-drawn card + full notes + PDF download
-  const pages = {breathing: 2, bodyfluids: 3, locomotion: 2}[ch.id] || 2;
+  const pages = {breathing: 5, bodyfluids: 3, locomotion: 2}[ch.id] || 2;
   $('p-note').innerHTML = `<h2 style="font-size:21px">${esc(ch.name)}: notes</h2>
     <p class="small" style="margin:2px 0 10px">The part you scanned, explained with a diagram. ★ = asked in NEET.</p>
     <iframe id="noteFrame" title="Notes for ${esc(sec.title)}" src="notes/${ch.id}.html?only=${encodeURIComponent(sec.id)}" style="width:100%;height:520px;border:0;display:block" loading="lazy"></iframe>
