@@ -67,7 +67,7 @@ export default async (req, context) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 200, system: SYSTEM, messages: [{ role: 'user', content }] }),
+      body: JSON.stringify({ model: MODEL, max_tokens: 400, system: SYSTEM, messages: [{ role: 'user', content }] }),
     });
     if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); return json({ error: 'ai-failed', status: r.status }, 502); }
     const out = await r.json();
@@ -75,10 +75,11 @@ export default async (req, context) => {
     const m = raw.match(/\{[\s\S]*\}/);
     let ans = {};
     try { ans = m ? JSON.parse(m[0]) : {}; } catch { ans = {}; }
+    if (!m) console.error('unparsed', out.stop_reason, raw.slice(0, 300));
     const id = IDS.has(ans.id) ? ans.id : null;
     const alts = (Array.isArray(ans.alts) ? ans.alts : []).filter(a => IDS.has(a) && a !== id).slice(0, 2);
     const conf = ['high', 'medium', 'low'].includes(ans.confidence) ? ans.confidence : 'low';
-    return json({ id, alts, confidence: conf, chapter: String(ans.chapter || '').slice(0, 80), seen: String(ans.seen || '').slice(0, 120) });
+    return json({ id, alts, confidence: conf, chapter: String(ans.chapter || '').slice(0, 80), seen: String(ans.seen || '').slice(0, 120), ...(m ? {} : {dbg: [out.stop_reason, (out.content || []).map(c => c.type).join(','), raw.slice(0, 200)]}) });
   } catch (e) {
     console.error('ai error', e.message);
     return json({ error: 'ai-failed' }, 502);
