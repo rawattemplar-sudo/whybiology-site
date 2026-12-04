@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WhyBiology – Free NEET Biology Notes, PYQ Scanner &amp; 3D Skeleton</title>
+<title>WhyBiology – Free NEET Biology PYQ Scanner, Notes &amp; 3D Skeleton</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://whybiology.netlify.app/">
 <meta property="og:url" content="https://whybiology.netlify.app/">
 <meta name="description" content="Free NEET Biology help by Akshat Sir: hand-drawn NCERT notes with PYQs, a PYQ Scanner that finds NEET questions from any NCERT line, and a 3D skeleton board.">
 <meta property="og:title" content="WhyBiology">
-<meta property="og:description" content="Short videos, free notes and 3D tools that explain the why behind NEET Biology.">
+<meta property="og:description" content="Snap any NCERT line and see every NEET PYQ asked from it. Free notes and a 3D skeleton too.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@
    IDEA: a page from the WhyBiology lab notebook: stickers, highlighter, ink
    PICTURE: the real 3D pelvis from the Skeleton Board, stuck on the page like a sticker with tape
    COLOUR and TYPE: paper #f4efe6 + dot grid, ink #232323, crimson, forest green, mustard, blue-purple; Plus Jakarta Sans
-   LAYOUT: sticky header, hero (words + sticker), tool, shorts, notes, follow, footer */
+   LAYOUT: sticky header, hero (scanner + phone), how it works, chapters, notes, skeleton board, shorts, follow, footer */
 :root{color-scheme:light;--paper:#f4efe6;--card:#fffdf8;--ink:#232323;--soft:#3b342c;--mute:#6b645a;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--blush:#f3cfc8;--blue:#4a5aa8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -74,6 +74,28 @@ ul.ticks li::after{content:"";position:absolute;left:7px;top:6px;width:6px;heigh
 .handle{font-weight:800;font-size:20px;display:block;margin-bottom:4px}
 footer{padding:34px 0 46px;color:var(--mute);font-size:14px;border-top:2px solid var(--soft)}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.stats li{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:5px 11px;font-size:14px;font-weight:600;color:var(--soft)}
+.stats b{font-size:17px;color:var(--ink);margin-right:4px}
+.phone{position:relative;justify-self:center;width:min(340px,100%);background:var(--ink);border-radius:34px;padding:10px;box-shadow:8px 8px 0 rgba(35,35,35,.18);transform:rotate(1.5deg)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
+.phone .note{left:-34px;bottom:46px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:28px;counter-reset:st}
+.step{background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:20px 20px 18px;box-shadow:4px 4px 0 var(--ink)}
+.step::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mus);border:2px solid var(--ink);font-weight:800;margin-bottom:12px}
+.step p{margin:0;color:var(--soft);font-size:16px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:28px}
+.ch{background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:18px 20px 20px;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column}
+.ch .cls{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.ch h3{margin:6px 0 8px}
+.ch .meta{margin:0 0 16px;font-size:15px;color:var(--soft);flex:1}
+.ch .meta b{color:var(--red)}
+.soon{margin:18px 0 0;font-size:15px;color:var(--mute)}
+.page{border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg);background:#fff}
+.page img{display:block;width:100%;height:auto}
+.tool.rev{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.small{font-size:14px;color:var(--mute);margin:12px 0 0}
+@media(max-width:860px){.tool.rev{grid-template-columns:1fr}.phone{transform:none;margin-top:8px}.phone .note{position:absolute;left:-6px;bottom:30px;display:block;max-width:70%}.page{transform:none}}
 @media(max-width:860px){.hero,.tool{grid-template-columns:1fr}.sticker{transform:none;margin:10px 6px 28px}.note{position:static;display:inline-block;margin-top:12px;max-width:none;transform:none}nav{display:none}.lead{font-size:17px}}
 @media(max-width:600px){header .btn{padding:8px 12px;font-size:14px;min-height:40px;margin-left:auto}.short{grid-template-columns:96px minmax(0,1fr)}.short svg{width:96px;height:128px}.btn{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.short{transition:none}}
@@ -84,8 +106,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="WhyBiology home"><span class="q">?</span><span class="pill">WHY<i>BIOLOGY</i></span></a>
-    <nav aria-label="Sections"><a href="scan/">PYQ Scanner</a><a href="#tools">3D tool</a><a href="#shorts">Shorts</a><a href="#notes">Free notes</a><a href="#follow">Follow</a></nav>
-    <a class="btn mus" href="skeleton.html">Skeleton Board</a>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#chapters">Chapters</a><a href="#notes">Notes</a><a href="#tools">3D Skeleton</a><a href="#shorts">Shorts</a></nav>
+    <a class="btn red sm" href="scan/">Scan a page</a>
   </div>
 </header>
 
@@ -93,25 +115,107 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <section>
     <div class="wrap hero">
       <div>
-        <span class="tag">NEET Biology · NCERT Class 11 + 12</span>
-        <h1>Biology makes sense when you know the <span class="hl">why</span>.</h1>
-        <p class="lead">Short videos, free notes and 3D tools that explain why each NCERT line is true, so you understand it instead of mugging it up.</p>
+        <span class="tag">Free PYQ Scanner · NEET Biology</span>
+        <h1>Is this NCERT line <span class="hl">important</span> for NEET?</h1>
+        <p class="lead">Snap any NCERT paragraph or diagram. The PYQ Scanner finds the exact NCERT section and shows every NEET question asked from it, with notes and a quick quiz.</p>
         <div class="row">
-          <a class="btn red" href="skeleton.html">Open the 3D Skeleton Board →</a>
-          <a class="btn" href="https://www.youtube.com/@whybiology.medico">Watch on YouTube</a>
+          <a class="btn red" href="scan/">Scan an NCERT page →</a>
+          <a class="btn" href="#chapters">Browse chapters</a>
         </div>
+        <ul class="stats" aria-label="What is inside">
+          <li><b>208</b>PYQs</li>
+          <li><b>11</b>papers · 2017–26</li>
+          <li><b>6</b>chapters</li>
+          <li><b>Free</b>no login</li>
+        </ul>
       </div>
-      <figure class="sticker" style="margin:0">
-        <span class="tape l"></span><span class="tape r"></span>
-        <img src="pelvis.webp" width="510" height="320" alt="3D pelvis from the Skeleton Board: ilium in yellow, ischium in blue, pubis in red, sacrum in green, each labelled">
-        <figcaption class="note">Ilium + ischium + pubis = <b>one</b> hip bone</figcaption>
+      <figure class="phone" style="margin:0">
+        <img src="scan-result.webp" width="400" height="650" alt="PYQ Scanner result on a phone: Cloning vectors, NCERT 9.2.2, marked very important, asked 13 times in 11 NEET papers, with PYQs, Notes and Quiz tabs">
+        <figcaption class="note">One photo → <b>13 PYQs</b> from that exact part</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="band" id="tools">
+  <section class="band" id="how">
+    <div class="wrap">
+      <span class="tag">How it works</span>
+      <h2>Three taps, no sign-up.</h2>
+      <div class="steps">
+        <div class="step"><h3>Snap or type</h3><p>Take a photo of any NCERT paragraph or diagram, or type a line from it.</p></div>
+        <div class="step"><h3>See how important it is</h3><p>The scanner finds the NCERT section and shows how many times NEET has asked from it.</p></div>
+        <div class="step"><h3>Practise it</h3><p>Read every PYQ with its answer, open the chapter notes, then take a 5-question quiz.</p></div>
+      </div>
+      <p class="small">Photos are only used to find the section. They aren’t stored.</p>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="wrap">
+      <span class="tag">Chapters covered</span>
+      <h2>6 chapters, every PYQ sorted by NCERT section</h2>
+      <p class="lead" style="margin:0">Pick a chapter to see its PYQs section by section, or open its free notes.</p>
+      <div class="chs">
+        <article class="ch">
+          <span class="cls">Class 11 · Chapter 14</span>
+          <h3>Breathing and Exchange of Gases</h3>
+          <p class="meta"><b>19</b> PYQs · 9 NCERT parts · 5-page notes</p>
+          <div class="row"><a class="btn sm" href="scan/#ch=breathing">PYQs</a><a class="btn sm" href="scan/notes/breathing.html">Notes</a></div>
+        </article>
+        <article class="ch">
+          <span class="cls">Class 11 · Chapter 15</span>
+          <h3>Body Fluids and Circulation</h3>
+          <p class="meta"><b>24</b> PYQs · 11 NCERT parts · 7-page notes</p>
+          <div class="row"><a class="btn sm" href="scan/#ch=bodyfluids">PYQs</a><a class="btn sm" href="scan/notes/bodyfluids.html">Notes</a></div>
+        </article>
+        <article class="ch">
+          <span class="cls">Class 11 · Chapter 17</span>
+          <h3>Locomotion and Movement</h3>
+          <p class="meta"><b>28</b> PYQs · 7 NCERT parts · 6-page notes</p>
+          <div class="row"><a class="btn sm" href="scan/#ch=locomotion">PYQs</a><a class="btn sm" href="scan/notes/locomotion.html">Notes</a></div>
+        </article>
+        <article class="ch">
+          <span class="cls">Class 12 · Chapter 2</span>
+          <h3>Human Reproduction</h3>
+          <p class="meta"><b>37</b> PYQs · 7 NCERT parts · 7-page notes</p>
+          <div class="row"><a class="btn sm" href="scan/#ch=humanrepro">PYQs</a><a class="btn sm" href="scan/notes/humanrepro.html">Notes</a></div>
+        </article>
+        <article class="ch">
+          <span class="cls">Class 12 · Chapter 4</span>
+          <h3>Principles of Inheritance and Variation</h3>
+          <p class="meta"><b>49</b> PYQs · 13 NCERT parts · 8-page notes</p>
+          <div class="row"><a class="btn sm" href="scan/#ch=inheritance">PYQs</a><a class="btn sm" href="scan/notes/inheritance.html">Notes</a></div>
+        </article>
+        <article class="ch">
+          <span class="cls">Class 12 · Chapter 9</span>
+          <h3>Biotechnology: Principles and Processes</h3>
+          <p class="meta"><b>51</b> PYQs · 10 NCERT parts · 8-page notes</p>
+          <div class="row"><a class="btn sm" href="scan/#ch=biotech">PYQs</a><a class="btn sm" href="scan/notes/biotech.html">Notes</a></div>
+        </article>
+      </div>
+      <p class="soon">Next up: Molecular Basis of Inheritance, Biotechnology Applications, Human Health and Disease, Reproductive Health.</p>
+    </div>
+  </section>
+
+  <section class="band" id="notes">
     <div class="wrap tool">
-      <a class="frame" href="skeleton.html" aria-label="Open the Skeleton Board"><img src="board-preview.webp" width="1200" height="675" loading="lazy" alt="Skeleton Board showing the skull coloured by cranial, facial, hyoid and ossicle bones, with the lesson panel and bone counters"></a>
+      <div class="page"><img src="notes-sample.webp" width="640" height="717" loading="lazy" alt="Sample notes page: the female reproductive system with a hand-drawn labelled diagram, a key-facts table, NEET traps and the questions asked from it"></div>
+      <div>
+        <span class="tag" style="background:#eaf4ef">Free notes</span>
+        <h2>Chapter notes with hand-drawn diagrams</h2>
+        <p class="lead" style="margin-bottom:18px">Every NCERT section on one page or less, with the NEET traps and the exact questions asked from it.</p>
+        <ul class="ticks">
+          <li>Hand-drawn labelled diagrams for each section</li>
+          <li>“Asked in NEET” boxes with the year and answer</li>
+          <li>Print or save as PDF. Free, no sign-up, no “subscribe first”.</li>
+        </ul>
+        <div class="row" style="margin-bottom:14px"><a class="btn sm" href="scan/notes/breathing.html">Breathing</a><a class="btn sm" href="scan/notes/bodyfluids.html">Body Fluids</a><a class="btn sm" href="scan/notes/locomotion.html">Locomotion</a><a class="btn sm" href="scan/notes/humanrepro.html">Human Reproduction</a><a class="btn sm" href="scan/notes/inheritance.html">Genetics</a><a class="btn sm" href="scan/notes/biotech.html">Biotech</a></div>
+        <a href="https://drive.google.com/drive/folders/1xm9Pg64XUCwSvHk70eTC7Bmh1u7TeMNf" style="font-weight:700">Short notes for each YouTube Short (Google Drive) →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap tool rev">
       <div>
         <span class="tag">Free 3D tool</span>
         <h2>The Skeleton Board</h2>
@@ -119,40 +223,15 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
         <ul class="ticks">
           <li>Guided lesson: skull (29) and vertebral column (26), with a live count up to 206</li>
           <li>Search any bone and isolate it, then add more to compare</li>
-          <li>Ilium, ischium and pubis shown as separate parts</li>
           <li>Works on a classroom projector and on your phone</li>
         </ul>
-        <a class="btn red" href="skeleton.html">Open the Skeleton Board →</a>
+        <a class="btn mus" href="skeleton.html">Open the Skeleton Board →</a>
       </div>
+      <a class="frame" href="skeleton.html" aria-label="Open the Skeleton Board"><img src="board-preview.webp" width="1280" height="720" loading="lazy" alt="Skeleton Board: 3D skeleton with the skull coloured by cranial, facial and hyoid bones, next to the lesson panel listing the 29 skull bones"></a>
     </div>
   </section>
 
-  <section id="scanner">
-    <div class="wrap tool">
-      <div>
-        <span class="tag">New · free</span>
-        <h2>Is this NCERT line important?</h2>
-        <p class="lead" style="margin-bottom:18px">Snap any NCERT paragraph or diagram. The PYQ Scanner finds its NCERT section and shows every NEET question asked from it.</p>
-        <ul class="ticks">
-          <li>Importance meter: how many times NEET asked from that exact part</li>
-          <li>PYQs with answers, a one-page chapter note and a 5-question quiz</li>
-          <li>Your screenshot stays on your phone</li>
-        </ul>
-        <a class="btn red" href="scan/">Open the PYQ Scanner →</a>
-        <p style="margin:12px 0 0;font-size:14px;color:var(--mute)">Now covering Breathing, Body Fluids and Locomotion. More chapters coming.</p>
-      </div>
-      <a class="frame" href="scan/" aria-label="Open the PYQ Scanner" style="padding:22px;background:#fffdf8">
-        <div style="display:grid;gap:12px">
-          <div style="font-size:14px;color:var(--mute);font-weight:700">Class 11 · Breathing and Exchange of Gases · NCERT 14.2.1</div>
-          <div style="font-size:26px;font-weight:800;line-height:1.15">Respiratory volumes and capacities</div>
-          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;background:#fde8e3"><span style="display:flex;gap:5px"><i style="width:15px;height:15px;border-radius:50%;border:2px solid #232323;background:#c93b3b"></i><i style="width:15px;height:15px;border-radius:50%;border:2px solid #232323;background:#c93b3b"></i><i style="width:15px;height:15px;border-radius:50%;border:2px solid #232323;background:#c93b3b"></i><i style="width:15px;height:15px;border-radius:50%;border:2px solid #232323;background:#c93b3b"></i><i style="width:15px;height:15px;border-radius:50%;border:2px solid #232323;background:#c93b3b"></i></span><b>Very important</b><span>Asked 6 times in 11 NEET papers</span></div>
-          <div style="border:2px solid #3b342c;border-radius:12px;padding:10px 14px;background:#fff"><span style="font-size:12px;font-weight:800;background:#232323;color:#fff6e4;border-radius:6px;padding:1px 7px">NEET 2017</span><div style="font-weight:600;margin-top:6px">Lungs do not collapse even after the most forceful expiration because of which volume?</div></div>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section id="shorts">
+  <section class="band" id="shorts">
     <div class="wrap">
       <span class="tag">YouTube Shorts</span>
       <h2>One idea per Short.</h2>
@@ -174,19 +253,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     </div>
   </section>
 
-  <section class="band" id="notes">
-    <div class="wrap cols">
-      <div class="panel green">
-        <span class="tag" style="background:#fff">Free notes</span>
-        <h2>Every Short has 2-page notes</h2>
-        <p>Clean NCERT-based PDFs you can print or save. New: full chapter notes with hand-drawn diagrams for every NCERT section. Free, no sign-up, no "subscribe first".</p>
-        <div class="row" style="margin-bottom:12px"><a class="btn sm" href="scan/notes/breathing.html">Breathing</a><a class="btn sm" href="scan/notes/bodyfluids.html">Body Fluids</a><a class="btn sm" href="scan/notes/locomotion.html">Locomotion</a><a class="btn sm" href="scan/notes/humanrepro.html">Human Reproduction</a><a class="btn sm" href="scan/notes/inheritance.html">Genetics</a><a class="btn sm" href="scan/notes/biotech.html">Biotech</a></div>
-        <a class="btn" href="https://drive.google.com/drive/folders/1xm9Pg64XUCwSvHk70eTC7Bmh1u7TeMNf">Open the notes folder →</a>
-      </div>
-      <div class="panel blush" id="follow">
-        <span class="tag" style="background:#fff">Follow</span>
-        <h2>Get the next Short first</h2>
-        <p>Follow wherever you scroll.</p>
+  <section id="follow">
+    <div class="wrap">
+      <div class="panel blush" style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between">
+        <div><span class="tag" style="background:#fff">Follow</span><h2 style="margin:0">Get the next Short first</h2><p style="margin:6px 0 0">New chapters and Shorts land here first.</p></div>
         <div class="row">
           <a class="btn red" href="https://www.youtube.com/@whybiology.medico"><span><span class="handle" style="font-size:16px;margin:0">YouTube</span><small style="font-weight:600">@whybiology.medico</small></span></a>
           <a class="btn" href="https://www.instagram.com/why_biology/"><span><span class="handle" style="font-size:16px;margin:0">Instagram</span><small style="font-weight:600">@why_biology</small></span></a>

@@ -387,6 +387,8 @@ fetch('data.json').then(r => r.json()).then(d => {
   DATA = d; d.chapters.forEach(ch => ch.sections.forEach(s => { s.ch = ch; SECS.push(s); }));
   $('chSel').innerHTML += d.chapters.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
   prep();
+  const m = location.hash.match(/ch=(\w+)/);
+  if (m && d.chapters.some(c => c.id === m[1])){ $('pickBox').open = true; $('chSel').value = m[1]; listSecs(m[1]); setTimeout(() => $('pickBox').scrollIntoView({block:'center'}), 50); }
 }).catch(() => { $('empty').querySelector('h2').textContent = 'Could not load the PYQ data. Please reload.'; });
 }
 </script>
