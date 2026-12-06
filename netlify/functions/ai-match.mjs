@@ -25,10 +25,25 @@ Rules: use null for id if the content is clearly from a chapter that is not in t
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
+const indiaDay = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+
+// Running daily totals for the stats page: AI calls, photo vs typed, tokens used.
+async function logUsage(usage, isImage) {
+  try {
+    const store = getStore('ai-caps');
+    const k = `tok-${indiaDay()}`;
+    const t = (await store.get(k, { type: 'json' })) || { calls: 0, img: 0, txt: 0, inTok: 0, outTok: 0 };
+    t.calls++; isImage ? t.img++ : t.txt++;
+    t.inTok += (usage?.input_tokens || 0) + (usage?.cache_read_input_tokens || 0) + (usage?.cache_creation_input_tokens || 0);
+    t.outTok += usage?.output_tokens || 0;
+    await store.setJSON(k, t);
+  } catch (e) { console.error('usage log error', e.message); }
+}
+
 async function underCap(ip) {
   try {
     const store = getStore('ai-caps');
-    const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // India date
+    const day = indiaDay();
     const siteKey = `site-${day}`, userKey = `u-${day}-${ip || 'x'}`;
     const [site, user] = await Promise.all([store.get(siteKey), store.get(userKey)]);
     const s = +site || 0, u = +user || 0;
@@ -71,6 +86,7 @@ export default async (req, context) => {
     });
     if (!r.ok) { console.error('anthropic', r.status, (await r.text()).slice(0, 300)); return json({ error: 'ai-failed', status: r.status }, 502); }
     const out = await r.json();
+    await logUsage(out.usage, content[0].type === 'image');
     const raw = (out.content || []).map(c => c.text || '').join('');
     const m = raw.match(/\{[\s\S]*\}/);
     let ans = {};

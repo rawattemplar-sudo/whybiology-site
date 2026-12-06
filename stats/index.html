@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>WhyBiology stats</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#232323;--mute:#6b645a;--red:#c93b3b;--card:#fffdf8}
+body{margin:0;background:#efe8dc;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0 0 4px;font-size:30px}p{color:var(--mute);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 24px}
+.c{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.c b{display:block;font-size:26px}.c span{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #e3dccf}th:first-child,td:first-child{text-align:left}
+th{background:#f4efe6;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+a.btn{display:inline-block;margin-top:6px;font-weight:700;color:var(--red)}
+small{color:var(--mute)}
+</style></head><body><div class="w">
+<h1>WhyBiology stats</h1>
+<p>AI scans per day (India time) and what they cost. Visitors are on <a href="https://whybiology.goatcounter.com" style="color:inherit">GoatCounter</a>.</p>
+<div class="cards" id="cards"></div>
+<table><thead><tr><th>Day</th><th>AI scans</th><th>Photo</th><th>Typed</th><th>Tokens in</th><th>Tokens out</th><th>Cost (₹)</th></tr></thead><tbody id="rows"><tr><td colspan="7">Loading…</td></tr></tbody></table>
+<p style="margin-top:14px"><small>Cost uses Claude Haiku 5.5 prices ($0.10 per million input tokens, $0.50 per million output) at ₹<span id="fx"></span> per dollar. Token counts start from 6 Dec 2026; earlier days (marked *) are estimated at about 4,500 tokens per scan. Your Anthropic Console usage page is the exact bill.</small></p>
+</div>
+<script>
+const FX = 90, IN = 0.10/1e6, OUT = 0.50/1e6, EST_IN = 4500, EST_OUT = 80; // estimate for days without token logs
+document.getElementById('fx').textContent = FX;
+const rs = n => '₹' + (n < 10 ? n.toFixed(2) : Math.round(n).toLocaleString('en-IN'));
+fetch('/api/stats').then(r => r.json()).then(({days}) => {
+  let tot = {scans:0, cost:0}, wk = {scans:0, cost:0};
+  const cut = new Date(Date.now() + 5.5*3600e3 - 7*864e5).toISOString().slice(0,10);
+  document.getElementById('rows').innerHTML = days.length ? days.map(d => {
+    const est = !d.inTok;
+    const usd = est ? d.scans*(EST_IN*IN + EST_OUT*OUT) : d.inTok*IN + d.outTok*OUT;
+    const inr = usd*FX; tot.scans += d.scans; tot.cost += inr; if (d.day > cut){ wk.scans += d.scans; wk.cost += inr; }
+    return `<tr><td>${d.day}</td><td>${d.scans}</td><td>${d.img ?? '–'}</td><td>${d.txt ?? '–'}</td><td>${d.inTok ? d.inTok.toLocaleString('en-IN') : '–'}</td><td>${d.outTok ? d.outTok.toLocaleString('en-IN') : '–'}</td><td>${rs(inr)}${est ? '*' : ''}</td></tr>`;
+  }).join('') : '<tr><td colspan="7">No AI scans yet.</td></tr>';
+  document.getElementById('cards').innerHTML =
+    `<div class="c"><b>${tot.scans}</b><span>AI scans, all time</span></div>
+     <div class="c"><b>${wk.scans}</b><span>AI scans, last 7 days</span></div>
+     <div class="c"><b>${rs(tot.cost)}</b><span>AI cost, all time</span></div>
+     <div class="c"><b>${tot.scans ? rs(tot.cost/tot.scans) : '–'}</b><span>cost per scan</span></div>`;
+}).catch(() => { document.getElementById('rows').innerHTML = '<tr><td colspan="7">Could not load stats.</td></tr>'; });
+</script></body></html>

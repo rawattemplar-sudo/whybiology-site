@@ -11,7 +11,7 @@ def build(name):
 <link rel="canonical" href="https://whybiology.netlify.app/scan/notes/{name}">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta name="description" content="Free NEET notes: {title} — hand-drawn diagrams, the why behind every NCERT section, and the PYQs asked from each.">
-<link rel="stylesheet" href="notes.css"></head><body>
+<link rel="stylesheet" href="notes.css"><script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 {defs}
 <div class="bar"><a href="../">← PYQ Scanner</a><a class="dl" href="{pdf}" download>Download PDF</a></div>
 {src}
