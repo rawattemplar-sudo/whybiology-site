@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arthritis – 3D Synovial Joint Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--glass:rgba(10,14,24,.62);--line:rgba(255,255,255,.09);--acc:#3fd6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#06070c;color:#e9eef7;font-family:'Outfit',system-ui,sans-serif}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.6) 100%)}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px}
+#title{position:fixed;top:22px;left:26px;pointer-events:none}
+#title .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7f8db0}
+#title h1{font-size:34px;font-weight:700;line-height:1.1;margin-top:4px;background:linear-gradient(90deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;transition:all .5s}
+#title .sub{font-size:16px;color:#a9b4cc;margin-top:4px}
+#stages{position:fixed;top:24px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px}
+.chip{font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;color:#7c86a0;border:1px solid transparent;white-space:nowrap;transition:all .35s}
+.chip .n{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:rgba(255,255,255,.07);margin-right:6px;font-size:11px}
+.chip.done{color:#b9c2d8}
+.chip.on{color:#fff;border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.chip.on .n{background:var(--acc);color:#05070d}
+#panel{position:fixed;top:96px;right:24px;width:290px;padding:18px 18px 14px}
+#panel h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7f8db0;margin-bottom:10px;font-weight:500}
+.g{margin-bottom:13px}
+.g .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#a9b4cc;margin-bottom:6px}
+.g .row b{font-size:17px;color:#fff;font-weight:600}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:6px;transition:width .4s,background .4s}
+#facts{border-top:1px solid var(--line);padding-top:12px;margin-top:6px;font-size:13px;line-height:1.35}
+#facts div{display:grid;grid-template-columns:92px 1fr;gap:8px;margin-bottom:7px}
+#facts span{color:#7f8db0}
+#caption{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:min(880px,80vw);text-align:center;padding:16px 26px;transition:opacity .4s}
+#capTitle{font-size:22px;font-weight:600;color:#fff;margin-bottom:4px}
+#capText{font-size:18px;line-height:1.45;color:#c9d2e6}
+#controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:10px 12px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+button{font-family:inherit;font-size:14px;font-weight:500;color:#dfe6f5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:10px 14px;border-radius:11px;cursor:pointer;transition:all .2s;white-space:nowrap}
+button:hover{background:rgba(255,255,255,.12)}
+button.on{background:rgba(63,214,255,.16);border-color:rgba(63,214,255,.5);color:#fff}
+.seg{display:flex;background:rgba(0,0,0,.25);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent}
+.seg button.on{background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1px var(--c);color:#fff}
+#btnPlay{background:linear-gradient(135deg,#ff6a4a,#d8324f);border:none;color:#fff;font-weight:600;box-shadow:0 6px 22px rgba(230,60,70,.3)}
+.sp{display:flex;align-items:center;gap:8px;font-size:13px;color:#a9b4cc}
+input[type=range]{width:170px;accent-color:#ff6a4a}
+#progV{min-width:38px;color:#fff;font-weight:600}
+.div{width:1px;height:28px;background:var(--line)}
+#labels{position:fixed;inset:0;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;will-change:transform}
+.lbl .dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #06070c}
+.lbl .stem{position:absolute;bottom:0;width:42px;height:42px;border-top:1.5px solid;border-left:1.5px solid}
+.lbl.r .stem{left:0}
+.lbl.l .stem{right:0;border-left:none;border-right:1.5px solid}
+.lbl .tag{position:absolute;top:-58px;white-space:nowrap;font-size:17px;font-weight:600;padding:7px 12px;border-radius:9px;background:rgba(5,8,15,.88);border:1px solid rgba(255,255,255,.14)}
+.lbl.r .tag{left:46px}
+.lbl.l .tag{right:46px}
+.lbl .tag small{display:block;font-size:11.5px;font-weight:400;color:#a9b4cc}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:#8fa0c4;letter-spacing:.1em;background:#06070c;transition:opacity .8s}
+@media (max-width:1500px){#stages{left:26px;transform:none;top:112px}#caption{bottom:200px}}
+@media (max-height:820px){#capTitle{font-size:18px}#capText{font-size:15px}#caption{padding:10px 18px}}
+@media (max-width:1100px){#panel{display:none}.chip{font-size:11px;padding:5px 8px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="icon" href="/favicon.ico" sizes="48x48"></head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+
+<header id="title">
+  <div class="kicker">Locomotion &amp; Movement · Disorders of joints</div>
+  <h1 id="hTitle">Healthy Synovial Joint</h1>
+  <div class="sub">3D knee model · cut open at the front</div>
+</header>
+
+<div id="stages" class="glass"></div>
+
+<aside id="panel" class="glass">
+  <h3>Joint status</h3>
+  <div class="g"><div class="row">Articular cartilage <b id="vCart">100%</b></div><div class="bar"><i id="bCart"></i></div></div>
+  <div class="g"><div class="row">Inflammation <b id="vInf">None</b></div><div class="bar"><i id="bInf"></i></div></div>
+  <div class="g"><div class="row">Joint movement <b id="vMob">100%</b></div><div class="bar"><i id="bMob"></i></div></div>
+  <div id="facts"></div>
+</aside>
+
+<div id="caption" class="glass"><div id="capTitle"></div><div id="capText"></div></div>
+
+<div id="controls" class="glass">
+  <div class="seg">
+    <button data-mode="healthy" style="--c:#3fd6ff" class="on">Healthy</button>
+    <button data-mode="gout" style="--c:#e8f0ff">Gout</button>
+    <button data-mode="oa" style="--c:#ffb347">Osteoarthritis</button>
+    <button data-mode="ra" style="--c:#ff4d6a">Rheumatoid</button>
+  </div>
+  <div class="sp">Disease progress <input id="prog" type="range" min="0" max="100" value="0"><span id="progV">0%</span></div>
+  <button id="btnPlay">▶ Play</button>
+  <button id="btnMove" class="on">Move joint</button>
+  <div class="div"></div>
+  <button data-view="front">Front</button>
+  <button data-view="close">Close-up</button>
+  <button data-view="side">Side</button>
+  <div class="div"></div>
+  <button id="btnLabels" class="on">Labels</button>
+  <button id="btnReset">Reset</button>
+  <button id="btnFs">⛶</button>
+</div>
+
+<div id="loading">LOADING 3D JOINT…</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const $ = id => document.getElementById(id);
+const V3 = THREE.Vector3, V2 = THREE.Vector2, TAU = Math.PI * 2;
+const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t*t*(3 - 2*t); };
+const clamp01 = x => Math.min(1, Math.max(0, x));
+function hash3(x, y, z) { const s = Math.sin(x*127.1 + y*311.7 + z*74.7) * 43758.5453; return s - Math.floor(s); }
+function n3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
+  const u = xf*xf*(3-2*xf), v = yf*yf*(3-2*yf), w = zf*zf*(3-2*zf), l = (a, b, t) => a + (b - a) * t;
+  return l(l(l(hash3(xi,yi,zi),hash3(xi+1,yi,zi),u),l(hash3(xi,yi+1,zi),hash3(xi+1,yi+1,zi),u),v),
+           l(l(hash3(xi,yi,zi+1),hash3(xi+1,yi,zi+1),u),l(hash3(xi,yi+1,zi+1),hash3(xi+1,yi+1,zi+1),u),v), w);
+}
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+$('stage').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x06070c);
+scene.fog = new THREE.FogExp2(0x06070c, 0.028);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(34, innerWidth / innerHeight, .1, 200);
+camera.position.set(1.2, .4, 13);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .06; controls.minDistance = 3; controls.maxDistance = 25;
+controls.target.set(0, -.9, 0);
+scene.add(new THREE.HemisphereLight(0x7088ff, 0x251010, .45));
+const key = new THREE.DirectionalLight(0xffeedd, 2.0); key.position.set(5, 8, 8); scene.add(key);
+const rim = new THREE.DirectionalLight(0x4aa8ff, 2.6); rim.position.set(-7, 3, -8); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffb090, .7); fill.position.set(-3, -6, 6); scene.add(fill);
+const inflLight = new THREE.PointLight(0xff3020, 0, 8, 2); inflLight.position.set(0, .1, 1.2); scene.add(inflLight);
+const sparkLight = new THREE.PointLight(0xffa040, 0, 4, 2); sparkLight.position.set(0, 0, .6); scene.add(sparkLight);
+
+// ---------- bone texture ----------
+function boneTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#e9dcc4'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { const s = Math.random() * 3 + .5; g.fillStyle = `rgba(${120 + Math.random()*60|0},${95 + Math.random()*50|0},${70 + Math.random()*40|0},${Math.random()*.18})`; g.beginPath(); g.ellipse(Math.random()*512, Math.random()*512, s, s * (1 + Math.random()*3), Math.random()*3, 0, TAU); g.fill(); }
+  for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(150,120,90,${Math.random()*.15})`; g.lineWidth = Math.random()*1.5; g.beginPath(); const x = Math.random()*512, y = Math.random()*512; g.moveTo(x, y); g.lineTo(x + (Math.random()-.5)*20, y + Math.random()*80); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(3, 6); t.anisotropy = 8; return t;
+}
+const bTex = boneTex();
+const boneMat = new THREE.MeshPhysicalMaterial({ color: 0xcfc2aa, map: bTex, bumpMap: bTex, bumpScale: 2, roughness: .62, sheen: .35, sheenColor: new THREE.Color(0xfff2dd), clearcoat: .15, side: THREE.DoubleSide, envMapIntensity: .7 });
+
+// ---------- profiles ----------
+const PIV = 2.0, SR = 1.8;  // femur condyle: sphere centre (0,PIV), radius SR -> bottom at y=0.2
+const T0 = .14;             // healthy cartilage thickness
+function spline(pts, n) { return new THREE.SplineCurve(pts.map(p => new V2(p[0], p[1]))).getPoints(n); }
+const femCtl = [];
+for (let i = 0; i <= 12; i++) { const r = .001 + 1.35 * i / 12; femCtl.push([r, PIV - Math.sqrt(SR*SR - r*r)]); }
+femCtl.push([1.47, .93], [1.53, 1.15], [1.48, 1.45], [1.3, 1.85], [1.05, 2.35], [.9, 2.9], [.86, 3.6], [.86, 5], [.86, 9]);
+const femProf = spline(femCtl, 140);
+const tibCtl = [[.92, -9], [.92, -5], [.93, -2.8], [1.02, -1.9], [1.32, -1.15], [1.58, -.62], [1.64, -.33], [1.6, -.13], [1.46, -.04]];
+for (let i = 10; i >= 0; i--) { const r = .001 + 1.38 * i / 10; tibCtl.push([r, -.2 + .08 * r * r]); }
+const tibProf = spline(tibCtl, 140);
+const tibSurfY = r => -.2 + .08 * r * r;
+
+// ---------- bones ----------
+const SEG = 120;
+const femurPivot = new THREE.Group(); femurPivot.position.y = PIV; scene.add(femurPivot);
+const femurG = new THREE.Group(); femurG.position.y = -PIV; femurPivot.add(femurG);
+femurG.add(new THREE.Mesh(new THREE.LatheGeometry(femProf, SEG), boneMat));
+const tibiaG = new THREE.Group(); scene.add(tibiaG);
+tibiaG.add(new THREE.Mesh(new THREE.LatheGeometry(tibProf, SEG), boneMat));
+
+// ---------- cartilage (rebuilt per-vertex as disease progresses) ----------
+const cartMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .22, clearcoat: .9, clearcoatRoughness: .12, sheen: .4, sheenColor: new THREE.Color(0xdfeaff), alphaTest: .5, side: THREE.DoubleSide, envMapIntensity: 1 });
+function makeCart(profile, expectedUp, parent) {
+  const geo = new THREE.LatheGeometry(profile, SEG);
+  const pos = geo.attributes.position, nor = geo.attributes.normal, n = pos.count;
+  // find outward sign using the axis vertex
+  let axisIdx = 0, best = 1e9;
+  for (let i = 0; i < n; i++) { const r = Math.hypot(pos.getX(i), pos.getZ(i)); if (r < best) { best = r; axisIdx = i; } }
+  const sign = nor.getY(axisIdx) * expectedUp > 0 ? 1 : -1;
+  const base = new Float32Array(pos.array), nrm = new Float32Array(nor.array);
+  const nz = new Float32Array(n), nz2 = new Float32Array(n), crk = new Float32Array(n), rr = new Float32Array(n);
+  let rmax = 0;
+  for (let i = 0; i < n; i++) {
+    const x = base[i*3], y = base[i*3+1], z = base[i*3+2];
+    nz[i] = n3(x*2.6 + 11, y*2.6, z*2.6); nz2[i] = n3(x*5 + 3, y*5 + 7, z*5);
+    crk[i] = Math.abs(n3(x*6.5, y*6.5 + 4, z*6.5) - .5); rr[i] = Math.hypot(x, z); rmax = Math.max(rmax, rr[i]);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 4), 4));
+  const mesh = new THREE.Mesh(geo, cartMat); parent.add(mesh);
+  return { mesh, geo, base, nrm, nz, nz2, crk, rr, rmax, sign, n };
+}
+const femCart = makeCart(femProf.filter(p => p.y < 1.08), -1, femurG);
+const tibStart = tibProf.findIndex(p => p.y > -.15);
+const tibCart = makeCart(tibProf.slice(tibStart), 1, tibiaG);
+
+const cHealthy = new THREE.Color(.8, .87, .98), cWorn = new THREE.Color(.74, .62, .44), cPannus = new THREE.Color(.55, .05, .08), cChalk = new THREE.Color(1, 1, .97);
+function updateCart(C, M) {
+  const pos = C.geo.attributes.position, col = C.geo.attributes.color, c = new THREE.Color();
+  const { oa, ra, gout } = M;
+  for (let i = 0; i < C.n; i++) {
+    const r = C.rr[i], contact = 1 - sm(.1, 1.3, r);
+    let t = T0, a = 1;
+    c.copy(cHealthy).multiplyScalar(.92 + .16 * C.nz2[i]);
+    if (oa > 0) {
+      const wear = clamp01(oa * 1.3 * (.4 + .6 * contact) * (.7 + .6 * C.nz[i]));
+      t *= 1 - wear;
+      c.lerp(cWorn, clamp01(oa * (.6 + .6 * C.nz[i])));
+      const crack = sm(.045, 0, C.crk[i]) * sm(.08, .4, oa);
+      c.multiplyScalar(1 - .65 * crack);
+      if (t < .014) a = 0;
+    }
+    if (ra > 0) {
+      const edge = (C.rmax - r) / C.rmax;
+      const front = ra * 1.15 * (.75 + .5 * C.nz[i]);
+      const cover = 1 - sm(front - .07, front + .03, edge);
+      c.lerp(cPannus, cover * .95);
+      t = t * (1 - .5 * cover * sm(.4, 1, ra)) + .035 * cover;
+      if (cover > .5 && C.nz2[i] < (ra - .62) * 1.6) a = 0;  // erosion
+    }
+    if (gout > 0) { const spot = sm(.66, .72, C.nz2[i]) * sm(.35, .9, gout); c.lerp(cChalk, spot * .9); }
+    const k = C.sign * t;
+    pos.setXYZ(i, C.base[i*3] + C.nrm[i*3] * k, C.base[i*3+1] + C.nrm[i*3+1] * k, C.base[i*3+2] + C.nrm[i*3+2] * k);
+    col.setXYZW(i, c.r, c.g, c.b, a);
+  }
+  pos.needsUpdate = col.needsUpdate = true; C.geo.computeBoundingSphere();
+}
+
+// ---------- synovial membrane + fibrous capsule (cut open at the front) ----------
+const memCtl = [[1.5, 1.75], [1.78, 1.35], [1.97, .6], [2.02, 0], [1.97, -.5], [1.82, -1.0], [1.62, -1.38]];
+const memProf = spline(memCtl, 60);
+const TH0 = Math.PI * .36, THL = TAU - 2 * TH0;
+const memGeo = new THREE.LatheGeometry(memProf, 140, TH0, THL);
+const memBase = new Float32Array(memGeo.attributes.position.array);
+const memN = new Float32Array(memGeo.attributes.position.count);
+for (let i = 0; i < memN.length; i++) { const x = memBase[i*3], y = memBase[i*3+1], z = memBase[i*3+2]; memN[i] = Math.pow(n3(x*4.5, y*4.5, z*4.5), 2) * 1.3 + .3 * n3(x*13, y*13, z*13); }
+const memMat = new THREE.MeshPhysicalMaterial({ color: 0xd9757f, roughness: .45, sheen: 1, sheenColor: new THREE.Color(0xff9aa6), sheenRoughness: .4, clearcoat: .5, clearcoatRoughness: .3, emissive: 0xff1a30, emissiveIntensity: 0, side: THREE.DoubleSide, envMapIntensity: .6 });
+const capG = new THREE.Group(); scene.add(capG);
+const membrane = new THREE.Mesh(memGeo, memMat); capG.add(membrane);
+const capsule = new THREE.Mesh(new THREE.LatheGeometry(memProf.map(p => new V2(p.x + .13, p.y)), 140, TH0, THL),
+  new THREE.MeshPhysicalMaterial({ color: 0xefe4d6, roughness: .5, transparent: true, opacity: .32, side: THREE.DoubleSide, depthWrite: false, sheen: .6 }));
+capG.add(capsule);
+// cut-edge rims so the section reads as a solid wall
+const rimMat = new THREE.MeshStandardMaterial({ color: 0xb04a58, roughness: .5 });
+for (const th of [TH0, TH0 + THL]) {
+  const pts = memProf.map(p => new V3(Math.sin(th) * (p.x + .065), p.y, Math.cos(th) * (p.x + .065)));
+  capG.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .07, 8), rimMat));
+}
+function updateMembrane(ra) {
+  const p = memGeo.attributes.position, th = .38 * sm(.05, .7, ra);
+  for (let i = 0; i < p.count; i++) {
+    const x = memBase[i*3], y = memBase[i*3+1], z = memBase[i*3+2], r = Math.hypot(x, z), d = th * (.35 + memN[i]);
+    p.setXYZ(i, x - x / r * d, y, z - z / r * d);
+  }
+  p.needsUpdate = true; memGeo.computeVertexNormals();
+}
+const memR = y => { let best = memProf[0], bd = 1e9; for (const p of memProf) { const d = Math.abs(p.y - y); if (d < bd) { bd = d; best = p; } } return best.x; };
+
+// ---------- synovial fluid ----------
+function randRecess() {
+  for (;;) { const y = -1.25 + Math.random() * 2.8, R = memR(y) - .1, r = 1.66 + Math.random() * (R - 1.66), th = Math.random() * TAU; if (R > 1.7) return new V3(r * Math.sin(th), y, r * Math.cos(th)); }
+}
+function randGap() { const r = Math.sqrt(Math.random()) * 1.25, th = Math.random() * TAU, lo = tibSurfY(r) + T0 + .01, hi = .06 + (SR - Math.sqrt(SR*SR - r*r)) - .01; return new V3(r * Math.sin(th), lo + Math.random() * Math.max(0, hi - lo), r * Math.cos(th)); }
+function pointsObj(n, fn, size, color) {
+  const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const v = fn(); a.set([v.x, v.y, v.z], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3));
+  const m = new THREE.PointsMaterial({ color, size, transparent: true, opacity: .45, depthWrite: false, sizeAttenuation: true });
+  const p = new THREE.Points(g, m); scene.add(p); return p;
+}
+const fluidR = pointsObj(900, randRecess, .04, 0x9fd8ff);
+const fluidG = pointsObj(260, randGap, .035, 0x9fd8ff);
+const urate = pointsObj(700, () => Math.random() < .75 ? randRecess() : randGap(), .03, 0xffffff); urate.material.opacity = 0;
+
+// ---------- gout: urate crystals + neutrophils ----------
+const NCR = 230;
+const crystal = new THREE.InstancedMesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshPhysicalMaterial({ color: 0xf4f8ff, roughness: .05, metalness: 0, clearcoat: 1, emissive: 0x9fb8ff, emissiveIntensity: .04, envMapIntensity: 1.2 }), NCR);
+const crD = [];
+for (let i = 0; i < NCR; i++) {
+  let p; const k = Math.random();
+  if (k < .62) p = randRecess(); else if (k < .8) p = randGap(); else { const r = .9 + Math.random() * .5, th = Math.random() * TAU; p = new V3(r * Math.sin(th), tibSurfY(r) + T0 + .02, r * Math.cos(th)); }
+  crD.push({ p, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6)), len: .14 + Math.random() * .22, t: .22 + Math.random() * .7 });
+}
+scene.add(crystal);
+const neuGeo = new THREE.IcosahedronGeometry(.12, 4);
+{ const p = neuGeo.attributes.position; for (let i = 0; i < p.count; i++) { const v = new V3().fromBufferAttribute(p, i), k = 1 + .22 * (n3(v.x*18, v.y*18, v.z*18) - .5) + .1 * (n3(v.x*40, v.y*40, v.z*40) - .5); v.multiplyScalar(k); p.setXYZ(i, v.x, v.y, v.z); } neuGeo.computeVertexNormals(); }
+const NNE = 40;
+const neut = new THREE.InstancedMesh(neuGeo, new THREE.MeshPhysicalMaterial({ color: 0xeee6ff, roughness: .5, sheen: 1, sheenColor: new THREE.Color(0xc8b8ff), clearcoat: .3, emissive: 0x2a1a55, emissiveIntensity: .12, transparent: true }), NNE);
+const neD = [];
+for (let i = 0; i < NNE; i++) { const ci = crD.findIndex((c, j) => j >= i * 4 && c.t < .7 && c.p.length() > 1.5); const tgt = crD[ci >= 0 ? ci : i].p; const th = Math.atan2(tgt.x, tgt.z); neD.push({ tgt, from: new V3(Math.sin(th) * 2.1, tgt.y, Math.cos(th) * 2.1), t: .42 + Math.random() * .25, ph: Math.random() * TAU }); }
+scene.add(neut);
+
+// ---------- RA: lymphocytes ----------
+const NLY = 70;
+const lymph = new THREE.InstancedMesh(new THREE.SphereGeometry(.075, 20, 14), new THREE.MeshPhysicalMaterial({ color: 0x9a74ff, roughness: .35, clearcoat: .6, emissive: 0x5a2cff, emissiveIntensity: .15 }), NLY);
+const lyD = [];
+for (let i = 0; i < NLY; i++) { const y = -1.1 + Math.random() * 2.5, th = TH0 + Math.random() * THL, r = memR(y) - .15 - Math.random() * .3; lyD.push({ p: new V3(r * Math.sin(th), y, r * Math.cos(th)), t: Math.random() * .5, ph: Math.random() * TAU }); }
+scene.add(lymph);
+
+// ---------- OA: osteophytes (bone spurs) ----------
+const spurGeo = new THREE.ConeGeometry(.11, .42, 18); spurGeo.translate(0, .21, 0);
+const spurs = [];
+for (let i = 0; i < 9; i++) { // tibial rim
+  const th = TH0 * .3 + i / 9 * TAU, dir = new V3(Math.sin(th), .75, Math.cos(th)).normalize();
+  const m = new THREE.Mesh(spurGeo, boneMat); m.position.set(Math.sin(th) * 1.6, -.17, Math.cos(th) * 1.6); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), dir); m.userData.t = .55 + Math.random() * .3; tibiaG.add(m); spurs.push(m);
+}
+for (let i = 0; i < 8; i++) { // femoral rim
+  const th = .2 + i / 8 * TAU, dir = new V3(Math.sin(th), -.7, Math.cos(th)).normalize();
+  const m = new THREE.Mesh(spurGeo, boneMat); m.position.set(Math.sin(th) * 1.47, .98, Math.cos(th) * 1.47); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), dir); m.userData.t = .6 + Math.random() * .3; femurG.add(m); spurs.push(m);
+}
+const sparks = pointsObj(160, () => new V3((Math.random() - .5) * 1.4, (Math.random() - .5) * .15, (Math.random() - .5) * 1.4), .05, 0xffa040); sparks.material.opacity = 0;
+
+// ---------- background dust ----------
+{ const p = pointsObj(800, () => new V3((Math.random() - .5) * 40, (Math.random() - .5) * 24, -6 - Math.random() * 20), .05, 0x8899ff); p.material.opacity = .3; }
+
+// ---------- post ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new V2(innerWidth, innerHeight), .4, .5, .95);
+composer.addPass(new OutputPass());
+
+// ---------- content ----------
+const MODES = {
+  healthy: { title: 'Healthy Synovial Joint', acc: '#3fd6ff', stages: [], facts: [['Bone ends', 'covered by smooth articular cartilage'], ['Synovial membrane', 'lines the capsule, makes synovial fluid'], ['Synovial fluid', 'lubricates — bones glide without friction'], ['Type', 'freely movable (synovial) joint']] },
+  gout: { title: 'Gout', acc: '#dfe8ff', stages: [[0, 'Excess uric acid'], [.25, 'Crystals form'], [.5, 'WBCs attack'], [.75, 'Acute attack']], facts: [['Cause', 'excess uric acid (purine breakdown)'], ['First hit', 'needle-shaped urate crystals in the joint'], ['Typical joint', 'big toe, then ankle, knee'], ['Pain', 'sudden, severe attacks; red, hot, swollen'], ['Type', 'metabolic']] },
+  oa: { title: 'Osteoarthritis', acc: '#ffb347', stages: [[0, 'Cartilage cracks'], [.3, 'Cartilage wears thin'], [.6, 'Bone rubs bone'], [.8, 'Bone spurs']], facts: [['Cause', 'wear and tear, ageing, body weight'], ['First hit', 'articular cartilage'], ['Typical joint', 'knee, hip (weight-bearing)'], ['Pain', 'on use; eases with rest'], ['Type', 'degenerative']] },
+  ra: { title: 'Rheumatoid Arthritis', acc: '#ff4d6a', stages: [[0, 'Immune attack'], [.28, 'Membrane thickens'], [.55, 'Pannus spreads'], [.8, 'Erosion & stiffness']], facts: [['Cause', 'autoimmune — body attacks itself'], ['First hit', 'synovial membrane'], ['Typical joint', 'small joints of hands & feet, both sides'], ['Pain', 'swelling, morning stiffness'], ['Blood test', 'rheumatoid factor (IgM vs own IgG)']] }
+};
+const CAP = {
+  healthy: ['Healthy synovial joint', 'Smooth articular cartilage covers the bone ends. The synovial membrane (pink) makes synovial fluid, which lubricates the joint so the bones glide smoothly.'],
+  'gout-0': ['1 · Excess uric acid', 'Uric acid comes from purine breakdown. When too much builds up in the blood, it collects in the joint fluid (white specks).'],
+  'gout-1': ['2 · Urate crystals form', 'Uric acid can no longer stay dissolved. It forms sharp, needle-shaped urate crystals in the joint. Gout most often starts in the big toe; a knee is shown here.'],
+  'gout-2': ['3 · WBCs attack the crystals', 'Neutrophils (white blood cells) treat the crystals as invaders. They swarm and engulf them, releasing inflammatory chemicals.'],
+  'gout-3': ['4 · Acute gout attack', 'The joint becomes suddenly red, hot, swollen and extremely painful. Chalky crystal deposits build up on the cartilage.'],
+  'oa-0': ['1 · Cartilage softens and cracks', 'Years of load and use make the articular cartilage rough and cracked, first where the bones press together.'],
+  'oa-1': ['2 · Cartilage wears thin', 'Cartilage wears away and the joint space narrows. The bones move closer together.'],
+  'oa-2': ['3 · Bone rubs on bone', 'Cartilage is gone in patches. Bare bone grinds against bone on every movement, causing pain.'],
+  'oa-3': ['4 · Bone spurs form', 'The bone reacts by growing bony lumps (osteophytes) at the joint edges. The joint becomes stiff and painful.'],
+  'ra-0': ['1 · Immune attack on the membrane', 'Autoimmune: immune cells (purple) wrongly attack the body’s own synovial membrane.'],
+  'ra-1': ['2 · Membrane inflamed and thickened', 'The synovial membrane swells and thickens. The joint becomes warm, swollen and stiff.'],
+  'ra-2': ['3 · Pannus spreads over the cartilage', 'The thickened membrane forms pannus (dark red tissue), which creeps inward over the articular cartilage from the edges.'],
+  'ra-3': ['4 · Erosion and stiffness', 'Pannus erodes cartilage and bone. Movement is lost; the joint can deform or fuse (ankylosis).']
+};
+
+// ---------- state ----------
+const S = { mode: 'healthy', p: 0, play: false, move: true, t: 0, angle: 0, labels: true, stage: -1, dirty: true };
+function M() { const m = S.mode, p = S.p; return { oa: m === 'oa' ? p : 0, ra: m === 'ra' ? p : 0, gout: m === 'gout' ? p : 0 }; }
+let capKey = '';
+function caption(k) {
+  if (capKey === k) return; capKey = k; const c = $('caption'); c.style.opacity = 0;
+  setTimeout(() => { $('capTitle').textContent = CAP[k][0]; $('capText').textContent = CAP[k][1]; c.style.opacity = 1; }, 220);
+}
+function renderStages() {
+  const md = MODES[S.mode], el = $('stages');
+  if (!md.stages.length) { el.innerHTML = `<div class="chip on"><span class="n">✓</span>Cartilage smooth · fluid clear · membrane thin</div>`; return; }
+  el.innerHTML = md.stages.map((s, i) => `<div class="chip ${S.stage === i ? 'on' : S.stage > i ? 'done' : ''}"><span class="n">${i + 1}</span>${s[1]}</div>`).join('');
+}
+function updateStage() {
+  const md = MODES[S.mode];
+  let st = -1; md.stages.forEach((s, i) => { if (S.p >= s[0]) st = i; });
+  if (st !== S.stage) { S.stage = st; renderStages(); }
+  caption(md.stages.length ? `${S.mode}-${Math.max(0, st)}` : 'healthy');
+}
+function setMode(m) {
+  S.mode = m; S.p = 0; S.play = false; S.stage = -99; S.dirty = true;
+  $('prog').value = 0; $('progV').textContent = '0%'; $('btnPlay').textContent = '▶ Play';
+  $('prog').disabled = m === 'healthy'; $('btnPlay').disabled = m === 'healthy';
+  $('prog').parentElement.style.opacity = $('btnPlay').style.opacity = m === 'healthy' ? .4 : 1;
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  const md = MODES[m]; $('hTitle').textContent = md.title; document.documentElement.style.setProperty('--acc', md.acc);
+  $('facts').innerHTML = md.facts.map(f => `<div><span>${f[0]}</span>${f[1]}</div>`).join('');
+  updateStage();
+}
+function setP(p) { S.p = clamp01(p); S.dirty = true; $('prog').value = Math.round(S.p * 100); $('progV').textContent = Math.round(S.p * 100) + '%'; updateStage(); }
+
+// ---------- derived quantities ----------
+function inflammation() { const { oa, ra, gout } = M(); return Math.max(sm(.42, .85, gout) * (.85 + .15 * Math.sin(S.t * 3)), sm(.05, .6, ra), .22 * oa); }
+function cartPct() { const { oa, ra, gout } = M(); return 1 - .92 * sm(0, .95, oa) - .8 * sm(.45, 1, ra) - .2 * sm(.6, 1, gout); }
+function mobility() { const { oa, ra, gout } = M(); return clamp01(1 - .4 * sm(.45, 1, oa) - .85 * sm(.55, 1, ra) - .55 * sm(.7, 1, gout)); }
+function gapDrop() { const { oa, ra } = M(); return .27 * sm(.05, .85, oa) + .18 * sm(.55, 1, ra); }
+
+const dummy = new THREE.Object3D();
+function applyDisease() {
+  const m = M();
+  updateCart(femCart, m); updateCart(tibCart, m); updateMembrane(m.ra);
+  // crystals
+  for (let i = 0; i < NCR; i++) { const d = crD[i], s = sm(d.t, d.t + .08, m.gout); dummy.position.copy(d.p); dummy.quaternion.copy(d.q); dummy.scale.set(.022 * s + 1e-4, d.len * s + 1e-4, .022 * s + 1e-4); dummy.updateMatrix(); crystal.setMatrixAt(i, dummy.matrix); }
+  crystal.instanceMatrix.needsUpdate = true;
+  urate.material.opacity = .7 * sm(0, .12, m.gout) * (1 - .7 * sm(.25, .6, m.gout));
+  spurs.forEach(s => { const k = sm(s.userData.t, s.userData.t + .2, m.oa); s.scale.setScalar(Math.max(k, .001)); s.visible = k > .01; });
+  // fluid look: cloudy when inflamed
+  const inf = Math.max(sm(.4, .8, m.gout), sm(.1, .6, m.ra));
+  fluidR.material.color.setRGB(.62 + .38 * inf, .85 - .1 * inf, 1 - .55 * inf); fluidR.material.opacity = .5 + .3 * inf;
+  fluidG.material.opacity = .55 * (1 - sm(.15, .45, m.oa)) * (1 - sm(.6, .9, m.ra));
+  memMat.color.setRGB(.85 + .1 * inf, .46 - .22 * inf - .1 * sm(.1, .7, m.ra), .5 - .25 * inf - .1 * sm(.1, .7, m.ra));
+}
+
+// ---------- labels ----------
+const fW = v => femurG.localToWorld(v.clone());
+const LBL = [
+  { t: 'Femur', s: 'thigh bone', c: '#e9dcc4', side: 'r', pos: () => fW(new V3(.6, 4.2, .6)), vis: () => true },
+  { t: 'Tibia', s: 'shin bone', c: '#e9dcc4', side: 'r', pos: () => new V3(.6, -4, .6), vis: () => true },
+  { t: 'Articular cartilage', s: 'smooth hyaline cap', c: '#bcd6ff', side: 'l', pos: () => new V3(-1.1, tibSurfY(1.1) + T0, .45), vis: () => S.mode === 'healthy' || (S.mode === 'gout' && S.p < .7) || (S.mode === 'oa' && S.p < .3) || (S.mode === 'ra' && S.p < .4) },
+  { t: 'Synovial membrane', s: 'makes synovial fluid', c: '#ff9aa6', side: 'l', pos: () => new V3(-1.82, 1.0, -.45), vis: () => !(S.mode === 'ra' && S.p > .28) },
+  { t: 'Thickened membrane', s: 'inflamed synovium', c: '#ff4d6a', side: 'l', pos: () => new V3(-1.6, 1.0, -.45), vis: () => S.mode === 'ra' && S.p > .28 },
+  { t: 'Joint capsule', s: 'fibrous outer layer', c: '#efe4d6', side: 'r', pos: () => new V3(2.05, -.9, -.6), vis: () => true },
+  { t: 'Synovial fluid', s: 'in the joint cavity', c: '#9fd8ff', side: 'r', pos: () => new V3(1.78, .55, -1.0), vis: () => S.mode === 'healthy' || S.p < .3 },
+  { t: 'Uric acid', s: 'building up in the fluid', c: '#ffffff', side: 'r', pos: () => new V3(1.75, .4, -.95), vis: () => S.mode === 'gout' && S.p >= .03 && S.p < .25 },
+  { t: 'Urate crystals', s: 'needle-shaped', c: '#e8f0ff', side: 'r', pos: () => { const d = crD.find(c => c.t < .3 && c.p.z > .2) || crD[0]; return d.p; }, vis: () => S.mode === 'gout' && S.p > .3 },
+  { t: 'Neutrophils', s: 'WBCs attacking crystals', c: '#c8b8ff', side: 'l', pos: () => { const d = neD.find(n => n.t < .5 && n.tgt.x < 0) || neD[0]; return d.tgt; }, vis: () => S.mode === 'gout' && S.p > .55 },
+  { t: 'Bare bone', s: 'cartilage worn away', c: '#ffb347', side: 'r', pos: () => new V3(.35, tibSurfY(.35), .55), vis: () => S.mode === 'oa' && S.p > .62 },
+  { t: 'Bone spur', s: 'osteophyte', c: '#ffd59a', side: 'l', pos: () => { const s = spurs[3]; return s.localToWorld(new V3(0, .4, 0)); }, vis: () => S.mode === 'oa' && S.p > .78 },
+  { t: 'Pannus', s: 'creeping over cartilage', c: '#ff4d6a', side: 'r', pos: () => new V3(1.25, tibSurfY(1.25) + T0, .5), vis: () => S.mode === 'ra' && S.p > .5 },
+  { t: 'Immune cells', s: 'attacking own tissue', c: '#a98bff', side: 'r', pos: () => lyD.find(l => l.t < .15 && l.p.x > .8)?.p || lyD[0].p, vis: () => S.mode === 'ra' && S.p > .05 }
+];
+const labels = LBL.map(d => {
+  const el = document.createElement('div'); el.className = 'lbl ' + d.side;
+  el.innerHTML = `<div class="stem" style="border-color:${d.c}88"></div><div class="dot" style="background:${d.c}"></div><div class="tag" style="color:${d.c}">${d.t}<small>${d.s}</small></div>`;
+  $('labels').appendChild(el); return { ...d, el };
+});
+const pv = new V3();
+function updateLabels() {
+  for (const lb of labels) {
+    if (!S.labels || !lb.vis()) { lb.el.style.display = 'none'; continue; }
+    pv.copy(lb.pos()).project(camera);
+    if (pv.z > 1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05) { lb.el.style.display = 'none'; continue; }
+    lb.el.style.display = 'block'; lb.el.style.transform = `translate(${(pv.x * .5 + .5) * innerWidth}px,${(-pv.y * .5 + .5) * innerHeight}px)`;
+  }
+}
+
+// ---------- UI ----------
+function gauge(id, v, txt, grad) { $('v' + id).textContent = txt; $('b' + id).style.width = Math.max(2, v * 100) + '%'; $('b' + id).style.background = grad; }
+function updateUI() {
+  const c = clamp01(cartPct()), inf = inflammation(), mob = mobility();
+  gauge('Cart', c, Math.round(c * 100) + '%', c > .7 ? 'linear-gradient(90deg,#3fd6ff,#9fe9ff)' : c > .35 ? 'linear-gradient(90deg,#ffb347,#ffd166)' : 'linear-gradient(90deg,#ff5a3c,#ff8a5c)');
+  gauge('Inf', inf, inf < .08 ? 'None' : inf < .35 ? 'Mild' : inf < .7 ? 'Moderate' : 'Severe', 'linear-gradient(90deg,#ff8a3c,#ff3050)');
+  gauge('Mob', mob, Math.round(mob * 100) + '%', 'linear-gradient(90deg,#7cf0c8,#3fd6ff)');
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('prog').oninput = e => { S.play = false; $('btnPlay').textContent = '▶ Play'; setP(e.target.value / 100); };
+$('btnPlay').onclick = () => { if (S.mode === 'healthy') return; if (S.p >= 1) setP(0); S.play = !S.play; $('btnPlay').textContent = S.play ? '❚❚ Pause' : '▶ Play'; };
+$('btnMove').onclick = () => { S.move = !S.move; $('btnMove').classList.toggle('on', S.move); };
+$('btnLabels').onclick = () => { S.labels = !S.labels; $('btnLabels').classList.toggle('on', S.labels); };
+$('btnReset').onclick = () => setMode(S.mode);
+$('btnFs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+let fly = null;
+const VIEWS = { front: [[1.2, .4, 13], [0, -.9, 0]], close: [[.9, .5, 5.2], [0, -.35, 0]], side: [[10.5, .8, 5], [0, -.9, 0]] };
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { const [p, t] = VIEWS[b.dataset.view]; fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new V3(...p), t1: new V3(...t), k: 0 }; });
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); $('btnPlay').click(); }
+  else if (k === 'm') $('btnMove').click(); else if (k === 'l') $('btnLabels').click();
+  else if (k === '1') setMode('healthy'); else if (k === '2') setMode('gout'); else if (k === '3') setMode('oa'); else if (k === '4') setMode('ra');
+  else if (k === 'arrowright') { S.play = false; setP(S.p + .05); } else if (k === 'arrowleft') { S.play = false; setP(S.p - .05); }
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); bloom.setSize(innerWidth, innerHeight); });
+
+// ---------- loop ----------
+let last = performance.now(), first = true, lastApply = 0, prevAngle = 0;
+function tick(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; S.t += dt;
+  if (S.play) { setP(S.p + dt / 32); if (S.p >= 1) { S.play = false; $('btnPlay').textContent = '↺ Replay'; } }
+  if (S.dirty && now - lastApply > 70) { applyDisease(); S.dirty = false; lastApply = now; }
+  const m = M();
+  // joint motion (bending), reduced as disease limits movement
+  const amp = .9 * mobility();
+  const target = S.move ? amp * (.5 - .5 * Math.cos(S.t * 1.25)) : 0;
+  S.angle += (target - S.angle) * Math.min(1, dt * 6);
+  femurPivot.rotation.z = S.angle;
+  femurPivot.position.y = PIV - gapDrop();
+  const angVel = Math.abs(S.angle - prevAngle) / Math.max(dt, 1e-3); prevAngle = S.angle;
+  // inflammation visuals
+  const inf = inflammation();
+  memMat.emissiveIntensity = .08 * inf;
+  inflLight.intensity = 0;
+  const sw = 1 + .1 * Math.max(sm(.45, .85, m.gout), sm(.1, .7, m.ra));
+  capG.scale.set(sw, 1 + (sw - 1) * .4, sw);
+  // OA grinding
+  const grind = sm(.55, .8, m.oa) * clamp01(angVel * 1.2);
+  sparks.material.opacity = grind * .7; sparkLight.intensity = 0;
+  if (grind > .02) { const a = sparks.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const r = Math.random() * .9, th = Math.random() * TAU; a.setXYZ(i, r * Math.sin(th), -.06 + Math.random() * .08 + (Math.random() - .5) * .05, r * Math.cos(th)); } a.needsUpdate = true; }
+  // neutrophils swarm crystals
+  for (let i = 0; i < NNE; i++) {
+    const d = neD[i], k = sm(d.t, d.t + .14, m.gout);
+    if (k < .001) { dummy.scale.setScalar(1e-4); }
+    else { dummy.position.lerpVectors(d.from, d.tgt, ease(k)); const o = .17 * k; dummy.position.x += Math.cos(S.t * 1.6 + d.ph) * o; dummy.position.y += Math.sin(S.t * 2.1 + d.ph) * o * .6; dummy.position.z += Math.sin(S.t * 1.6 + d.ph) * o; dummy.scale.setScalar(.85 + .15 * Math.sin(S.t * 3 + d.ph)); }
+    dummy.quaternion.identity(); dummy.updateMatrix(); neut.setMatrixAt(i, dummy.matrix);
+  }
+  neut.instanceMatrix.needsUpdate = true;
+  // lymphocytes in RA
+  const memIn = .38 * sm(.05, .7, m.ra);
+  for (let i = 0; i < NLY; i++) {
+    const d = lyD[i], k = sm(d.t * .5, d.t * .5 + .1, m.ra), r = Math.hypot(d.p.x, d.p.z), sc = (r - memIn * .6) / r;
+    dummy.position.set(d.p.x * sc + Math.sin(S.t + d.ph) * .05, d.p.y + Math.cos(S.t * .8 + d.ph) * .05, d.p.z * sc);
+    dummy.scale.setScalar(k > .001 ? k : 1e-4); dummy.quaternion.identity(); dummy.updateMatrix(); lymph.setMatrixAt(i, dummy.matrix);
+  }
+  lymph.instanceMatrix.needsUpdate = true;
+    if (fly) { fly.k = Math.min(1, fly.k + dt / 1.6); const e = ease(fly.k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.k >= 1) fly = null; }
+  controls.update(); composer.render(); updateLabels(); updateUI();
+  if (first) { first = false; const l = $('loading'); l.style.opacity = 0; setTimeout(() => l.remove(), 900); }
+  requestAnimationFrame(tick);
+}
+setMode('healthy');
+requestAnimationFrame(tick);
+
+function placeCaption(){ const c=document.getElementById('controls'), k=document.getElementById('caption'); if(c&&k) k.style.bottom=(c.offsetHeight+34)+'px'; }
+addEventListener('resize', placeCaption); setTimeout(placeCaption, 50); setTimeout(placeCaption, 1500);
+</script>
+</body>
+</html>

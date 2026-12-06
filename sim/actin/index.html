@@ -1,0 +1,350 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="icon" href="/favicon.ico" sizes="48x48"></head><body>
+<title>Actin Thin Filament</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-width 3D stage (molecular render) with overlay controls, then two-state explanation and exam strip */
+:root{
+  --ink:#060a14; --plate:#0e1527; --line:#24304a;
+  --fg:#e8eef8; --muted:#93a2bd;
+  --actA:#d8b088; --actB:#93a7c8;
+  --tm:#c23a48; --tnc:#e9c64a; --tni:#3fa69a; --tnt:#8f7cc4;
+  --site:#3ddc84; --ca:#9fe8ff; --myo:#d98a3a;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,5.5vw,4rem);line-height:.95;margin:6px 0 0;text-wrap:balance}
+h1 span{color:var(--tm)}
+.lede{color:var(--muted);max-width:68ch;margin:8px 0 0}
+
+.stage{position:relative;height:clamp(440px,60vw,760px);border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 50% 35%,#16213b 0%,#0a1020 55%,#04060d 100%)}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.stage canvas:active{cursor:grabbing}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(110% 85% at 50% 45%,transparent 55%,#000a 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+.labels{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;transition:opacity .3s}
+.lab span{font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;background:#070b16cc;border:1px solid #ffffff22;padding:3px 8px;border-radius:4px;white-space:nowrap;backdrop-filter:blur(4px)}
+.lab i{display:block;width:1px;height:26px;background:#ffffffaa}
+.lab b{display:block;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;margin-top:-1px}
+.labels.off .lab{opacity:0!important}
+
+.hud{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+.status{pointer-events:auto;max-width:520px;background:#070b16d9;border:1px solid var(--line);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px)}
+.status .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.status p{margin:2px 0 0;font-size:.93rem}
+.btns{pointer-events:auto;display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 .92rem var(--body);color:var(--fg);background:#0e1527e6;border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;backdrop-filter:blur(6px)}
+button:hover{border-color:#ffffff55}
+button:focus-visible{outline:2px solid var(--ca);outline-offset:2px}
+button[aria-pressed="true"]{background:#9fe8ff22;border-color:var(--ca)}
+.hint{position:absolute;top:12px;right:14px;font-family:var(--mono);font-size:.72rem;color:var(--muted);background:#070b16b3;padding:4px 8px;border-radius:4px}
+.scale{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:8px;background:#070b16b3;padding:4px 8px;border-radius:4px}
+.scale i{display:block;height:2px;background:var(--muted);width:var(--w,60px)}
+.err{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);text-align:center;padding:20px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--plate);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card h2{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:0 0 8px;letter-spacing:.02em}
+.card ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.rest h2{color:var(--tm)} .act h2{color:var(--site)}
+.note{border-left:3px solid var(--tnc);background:#e9c64a10;border-radius:0 8px 8px 0;padding:12px 16px}
+.note b{color:var(--tnc)}
+@media (max-width:760px){.two{grid-template-columns:1fr}.hint{display:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Locomotion &amp; Movement · Thin filament · Regulation by Ca²⁺</div>
+  <h1>Actin thin filament: the <span>troponin–tropomyosin</span> switch</h1>
+  <p class="lede">A molecular-scale model built to real proportions: G-actin every 2.75 nm, two strands crossing every ~36 nm, one troponin per 7 actins. Release Ca²⁺ and watch it bind troponin, then tropomyosin roll off the myosin-binding sites. It runs in three steps and pauses after each one; use Next step to control it yourself.</p>
+</header>
+
+<section class="stage" id="stage">
+  <canvas id="c" aria-label="3D model of the actin thin filament with tropomyosin and troponin"></canvas>
+  <div class="grain" id="grain"></div>
+  <div class="vignette"></div>
+  <div class="labels" id="labels"></div>
+  <div class="scale"><i id="scalebar"></i><span>10 nm</span></div>
+  <div class="hint">drag to rotate · scroll to zoom</div>
+  <div class="hud">
+    <div class="status" id="status" aria-live="polite"><div class="k" id="sk" style="color:var(--tm)">Resting muscle</div><p id="sp">No Ca²⁺. Tropomyosin lies over the myosin-binding sites on actin; troponin holds it in this blocking position.</p></div>
+    <div class="btns">
+      <button id="bRest" type="button" aria-pressed="true">Resting (no Ca²⁺)</button>
+      <button id="bCa" type="button" aria-pressed="false">Release Ca²⁺</button>
+      <button id="bStep" type="button">Next step ▸</button>
+      <button id="bSpd" type="button">Speed: slow</button>
+      <button id="bAuto" type="button" aria-pressed="false">Auto cycle</button>
+      <button id="bLab" type="button" aria-pressed="true">Labels</button>
+    </div>
+  </div>
+</section>
+
+<div class="legend">
+  <span><i style="background:var(--actA)"></i>G-actin, strand 1</span>
+  <span><i style="background:var(--actB)"></i>G-actin, strand 2</span>
+  <span><i style="background:var(--site)"></i>Myosin-binding site</span>
+  <span><i style="background:var(--tm)"></i>Tropomyosin (coiled coil)</span>
+  <span><i style="background:var(--tnc)"></i>Troponin C (Ca²⁺ sensor)</span>
+  <span><i style="background:var(--tni)"></i>Troponin I (inhibitory)</span>
+  <span><i style="background:var(--tnt)"></i>Troponin T (binds tropomyosin)</span>
+  <span><i style="background:var(--ca)"></i>Ca²⁺</span>
+  <span><i style="background:var(--myo)"></i>Myosin head</span>
+</div>
+
+<div class="two">
+  <div class="card rest"><h2>At rest</h2><ol>
+    <li>Ca²⁺ is locked away in the sarcoplasmic reticulum.</li>
+    <li>Troponin I grips actin and holds tropomyosin on the outer face of the filament.</li>
+    <li>Tropomyosin covers the myosin-binding sites. Myosin heads cannot attach.</li>
+  </ol></div>
+  <div class="card act"><h2>With Ca²⁺</h2><ol>
+    <li>Ca²⁺ binds troponin C.</li>
+    <li>Troponin I lets go of actin; the troponin–tropomyosin complex rolls ~25–40° deeper into the groove.</li>
+    <li>Binding sites are exposed. Myosin heads attach and form cross bridges.</li>
+  </ol></div>
+</div>
+
+<p class="note"><b>NCERT vs the molecule.</b> NCERT says "a subunit of troponin masks the active binding sites for myosin". In the real filament the physical cover is <b>tropomyosin</b>; troponin (its I subunit) is the clamp that holds tropomyosin there. For the exam, write NCERT's line. In class, this model shows why both statements describe the same switch.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script>
+(function(){
+const stage=document.getElementById('stage'), canvas=document.getElementById('c');
+if(!window.THREE){stage.insertAdjacentHTML('beforeend','<div class="err">The 3D library could not load. Check the connection and reload.</div>');return;}
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(e){stage.insertAdjacentHTML('beforeend','<div class="err">This device cannot display WebGL 3D graphics.</div>');return;}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const D2R=Math.PI/180;
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=.92;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+const scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x070b16,0.0042);
+const camera=new THREE.PerspectiveCamera(28,1,1,800);
+const controls=new THREE.OrbitControls(camera,canvas);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=35;controls.maxDistance=320;
+controls.target.set(-4,4,0);
+
+/* lighting: warm key, cool rim, sky/ground bounce */
+scene.add(new THREE.HemisphereLight(0x9fb7ff,0x2a1a14,.55));
+const key=new THREE.DirectionalLight(0xfff1e0,1.55);
+key.position.set(30,90,70);key.castShadow=true;
+key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-75,right:75,top:45,bottom:-45,near:1,far:300});
+key.shadow.bias=-0.0004;key.shadow.normalBias=0.04;
+scene.add(key);
+const rim=new THREE.DirectionalLight(0x7fb4ff,.9);rim.position.set(-60,-25,-80);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffd2b0,.25);fill.position.set(-50,30,60);scene.add(fill);
+
+/* ---------- noise ---------- */
+function h3(i,j,k,s){let h=Math.imul(i,374761393)^Math.imul(j,668265263)^Math.imul(k,1440662683)^Math.imul(s|0,2246822519);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967295;}
+function vn(x,y,z,s){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);let xf=x-xi,yf=y-yi,zf=z-zi;
+  const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);const L=(a,b,t)=>a+(b-a)*t;
+  return L(L(L(h3(xi,yi,zi,s),h3(xi+1,yi,zi,s),u),L(h3(xi,yi+1,zi,s),h3(xi+1,yi+1,zi,s),u),v),
+           L(L(h3(xi,yi,zi+1,s),h3(xi+1,yi,zi+1,s),u),L(h3(xi,yi+1,zi+1,s),h3(xi+1,yi+1,zi+1,s),u),v),w);}
+function fbm(x,y,z,s){return .55*vn(x,y,z,s)+.3*vn(x*2.03,y*2.03,z*2.03,s+7)+.15*vn(x*4.1,y*4.1,z*4.1,s+13);}
+
+/* lumpy protein blob from overlapping lobes, with baked crevice shading */
+function blob(lobes,o){o=Object.assign({amp:.18,freq:1.4,seed:1,w:96,h:64},o);
+  let g=new THREE.SphereGeometry(1,o.w,o.h);g.deleteAttribute('normal');g.deleteAttribute('uv');
+  g=THREE.BufferGeometryUtils.mergeVertices(g,1e-4);
+  const p=g.attributes.position,n=p.count,t0=new Float32Array(n);let mn=1e9,mx=-1e9;const d=new THREE.Vector3();
+  for(let i=0;i<n;i++){d.fromBufferAttribute(p,i).normalize();let best=0.3;
+    for(const l of lobes){const b=d.x*l.c[0]+d.y*l.c[1]+d.z*l.c[2];const cc=l.c[0]*l.c[0]+l.c[1]*l.c[1]+l.c[2]*l.c[2];const disc=b*b-(cc-l.r*l.r);
+      if(disc>=0){const t=b+Math.sqrt(disc);if(t>best)best=t;}}
+    t0[i]=best;mn=Math.min(mn,best);mx=Math.max(mx,best);}
+  const col=new Float32Array(n*3);
+  for(let i=0;i<n;i++){d.fromBufferAttribute(p,i).normalize();const q=d.clone().multiplyScalar(t0[i]);
+    const a=fbm(q.x*o.freq+o.seed,q.y*o.freq,q.z*o.freq,o.seed);const b=fbm(q.x*o.freq*3.3,q.y*o.freq*3.3,q.z*o.freq*3.3,o.seed+3);
+    const t=t0[i]+o.amp*((a-.5)*2+.4*(b-.5)*2);p.setXYZ(i,d.x*t,d.y*t,d.z*t);
+    const ao=mx-mn<1e-3?.75:Math.pow(Math.max(0,(t0[i]-mn)/(mx-mn)),.7);let s=(.5+.5*ao)*(.82+.4*(a-.5));s=Math.min(1,Math.max(.35,s));
+    col[i*3]=col[i*3+1]=col[i*3+2]=s;}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();return g;}
+
+/* bumpy tube along a curve */
+function lumpyTube(points,radius,amp,seed,seg){let g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),seg||points.length*3,radius,12,false);
+  g.deleteAttribute('uv');g.deleteAttribute('normal');g=THREE.BufferGeometryUtils.mergeVertices(g,1e-4);g.computeVertexNormals();
+  const p=g.attributes.position,nm=g.attributes.normal,n=p.count,col=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const a=fbm(x*1.6,y*1.6,z*1.6,seed),b=fbm(x*4.4,y*4.4,z*4.4,seed+5);
+    const k=amp*((a-.5)*2+.5*(b-.5)*2);p.setXYZ(i,x+nm.getX(i)*k,y+nm.getY(i)*k,z+nm.getZ(i)*k);
+    const s=Math.min(1,Math.max(.45,.8+.5*(a-.5)+.25*(b-.5)));col[i*3]=col[i*3+1]=col[i*3+2]=s;}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();return g;}
+
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,vertexColors:true,roughness:.58,metalness:.02},o||{}));
+function shade(m){m.castShadow=true;m.receiveShadow=true;return m;}
+
+/* ---------- F-actin: one-start helix, rise 2.75 nm, -166.6° per subunit ---------- */
+const N=36,RISE=2.75,TWIST=-166.6*D2R,R0=2.3,X0=-(N-1)/2*RISE;
+const actinGeo=blob([{c:[0,0.3,0],r:2.55}],{amp:.1,freq:1.1,seed:4});
+const SITE_LOCAL=new THREE.Vector3(-0.9,2.62,0.7);
+const siteGeo=blob([{c:[0,0,0],r:1}],{amp:.12,freq:2.2,seed:9,w:32,h:20});
+const siteMats=[];const subunits=[];
+const cA=new THREE.Color(css('--actA')),cB=new THREE.Color(css('--actB'));
+for(let i=0;i<N;i++){const phi=i*TWIST,x=X0+i*RISE;
+  const c=(i%2?cB:cA).clone().offsetHSL((h3(i,1,1,2)-.5)*.02,(h3(i,2,1,2)-.5)*.05,(h3(i,3,1,2)-.5)*.05);
+  const m=shade(new THREE.Mesh(actinGeo,mat(c)));
+  m.position.set(x,R0*Math.cos(phi),R0*Math.sin(phi));m.scale.setScalar(1.13);m.rotation.x=phi;m.rotation.y=(h3(i,4,1,2)-.5)*.08;
+  const sm=new THREE.MeshStandardMaterial({color:css('--site'),emissive:css('--site'),emissiveIntensity:.08,roughness:.4,vertexColors:true});
+  const s=new THREE.Mesh(siteGeo,sm);s.position.copy(SITE_LOCAL);s.scale.set(.6,.28,.6);m.add(s);siteMats.push(sm);
+  scene.add(m);subunits.push(m);}
+scene.updateMatrixWorld(true);
+
+/* ---------- tropomyosin + troponin, following the long-pitch strands ---------- */
+const SITE_ANG=Math.atan2(SITE_LOCAL.z,R0+SITE_LOCAL.y);
+const RATE=(26.8*D2R)/(2*RISE);
+const theta=(x,base)=>RATE*(x+0.9-X0)+SITE_ANG+base; /* angle of the site line of strand 1 */
+const TM_R=5.35,SHIFT=40*D2R;
+const tmMat=mat(css('--tm'),{roughness:.45});
+const tntMat=mat(css('--tnt')),tncMat=mat(css('--tnc'),{emissive:css('--tnc'),emissiveIntensity:0}),tniMat=mat(css('--tni'));
+const tnBall=blob([{c:[0,0,0],r:1.15}],{amp:.07,freq:1.8,seed:21,w:48,h:32});
+const groups=[],caDocks=[],tnLabelAnchors=[];
+function helixPts(x0,x1,R,base,off,phase){const pts=[];for(let x=x0;x<=x1+1e-6;x+=.35){const th=theta(x,base);
+  const u=new THREE.Vector3(0,Math.cos(th),Math.sin(th)),v=new THREE.Vector3(0,-Math.sin(th),Math.cos(th));const psi=2*Math.PI*x/14+phase;
+  pts.push(new THREE.Vector3(x,0,0).addScaledVector(u,R).addScaledVector(u,off*Math.cos(psi)).addScaledVector(v,off*Math.sin(psi)));}return pts;}
+function buildTM(base,tnX,seed){const g=new THREE.Group();const xa=X0-1,xb=-X0+1;
+  for(let j=0;j<2;j++){const pts=helixPts(xa,xb,TM_R,base,.62,j*Math.PI);g.add(shade(new THREE.Mesh(lumpyTube(pts,.6,.12,seed+j),tmMat)));
+    for(const e of [pts[0],pts[pts.length-1]]){const cap=shade(new THREE.Mesh(new THREE.SphereGeometry(.6,16,12),tmMat));cap.position.copy(e);g.add(cap);}}
+  tnX.forEach((x,k)=>{
+    const hg=new THREE.Group();hg.position.set(x+3,0,0);hg.rotation.x=theta(x+3,base);
+    const c=shade(new THREE.Mesh(tnBall,tncMat));c.position.set(0,TM_R+3.05,.1);hg.add(c);
+    const tt=shade(new THREE.Mesh(tnBall,tntMat));tt.position.set(-1.05,TM_R+1.3,0);hg.add(tt);
+    const ti=shade(new THREE.Mesh(tnBall,tniMat));ti.position.set(1.05,TM_R+1.3,.2);hg.add(ti);
+    const d1=new THREE.Object3D();d1.position.set(-.55,TM_R+4.25,.5);hg.add(d1);
+    const d2=new THREE.Object3D();d2.position.set(.55,TM_R+4.2,-.35);hg.add(d2);caDocks.push(d1,d2);
+    const la=new THREE.Object3D();la.position.set(0,TM_R+4.5,0);hg.add(la);tnLabelAnchors.push(la);
+    g.add(hg);});
+  scene.add(g);groups.push(g);return g;}
+const tm1=buildTM(0,[-19.25,19.25],40);
+buildTM(Math.PI,[-38.5,0,38.5],60);
+const tmLabelAnchor=new THREE.Object3D();tmLabelAnchor.position.copy(helixPts(-6,-6,TM_R+.6,0,0,0)[0]);tm1.add(tmLabelAnchor);
+
+/* ---------- myosin head docking at one site ---------- */
+let target=0,bestErr=9;
+for(let i=0;i<N;i+=2){const p=subunits[i].localToWorld(SITE_LOCAL.clone());if(Math.abs(p.x)>14)continue;
+  let a=Math.atan2(p.z,p.y)-55*D2R;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<bestErr){bestErr=Math.abs(a);target=i;}}
+const sitePos=subunits[target].localToWorld(SITE_LOCAL.clone());
+const siteAng=Math.atan2(sitePos.z,sitePos.y),siteRad=Math.hypot(sitePos.y,sitePos.z);
+const myo=new THREE.Group();myo.position.x=sitePos.x;myo.rotation.x=siteAng;scene.add(myo);
+const myoInner=new THREE.Group();myo.add(myoInner);
+const myoMat=mat(css('--myo'),{roughness:.5});
+const head=shade(new THREE.Mesh(blob([{c:[0,-2.5,0],r:1.9},{c:[0.4,0,0.3],r:2.4},{c:[-0.3,2.3,-0.2],r:1.9},{c:[1.6,-1.0,0.8],r:1.3},{c:[-1.5,0.6,-0.9],r:1.4}],{amp:.25,freq:1.0,seed:77,w:110,h:76}),myoMat));
+myoInner.add(head);
+const lever=[new THREE.Vector3(0,3.6,0),new THREE.Vector3(.6,7,.3),new THREE.Vector3(1.8,10.5,.4),new THREE.Vector3(3.4,13.5,.2)];
+myoInner.add(shade(new THREE.Mesh(lumpyTube(lever,.62,.14,91,60),myoMat)));
+const lcMat=mat('#f2709c');
+[[.5,6.6,.9,1.05],[2.2,11.3,1,.95]].forEach((q,k)=>{const b=shade(new THREE.Mesh(blob([{c:[0,0,0],r:1},{c:[.6,.4,0],r:.7}],{amp:.14,freq:2,seed:100+k,w:48,h:32}),lcMat));b.position.set(q[0],q[1],q[2]);b.scale.setScalar(q[3]);myoInner.add(b);});
+const DOCK_Y=siteRad+4.6,HOVER=11;
+
+/* ---------- Ca²⁺ ions ---------- */
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(200,245,255,1)');g.addColorStop(.25,'rgba(140,220,255,.55)');g.addColorStop(1,'rgba(120,200,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
+const ions=caDocks.map((d,k)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.42,20,14),new THREE.MeshStandardMaterial({color:css('--ca'),emissive:css('--ca'),emissiveIntensity:2.2,roughness:.3}));
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));s.scale.setScalar(3.2);m.add(s);
+  const a=h3(k,5,5,1)*Math.PI*2;const start=new THREE.Vector3((h3(k,6,6,1)-.5)*90,Math.cos(a)*28,Math.sin(a)*28);
+  m.userData={start,dock:d,delay:h3(k,7,7,1)*.35};m.visible=false;scene.add(m);return m;});
+
+/* ---------- labels ---------- */
+const labWrap=document.getElementById('labels');
+const V=new THREE.Vector3();
+const specs=[
+  {t:'G-actin (monomer)',p:()=>subunits[11].localToWorld(V.set(0,2.9,0))},
+  {t:'Tropomyosin',p:()=>tmLabelAnchor.getWorldPosition(V)},
+  {t:'Troponin (C · I · T)',p:()=>tnLabelAnchors[0].getWorldPosition(V)},
+  {t:'Myosin-binding site',p:()=>subunits[target].localToWorld(V.copy(SITE_LOCAL).add(new THREE.Vector3(0,.3,0)))},
+  {t:'Myosin head (S1)',p:()=>head.getWorldPosition(V).add(new THREE.Vector3(0,0,0))},
+  {t:'Ca²⁺',p:()=>ions[2].getWorldPosition(V),show:()=>tl>.2}
+].map(s=>{const el=document.createElement('div');el.className='lab';el.innerHTML=`<span>${s.t}</span><i></i><b></b>`;labWrap.appendChild(el);s.el=el;return s;});
+
+/* ---------- state timeline: 3 stages, pause at each boundary ---------- */
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const es=t=>.5-.5*Math.cos(Math.PI*t);          /* gentle ease within a stage */
+const B=[1/3,2/3],HOLD=reduce?0:2.2;
+const SPEEDS=[['slow',7],['very slow',12],['normal',4]];let spd=0;
+let tl=0,goal=0,hold=0,mv=-1,auto=false,autoWait=0;
+const sk=document.getElementById('sk'),sp=document.getElementById('sp');
+const bRest=document.getElementById('bRest'),bCa=document.getElementById('bCa'),bAuto=document.getElementById('bAuto'),bLab=document.getElementById('bLab'),bStep=document.getElementById('bStep'),bSpd=document.getElementById('bSpd');
+function go(g){goal=g;hold=0;bRest.setAttribute('aria-pressed',g===0);bCa.setAttribute('aria-pressed',g===1);}
+function stopAuto(){auto=false;bAuto.setAttribute('aria-pressed',false);}
+bRest.onclick=()=>{stopAuto();go(0);};
+bCa.onclick=()=>{stopAuto();go(1);};
+bStep.onclick=()=>{stopAuto();if(tl>.999){go(0);return;}const n=[...B,1].find(b=>b>tl+1e-4);goal=n;hold=0;bRest.setAttribute('aria-pressed',false);bCa.setAttribute('aria-pressed',n===1);};
+bSpd.onclick=()=>{spd=(spd+1)%SPEEDS.length;bSpd.textContent='Speed: '+SPEEDS[spd][0];};
+bAuto.onclick=()=>{auto=!auto;bAuto.setAttribute('aria-pressed',auto);autoWait=0;if(auto)go(tl>.5?0:1);};
+bLab.onclick=()=>{const on=labWrap.classList.toggle('off');bLab.setAttribute('aria-pressed',!on);};
+function advance(dt){
+  if(hold>0){hold-=dt;return;}
+  if(Math.abs(goal-tl)<1e-6){tl=goal;if(auto){autoWait+=dt;if(autoWait>3.5){autoWait=0;go(goal?0:1);}}return;}
+  const sgn=Math.sign(goal-tl);mv=sgn;const stage=reduce?.4:SPEEDS[spd][1];
+  let nt=tl+sgn*dt/(3*stage);
+  if(sgn>0&&nt>=goal)nt=goal;if(sgn<0&&nt<=goal)nt=goal;
+  for(const b of B){if(b===goal)continue;if((sgn>0&&tl<b&&nt>=b)||(sgn<0&&tl>b&&nt<=b)){nt=b;hold=HOLD;break;}}
+  tl=nt;}
+let lastMsg='';
+function msg(){let k,t,c;const near=b=>Math.abs(tl-b)<.004;
+  if(tl<.004){k='Resting muscle';c='var(--tm)';t='No Ca²⁺. Tropomyosin lies over the myosin-binding sites on actin; troponin holds it in this blocking position.';}
+  else if(tl>.996){k='Step 3 done: cross bridge formed';c='var(--site)';t='Ca²⁺ is bound to troponin C, tropomyosin has rolled into the groove, the sites are exposed and the myosin head has attached.';}
+  else if(near(1/3)){k=mv>0?'Step 1 done':'Relaxing';c='var(--ca)';t='Ca²⁺ is bound to troponin C (glowing yellow). Tropomyosin still covers the binding sites.';}
+  else if(near(2/3)){k=mv>0?'Step 2 done':'Relaxing';c='var(--site)';t='Tropomyosin has rolled away. The green myosin-binding sites are exposed. Myosin has not attached yet.';}
+  else if(mv>0){c='var(--ca)';const st=tl<1/3?1:tl<2/3?2:3;k='Step '+st+' of 3';
+    t=st===1?'Ca²⁺ ions diffuse in from the sarcoplasmic reticulum and bind troponin C.':st===2?'Troponin I lets go of actin; tropomyosin rolls off the binding sites.':'The myosin head moves in and binds an exposed site on actin.';}
+  else{k='Relaxing';c='var(--muted)';t=tl>2/3?'ATP binds and the myosin head detaches.':tl>1/3?'Tropomyosin rolls back over the binding sites.':'Ca²⁺ is pumped back into the sarcoplasmic reticulum and leaves troponin C.';}
+  if(k+t!==lastMsg){lastMsg=k+t;sk.textContent=k;sk.style.color=c;sp.textContent=t;}}
+
+/* ---------- sizing ---------- */
+let first=true;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  if(first){first=false;const hf=2*Math.atan(Math.tan(camera.fov*D2R/2)*camera.aspect);const d=clamp(34/Math.tan(hf/2),70,150);
+    camera.position.set(-4,4,0).add(new THREE.Vector3(0,.34,1).normalize().multiplyScalar(d));controls.update();}}
+new ResizeObserver(size).observe(stage);size();
+
+/* film grain */
+(()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');const im=x.createImageData(160,160);
+  for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}x.putImageData(im,0,0);
+  document.getElementById('grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+
+const sb=document.getElementById('scalebar');
+const clock=new THREE.Clock();const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3();
+function frame(){const dt=Math.min(clock.getDelta(),.05);
+  advance(dt);
+  const ionP=clamp(tl*3),tmP=es(clamp(tl*3-1)),myoP=es(clamp(tl*3-2));
+  groups.forEach(g=>{g.rotation.x=SHIFT*tmP;const s=1-.07*tmP;g.scale.y=g.scale.z=s;});
+  tncMat.emissiveIntensity=.35*ionP;
+  const pulse=1.2+.6*Math.sin(clock.elapsedTime*4);siteMats.forEach(m=>m.emissiveIntensity=.04+tmP*pulse);
+  myoInner.position.y=DOCK_Y+HOVER*(1-myoP);myoInner.rotation.z=(1-myoP)*.18;
+  scene.updateMatrixWorld();
+  ions.forEach(m=>{const u=m.userData;const p=es(clamp((ionP-u.delay)/(1-u.delay)));m.visible=ionP>.001;
+    u.dock.getWorldPosition(tmp);m.position.lerpVectors(u.start,tmp,p);
+    if(p>.99)m.position.y+=Math.sin(clock.elapsedTime*3+u.delay*20)*.05;});
+  controls.update();renderer.render(scene,camera);
+  /* labels */
+  const w=stage.clientWidth,h=stage.clientHeight;
+  specs.forEach(s=>{const p=s.p().clone().project(camera);const vis=p.z<1&&Math.abs(p.x)<1.05&&Math.abs(p.y)<1.05&&(!s.show||s.show());
+    s.el.style.opacity=vis?1:0;s.el.style.transform=`translate(${(p.x*.5+.5)*w}px,${(-p.y*.5+.5)*h}px) translate(-50%,-100%)`;});
+  /* 10 nm scale bar at the target */
+  tmp.set(-5,0,0).project(camera);tmp2.set(5,0,0).project(camera);sb.style.setProperty('--w',Math.max(8,Math.abs(tmp2.x-tmp.x)*.5*w)+'px');
+  msg();requestAnimationFrame(frame);}
+frame();
+})();
+</script>
+
+</body></html>

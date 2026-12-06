@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muscular Dystrophy – 3D Muscle Fibre Simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#3fd6ff;--teal:#2fe0b8;--violet:#b9a6ff;--ca:#ffe066;--sat:#a6ff4d;--fat:#f2c14e;--red:#ff5a3c;--glass:rgba(10,14,24,.62);--line:rgba(255,255,255,.09);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05070d;color:#e9eef7;font-family:'Outfit',system-ui,sans-serif}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px}
+#title{position:fixed;top:22px;left:26px;pointer-events:none}
+#title .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7f8db0}
+#title h1{font-size:34px;font-weight:700;letter-spacing:.01em;line-height:1.1;margin-top:4px;background:linear-gradient(90deg,#fff,#9fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#title .sub{font-size:16px;color:#a9b4cc;margin-top:4px}
+#title .sub b{color:var(--cyan);font-weight:600}
+#stages{position:fixed;top:24px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:8px}
+.chip{font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;color:#7c86a0;border:1px solid transparent;white-space:nowrap;transition:all .35s}
+.chip .n{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;background:rgba(255,255,255,.07);margin-right:6px;font-size:11px}
+.chip.done{color:#b9c2d8}
+.chip.on{color:#fff;border-color:rgba(255,90,60,.55);background:rgba(255,90,60,.16);box-shadow:0 0 24px rgba(255,90,60,.25)}
+.chip.on .n{background:var(--red);color:#fff}
+.chip.ok{color:#d9fbff;border-color:rgba(63,214,255,.5);background:rgba(63,214,255,.12)}
+#panel{position:fixed;top:96px;right:24px;width:270px;padding:18px 18px 14px}
+.g{margin-bottom:15px}
+.g .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#a9b4cc;margin-bottom:6px}
+.g .row b{font-size:17px;color:#fff;font-weight:600}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;border-radius:6px;transition:width .5s,background .5s}
+#legend{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;display:grid;grid-template-columns:1fr;gap:6px;font-size:12.5px;color:#b9c2d8}
+#legend span{display:flex;align-items:center;gap:8px}
+#legend i{width:11px;height:11px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.note{font-size:11.5px;color:#6f7a95;margin-top:10px;line-height:1.4}
+#caption{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);max-width:min(880px,82vw);text-align:center;padding:16px 26px;transition:opacity .4s}
+#capTitle{font-size:22px;font-weight:600;color:#fff;margin-bottom:4px}
+#capText{font-size:18px;line-height:1.45;color:#c9d2e6}
+#controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:10px 12px;flex-wrap:wrap;justify-content:center;max-width:96vw}
+button{font-family:inherit;font-size:14px;font-weight:500;color:#dfe6f5;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:10px 14px;border-radius:11px;cursor:pointer;transition:all .2s;white-space:nowrap}
+button:hover{background:rgba(255,255,255,.12)}
+button.on{background:rgba(63,214,255,.18);border-color:rgba(63,214,255,.55);color:#fff}
+.seg{display:flex;background:rgba(0,0,0,.25);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent}
+.seg button.on[data-mode=dmd]{background:rgba(255,90,60,.22);box-shadow:inset 0 0 0 1px rgba(255,90,60,.6)}
+.seg button.on[data-mode=healthy]{background:rgba(63,214,255,.18);box-shadow:inset 0 0 0 1px rgba(63,214,255,.55)}
+#btnContract{background:linear-gradient(135deg,#ff6a4a,#d8324f);border:none;color:#fff;font-weight:600;padding:11px 20px;box-shadow:0 6px 22px rgba(230,60,70,.35)}
+#btnContract:hover{filter:brightness(1.1)}
+kbd{font-family:inherit;font-size:11px;opacity:.75;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:0 4px;margin-left:6px}
+.sp{display:flex;align-items:center;gap:6px;font-size:13px;color:#a9b4cc}
+input[type=range]{width:80px;accent-color:#ff6a4a}
+.div{width:1px;height:28px;background:var(--line)}
+#labels{position:fixed;inset:0;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;will-change:transform}
+.lbl .dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #05070d}
+.lbl .stem{position:absolute;left:0;bottom:0;width:42px;height:42px;border-left:1.5px solid rgba(255,255,255,.55);border-top:1.5px solid rgba(255,255,255,.55);transform-origin:0 100%;transform:skewX(-0deg)}
+.lbl .tag{position:absolute;left:46px;top:-62px;white-space:nowrap;font-size:18px;font-weight:600;padding:7px 13px;border-radius:9px;background:rgba(5,8,15,.88);border:1px solid rgba(255,255,255,.18)}
+.lbl .tag small{display:block;font-size:13px;font-weight:400;color:#b9c2d8;margin-top:1px}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:#8fa0c4;letter-spacing:.1em;background:#05070d;transition:opacity .8s}
+@media (max-width:1750px){#stages{left:26px;transform:none;top:112px}#caption{bottom:200px}}
+@media (max-width:1100px){#panel{display:none}#stages{top:auto;bottom:190px}.chip{font-size:11px;padding:5px 8px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="icon" href="/favicon.ico" sizes="48x48"></head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="labels"></div>
+
+<header id="title">
+  <div class="kicker">Locomotion &amp; Movement · Muscle disorders</div>
+  <h1>Muscular Dystrophy</h1>
+  <div class="sub">Why a fibre without <b>dystrophin</b> breaks down</div>
+</header>
+
+<div id="stages" class="glass"></div>
+
+<aside id="panel" class="glass">
+  <div class="g"><div class="row">Muscle strength <b id="vStr">100%</b></div><div class="bar"><i id="bStr"></i></div></div>
+  <div class="g"><div class="row">Repair capacity <b id="vRep">100%</b></div><div class="bar"><i id="bRep"></i></div></div>
+  <div class="g"><div class="row">Ca²⁺ inside fibre <b id="vCa">Normal</b></div><div class="bar"><i id="bCa"></i></div></div>
+  <div class="g"><div class="row">Contractions <b id="vCyc">0</b></div></div>
+  <div id="legend">
+    <span><i style="color:var(--cyan);background:var(--cyan)"></i>Dystrophin (inside the cell)</span>
+    <span><i style="color:var(--teal);background:var(--teal)"></i>Membrane protein complex</span>
+    <span><i style="color:var(--violet);background:var(--violet)"></i>Laminin link to outside</span>
+    <span><i style="color:#e8dcc8;background:#e8dcc8"></i>Connective tissue (endomysium)</span>
+    <span><i style="color:var(--ca);background:var(--ca)"></i>Ca²⁺ ions</span>
+    <span><i style="color:var(--sat);background:var(--sat)"></i>Satellite cell (repair)</span>
+    <span><i style="color:var(--fat);background:var(--fat)"></i>Fat</span>
+  </div>
+  <div class="note">Each contraction here stands for months of daily muscle use.</div>
+</aside>
+
+<div id="caption" class="glass"><div id="capTitle"></div><div id="capText"></div></div>
+
+<div id="controls" class="glass">
+  <div class="seg">
+    <button data-mode="healthy" class="on">Healthy fibre</button>
+    <button data-mode="dmd">DMD · no dystrophin</button>
+  </div>
+  <button id="btnContract">Contract<kbd>Space</kbd></button>
+  <button id="btnAuto">Auto ⟳</button>
+  <div class="sp">Speed <input id="speed" type="range" min="1" max="4" step="1" value="1"><span id="spV">1×</span></div>
+  <div class="div"></div>
+  <button data-view="overview">Overview</button>
+  <button data-view="close">Membrane</button>
+  <button data-view="end">End view</button>
+  <div class="div"></div>
+  <button id="btnLabels" class="on">Labels</button>
+  <button id="btnSkip">Skip to late stage ⏭</button>
+  <button id="btnReset">Reset</button>
+  <button id="btnFs">⛶</button>
+</div>
+
+<div id="loading">LOADING 3D MUSCLE FIBRE…</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const $ = id => document.getElementById(id);
+const V3 = THREE.Vector3;
+const L = 16, R = 2.2;           // fibre length & radius
+const PACK = R - 0.62;           // myofibril packing radius
+const RA = R - 0.42;             // dystrophin starts (edge of myofibrils)
+const RB = R + 0.44;             // connective tissue radius
+const TAU = Math.PI * 2;
+const ease = k => k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t*t*(3 - 2*t); };
+// point on fibre surface: u = around (0..1), v = along (0..1)
+function surf(u, v, r) { const th = u * TAU; return new V3((v - .5) * L, -r * Math.sin(th), r * Math.cos(th)); }
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .95;
+$('stage').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070d);
+scene.fog = new THREE.FogExp2(0x05070d, 0.032);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(36, innerWidth / innerHeight, 0.1, 200);
+camera.position.set(1.5, 3.4, 13.5);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.06;
+controls.minDistance = 3; controls.maxDistance = 30;
+
+scene.add(new THREE.HemisphereLight(0x6680ff, 0x200808, 0.4));
+const key = new THREE.DirectionalLight(0xffe2d0, 2.4); key.position.set(6, 9, 7); scene.add(key);
+const rim = new THREE.DirectionalLight(0x4aa8ff, 3.0); rim.position.set(-8, 3, -9); scene.add(rim);
+const under = new THREE.DirectionalLight(0xff6a5a, 0.8); under.position.set(2, -8, 4); scene.add(under);
+
+const fibre = new THREE.Group(); scene.add(fibre);
+const inner = new THREE.PointLight(0xff5040, 14, 9, 2); fibre.add(inner);
+
+// ---------- sarcomere texture (striations) ----------
+function makeSarcomereTex() {
+  const c = document.createElement('canvas'); c.width = 64; c.height = 256;
+  const g = c.getContext('2d'), H = 256;
+  g.fillStyle = '#eab0aa'; g.fillRect(0, 0, 64, H);                 // I band (light)
+  g.fillStyle = '#8f1d22'; g.fillRect(0, H*.2, 64, H*.6);            // A band (dark)
+  g.fillStyle = '#b8403f'; g.fillRect(0, H*.43, 64, H*.14);          // H zone
+  g.fillStyle = '#6a1016'; g.fillRect(0, H*.493, 64, H*.014);        // M line
+  g.fillStyle = '#3a070b'; g.fillRect(0, 0, 64, H*.022); g.fillRect(0, H*.978, 64, H*.022); // Z lines
+  for (let i = 0; i < 1400; i++) {                                   // fine filament streaks
+    g.fillStyle = `rgba(${Math.random()<.5?0:255},${Math.random()*40|0},${Math.random()*40|0},${Math.random()*.12})`;
+    g.fillRect(Math.random()*64, Math.random()*H, 1, 2 + Math.random()*10);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+const sTex = makeSarcomereTex(); sTex.repeat.set(1, 18);
+
+// ---------- myofibrils ----------
+const fibPos = [];
+const sp = 0.47;
+for (let row = -8; row <= 8; row++) for (let col = -8; col <= 8; col++) {
+  const y = row * sp * 0.866, z = col * sp + (row & 1 ? sp / 2 : 0);
+  if (Math.hypot(y, z) <= PACK) fibPos.push(new V3(0, y + (Math.random()-.5)*.04, z + (Math.random()-.5)*.04));
+}
+const NF = fibPos.length;
+const myoGeo = new THREE.CylinderGeometry(0.205, 0.205, L * 0.995, 24, 1, false); myoGeo.rotateZ(-Math.PI / 2);
+const myoMat = new THREE.MeshPhysicalMaterial({ map: sTex, bumpMap: sTex, bumpScale: 1.5, roughness: .42, clearcoat: .35, clearcoatRoughness: .4, sheen: .6, sheenColor: new THREE.Color(0xff8080), sheenRoughness: .5, envMapIntensity: .6 });
+const myo = new THREE.InstancedMesh(myoGeo, myoMat, NF);
+const fibThr = [], fibFat = [], fibRad = [];
+const cHealthy = new THREE.Color(1, .93, .93), cDead = new THREE.Color(.28, .17, .15);
+for (let i = 0; i < NF; i++) { fibThr.push(.12 + Math.random() * .85); fibFat.push(Math.random() * .8); fibRad.push(.92 + Math.random() * .16); myo.setColorAt(i, cHealthy); }
+fibre.add(myo);
+
+// ---------- peripheral nuclei ----------
+const nucMat = new THREE.MeshPhysicalMaterial({ color: 0x5b3a9c, roughness: .3, clearcoat: .7, emissive: 0x1a0d33, emissiveIntensity: .15 });
+const nucGeo = new THREE.SphereGeometry(1, 40, 24);
+const nuclei = [];
+for (let i = 0; i < 7; i++) {
+  const m = new THREE.Mesh(nucGeo, nucMat);
+  const u = (i * 0.37 + 0.1) % 1, v = 0.08 + i * 0.13;
+  m.position.copy(surf(u, v, R - 0.24));
+  m.rotation.x = u * TAU;          // local z now points radially outward
+  m.scale.set(0.8, 0.2, 0.12);     // long along fibre, flattened against membrane
+  fibre.add(m); nuclei.push(m);
+}
+
+// ---------- sarcolemma (custom shader with tears) ----------
+const NT = 24;
+const tearU = Array.from({ length: NT }, () => new THREE.Vector4(0, 0, 0, 0));
+const memMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  uniforms: { uTime: { value: 0 }, uTears: { value: tearU }, uCirc: { value: TAU * R }, uLen: { value: L }, uStrain: { value: 0 }, uColor: { value: new THREE.Color(0xc9b6ff) } },
+  vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`,
+  fragmentShader: `uniform float uTime; uniform vec4 uTears[${NT}]; uniform float uCirc; uniform float uLen; uniform float uStrain; uniform vec3 uColor;
+    varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.0-2.0*f);
+      return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),u.x), mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),u.x), u.y); }
+    void main(){
+      vec3 N=normalize(vN); vec3 V=normalize(vV);
+      float fr=pow(1.0-abs(dot(N,V)),2.2);
+      vec2 wp=vec2(vUv.x*uCirc, vUv.y*uLen);
+      float n=noise(wp*2.6+uTime*0.04)*0.55+noise(wp*8.0-uTime*0.03)*0.3+noise(wp*22.0)*0.15;
+      vec3 col=uColor*(0.45+0.7*n);
+      float a=0.07+fr*0.6+n*0.06;
+      vec3 em=vec3(0.0);
+      for(int i=0;i<${NT};i++){
+        vec4 t=uTears[i];
+        if(t.z<0.002) continue;
+        float du=abs(vUv.x-t.x); du=min(du,1.0-du);
+        vec2 d=vec2(du*uCirc,(vUv.y-t.y)*uLen);
+        vec2 ds=vec2(d.x*0.55,d.y*1.3);
+        float dist=length(ds);
+        vec2 dir=ds/max(dist,1e-4);
+        float jag=0.6+0.6*noise(dir*2.2+t.w*13.0)+0.25*noise(dir*6.0+t.w*5.0);
+        float r=t.z*jag;
+        if(dist<r) discard;
+        float rim=1.0-smoothstep(r,r+0.32,dist);
+        float lip=1.0-smoothstep(r,r+0.06,dist);
+        em+=vec3(0.75,0.08,0.05)*rim*0.55+vec3(0.6,0.2,0.1)*lip*0.35;
+        a=max(a,rim*0.92);
+      }
+      col+=vec3(0.9,0.15,0.08)*uStrain*(0.25+fr);
+      gl_FragColor=vec4(col+em,a);
+    }`
+});
+const memGeo = new THREE.CylinderGeometry(R, R, L, 160, 80, true); memGeo.rotateZ(-Math.PI / 2);
+const membrane = new THREE.Mesh(memGeo, memMat); membrane.renderOrder = 10; fibre.add(membrane);
+const edgeMat = new THREE.MeshStandardMaterial({ color: 0xd8ccff, emissive: 0x7a66ff, emissiveIntensity: .15, roughness: .4 });
+for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.TorusGeometry(R, .03, 10, 160), edgeMat); e.rotation.y = Math.PI / 2; e.position.x = s * L / 2; fibre.add(e); }
+
+// ---------- connective tissue (endomysium, outside the cell) ----------
+const colMat = new THREE.MeshPhysicalMaterial({ color: 0xa89c88, roughness: .55, sheen: .5, sheenColor: new THREE.Color(0xfff4e0), emissive: 0x30281c, emissiveIntensity: 0, envMapIntensity: .8 });
+for (let k = 0; k < 30; k++) {
+  const dir = k % 2 ? 1 : -1, ph = (k / 30) * TAU + Math.random() * .2, rr = RB + Math.random() * .14, turns = .9 + Math.random() * .5;
+  const pts = [];
+  for (let i = 0; i <= 140; i++) {
+    const x = -L / 2 + (i / 140) * L;
+    const th = ph + dir * (x / L) * TAU * turns + .08 * Math.sin(x * 1.3 + k);
+    const r2 = rr + .03 * Math.sin(x * 2.1 + k * 3);
+    pts.push(new V3(x, -r2 * Math.sin(th), r2 * Math.cos(th)));
+  }
+  fibre.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, (.018 + Math.random() * .018), 6), colMat));
+}
+
+// ---------- anchoring chain: dystrophin -> membrane complex -> laminin -> connective tissue ----------
+const ringX = [], NX = 15, NTH = 14;
+for (let i = 0; i < NX; i++) ringX.push(-L / 2 + .7 + i * (L - 1.4) / (NX - 1));
+const coilPts = []; for (let i = 0; i <= 50; i++) { const t = i / 50; coilPts.push(new V3(Math.sin(t * Math.PI * 7) * .035, t, Math.cos(t * Math.PI * 7) * .035)); }
+const coilGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(coilPts), 90, .02, 6);
+const dysMat = new THREE.MeshStandardMaterial({ color: 0x3fd6ff, emissive: 0x19b8ff, emissiveIntensity: .8, roughness: .3 });
+const lamMat = new THREE.MeshStandardMaterial({ color: 0xb9a6ff, emissive: 0x7a5cff, emissiveIntensity: .35, roughness: .4 });
+const dgcMat = new THREE.MeshStandardMaterial({ color: 0x2fe0b8, emissive: 0x1fbf96, emissiveIntensity: .8, roughness: .3 });
+const NL = NX * NTH;
+const dys = new THREE.InstancedMesh(coilGeo, dysMat, NL);
+const lamGeo = new THREE.CylinderGeometry(.014, .014, 1, 6); lamGeo.translate(0, .5, 0);
+const lam = new THREE.InstancedMesh(lamGeo, lamMat, NL);
+const dgc = new THREE.InstancedMesh(new THREE.SphereGeometry(.075, 16, 10), dgcMat, NL);
+const linkData = [];
+const dummy = new THREE.Object3D(), Y = new V3(0, 1, 0);
+for (let i = 0; i < NX; i++) for (let j = 0; j < NTH; j++) {
+  const th = j / NTH * TAU + (i % 2) * (Math.PI / NTH);
+  const dir = new V3(0, -Math.sin(th), Math.cos(th));
+  linkData.push({ x: ringX[i], dir, q: new THREE.Quaternion().setFromUnitVectors(Y, dir) });
+}
+function setLinks(p) {
+  linkData.forEach((d, k) => {
+    dummy.position.set(d.x, 0, 0).addScaledVector(d.dir, RA); dummy.quaternion.copy(d.q);
+    dummy.scale.set(Math.max(p, .001), (R - RA - .04) * Math.max(p, .001), Math.max(p, .001)); dummy.updateMatrix(); dys.setMatrixAt(k, dummy.matrix);
+    dummy.position.set(d.x, 0, 0).addScaledVector(d.dir, R); dummy.scale.set(1, RB - R, 1); dummy.updateMatrix(); lam.setMatrixAt(k, dummy.matrix);
+    dummy.scale.set(1, .55, 1); dummy.updateMatrix(); dgc.setMatrixAt(k, dummy.matrix);
+  });
+  dys.instanceMatrix.needsUpdate = lam.instanceMatrix.needsUpdate = dgc.instanceMatrix.needsUpdate = true;
+  dys.visible = p > .005;
+}
+setLinks(1); fibre.add(dys, lam, dgc);
+
+// ---------- satellite cells ----------
+const satGeo = new THREE.SphereGeometry(.2, 28, 18);
+const sats = [];
+for (let i = 0; i < NT; i++) {
+  const m = new THREE.Mesh(satGeo, new THREE.MeshStandardMaterial({ color: 0xa6ff4d, emissive: 0x7dff2a, emissiveIntensity: 0, transparent: true, opacity: 0, roughness: .3 }));
+  m.scale.set(1.5, .7, 1); m.visible = false; fibre.add(m); sats.push(m);
+}
+
+// ---------- fat droplets ----------
+const NFAT = 120;
+const fatMat = new THREE.MeshPhysicalMaterial({ color: 0xf2c14e, roughness: .16, clearcoat: 1, clearcoatRoughness: .08, sheen: .4, sheenColor: new THREE.Color(0xfff0b0), emissive: 0x3a2600, emissiveIntensity: .15 });
+const fat = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 32, 20), fatMat, NFAT);
+const fatD = [];
+for (let i = 0; i < NFAT; i++) {
+  const th = Math.random() * TAU, r = Math.sqrt(Math.random()) * (R - .55);
+  fatD.push({ p: new V3((Math.random() - .5) * (L - 1), -r * Math.sin(th), r * Math.cos(th)), s: .22 + Math.random() * .3, t: Math.random() * .85 });
+}
+fibre.add(fat);
+
+// ---------- Ca2+ ions ----------
+const NCA = 300, BASE_IN = 14;
+const caMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 12, 8), new THREE.MeshStandardMaterial({ color: 0xf2c440, emissive: 0x3a2a00, emissiveIntensity: .4, roughness: .35 }), NCA);
+fibre.add(caMesh);
+const ca = { pos: [], vel: [], p0: [], p1: [], p2: [], st: new Uint8Array(NCA), prog: new Float32Array(NCA), dur: new Float32Array(NCA) };
+function randOut() { const th = Math.random() * TAU, r = R + .8 + Math.random() * 1.9; return new V3((Math.random() - .5) * L * .98, -r * Math.sin(th), r * Math.cos(th)); }
+function randIn() { const th = Math.random() * TAU, r = Math.sqrt(Math.random()) * (R - .4); return new V3((Math.random() - .5) * L * .96, -r * Math.sin(th), r * Math.cos(th)); }
+function initCa() {
+  for (let i = 0; i < NCA; i++) {
+    ca.st[i] = i < BASE_IN ? 2 : 0;
+    ca.pos[i] = i < BASE_IN ? randIn() : randOut();
+    ca.vel[i] = new V3(); ca.p0[i] = new V3(); ca.p1[i] = new V3(); ca.p2[i] = new V3();
+  }
+}
+initCa();
+
+// ---------- background fibres + dust (depth) ----------
+const bgTex = sTex.clone(); bgTex.repeat.set(1, 34); bgTex.needsUpdate = true;
+const bgMat = new THREE.MeshStandardMaterial({ map: bgTex, color: 0x6a3a3a, roughness: .6 });
+[[-1.5, -9, 2.6], [5.5, -12, 2.2], [-6.5, -14, 2.4]].forEach(([y, z, r], i) => {
+  const g = new THREE.CylinderGeometry(r, r, 40, 48, 1, true); g.rotateZ(-Math.PI / 2);
+  const m = new THREE.Mesh(g, bgMat); m.position.set(0, y, z); m.rotation.y = (i - 1.5) * .06; scene.add(m);
+});
+{
+  const n = 900, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i*3] = (Math.random() - .5) * 40; pos[i*3+1] = (Math.random() - .5) * 22; pos[i*3+2] = (Math.random() - .5) * 30; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x55607a, size: .04, transparent: true, opacity: .25, depthWrite: false })));
+}
+
+// ---------- post-processing ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .45, .5, .92);
+composer.addPass(new OutputPass());
+
+// ---------- simulation state ----------
+const S = { mode: 'healthy', c: 0, phase: 'idle', pt: 0, auto: false, autoT: 0, speed: 1, cycles: 0, repairCap: 1, damage: 0, fat: 0, linkP: 1, linkT: 1, stage: 0, labels: true, events: [], canRepair: true };
+const tears = Array.from({ length: NT }, () => ({ u: 0, v: 0, size: 0, target: 0, seed: 0, healing: false, rate: 0, born: 0, open: false }));
+let simTime = 0;
+
+const STAGES = ['Membrane tears', 'Ca²⁺ rushes in', 'Fibre damage', 'Repair', 'Repair exhausted', 'Replaced by fat'];
+function renderStages() {
+  const el = $('stages');
+  if (S.mode === 'healthy') { el.innerHTML = `<div class="chip ok"><span class="n">✓</span>Dystrophin present · membrane protected</div>`; return; }
+  el.innerHTML = STAGES.map((s, i) => `<div class="chip ${S.stage === i + 1 ? 'on' : (S.stage > i + 1 ? 'done' : '')}"><span class="n">${i + 1}</span>${s}</div>`).join('');
+}
+const CAP = {
+  healthy: ['Healthy muscle fibre', 'Dystrophin (cyan) holds the actin inside the cell to the membrane. Laminin links (violet) hold the membrane to the connective tissue outside. Press CONTRACT.'],
+  healthyPeak: ['Contraction · membrane protected', 'The pull passes through dystrophin → membrane complex → connective tissue outside. The membrane does not take the strain alone, so it does not tear.'],
+  dmd: ['DMD fibre · no dystrophin', 'The membrane is no longer tied to the actin inside. Press CONTRACT and watch the membrane.'],
+  1: ['1 · Membrane tears', 'With no dystrophin, the membrane takes the full pull of contraction and rips.'],
+  2: ['2 · Ca²⁺ rushes in', 'Ca²⁺ is much higher outside the cell, so it floods in through the tears.'],
+  3: ['3 · Fibre damage', 'Too much Ca²⁺ switches on protein-digesting enzymes. Myofibrils start to die and turn dark.'],
+  4: ['4 · Repair', 'Satellite cells (muscle stem cells, green) repair the tears and pump extra Ca²⁺ out. Each repair uses up some capacity.'],
+  5: ['5 · Repair exhausted', 'After years of tear-and-repair, satellite cells can no longer keep up. Tears stay open and Ca²⁺ stays inside.'],
+  6: ['6 · Replaced by fat', 'Dead muscle is replaced by fat (yellow) and fibrous tissue, which cannot contract. The muscle keeps getting weaker.']
+};
+let capKey = '';
+function caption(k) {
+  if (capKey === k) return; capKey = k;
+  const c = $('caption'); c.style.opacity = 0;
+  setTimeout(() => { $('capTitle').textContent = CAP[k][0]; $('capText').textContent = CAP[k][1]; c.style.opacity = 1; }, 220);
+}
+function setStage(n) { S.stage = n; renderStages(); caption(n); }
+function after(t, fn) { S.events.push({ at: simTime + t, fn }); }
+
+function freeSlot() {
+  let best = 0, oldest = Infinity;
+  for (let i = 0; i < NT; i++) { if (!tears[i].open) return i; if (tears[i].born < oldest) { oldest = tears[i].born; best = i; } }
+  return best;
+}
+function releaseCa(slot, n) {
+  const t = tears[slot], p1 = surf(t.u, t.v, R);
+  const pool = []; for (let i = 0; i < NCA; i++) if (ca.st[i] === 0) pool.push(i);
+  for (let k = 0; k < n && pool.length; k++) {
+    // prefer ions close to the tear
+    let bi = -1, bd = Infinity;
+    for (let s = 0; s < 14; s++) { const idx = pool[(Math.random() * pool.length) | 0]; const d = ca.pos[idx].distanceToSquared(p1); if (d < bd) { bd = d; bi = idx; } }
+    pool.splice(pool.indexOf(bi), 1);
+    ca.st[bi] = 1; ca.p0[bi].copy(ca.pos[bi]); ca.p1[bi].copy(p1);
+    const inward = p1.clone(); inward.y *= .55; inward.z *= .55; inward.x += (Math.random() - .5) * 2.2;
+    ca.p2[bi].copy(inward).add(new V3(0, (Math.random() - .5) * .6, (Math.random() - .5) * .6));
+    ca.prog[bi] = -Math.random() * .7; ca.dur[bi] = 1.1 + Math.random() * .9;
+  }
+}
+function pumpOut() {
+  const ins = []; for (let i = 0; i < NCA; i++) if (ca.st[i] === 2) ins.push(i);
+  ins.slice(BASE_IN).forEach(i => { ca.st[i] = 3; ca.p0[i].copy(ca.pos[i]); ca.p2[i].copy(randOut()); ca.prog[i] = -Math.random() * 1.2; ca.dur[i] = 1.6 + Math.random(); });
+}
+
+function onPeak() {
+  S.cycles++;
+  if (S.mode === 'healthy') { caption('healthyPeak'); return; }
+  const before = S.repairCap;
+  S.canRepair = before > 0.001;
+  S.repairCap = Math.max(0, Math.round((before - 0.1) * 10) / 10);
+  const n = 2 + Math.round((1 - before) * 3);
+  for (let k = 0; k < n; k++) {
+    const s = freeSlot(), t = tears[s];
+    t.u = k === 0 ? (1 + (Math.random() - .5) * .16) % 1 : Math.random(); t.v = k === 0 ? .35 + Math.random() * .3 : .08 + Math.random() * .84; t.size = 0; t.target = (.26 + Math.random() * .3) * (1 + (1 - before) * .4);
+    t.seed = Math.random(); t.healing = false; t.open = true; t.born = simTime;
+    sats[s].visible = false;
+    releaseCa(s, 16 + (Math.random() * 8 | 0));
+  }
+  S.damage = Math.min(1, S.damage + .035);
+  setStage(1);
+  after(.55, () => setStage(2));
+  after(1.15, () => { S.damage = Math.min(1, S.damage + .03); setStage(3); });
+  after(2.0, () => {
+    if (S.canRepair) {
+      tears.forEach((t, i) => { if (t.open && !t.healing) { t.healing = true; t.rate = .3 + S.repairCap * .5; const sp = surf(t.u, t.v, R + .16); sats[i].position.copy(sp); sats[i].lookAt(sp.clone().multiplyScalar(2)); sats[i].visible = true; } });
+      pumpOut();
+      setStage(4);
+    } else {
+      tears.forEach(t => { if (t.open) t.target *= .9; });
+      S.damage = Math.min(1, S.damage + .06);
+      S.fat = Math.min(1, S.fat + .09);
+      setStage(S.fat > .12 ? 6 : 5);
+    }
+  });
+}
+
+function contract() { if (S.phase === 'idle') { S.phase = 'contract'; S.pt = 0; } }
+
+function reset() {
+  S.c = 0; S.phase = 'idle'; S.pt = 0; S.cycles = 0; S.repairCap = 1; S.damage = 0; S.fat = 0; S.stage = 0; S.events = []; S.autoT = 0;
+  tears.forEach(t => { t.open = false; t.size = 0; t.target = 0; t.healing = false; });
+  sats.forEach(s => { s.visible = false; });
+  initCa(); structDirty = true; capKey = '';
+  renderStages(); caption(S.mode);
+}
+function setMode(m) {
+  S.mode = m; S.linkT = m === 'healthy' ? 1 : 0;
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  reset();
+}
+
+// ---------- per-frame updates ----------
+let structDirty = true, lastDam = -1, lastFat = -1;
+function updateStructure() {
+  if (!structDirty && lastDam === S.damage && lastFat === S.fat) return;
+  structDirty = false; lastDam = S.damage; lastFat = S.fat;
+  const col = new THREE.Color();
+  for (let i = 0; i < NF; i++) {
+    const d = smooth(fibThr[i] - .06, fibThr[i] + .06, S.damage);
+    col.copy(cHealthy).lerp(cDead, d); myo.setColorAt(i, col);
+    const f = smooth(fibFat[i], fibFat[i] + .15, S.fat), s = fibRad[i] * (1 - .88 * f);
+    dummy.position.copy(fibPos[i]); dummy.quaternion.identity(); dummy.scale.set(1, Math.max(s, .001), Math.max(s, .001)); dummy.updateMatrix(); myo.setMatrixAt(i, dummy.matrix);
+  }
+  myo.instanceColor.needsUpdate = true; myo.instanceMatrix.needsUpdate = true;
+  for (let i = 0; i < NFAT; i++) {
+    const f = smooth(fatD[i].t, fatD[i].t + .14, S.fat * 1.1), s = Math.max(fatD[i].s * f, .0001);
+    dummy.position.copy(fatD[i].p); dummy.scale.set(s * 1.25, s, s); dummy.updateMatrix(); fat.setMatrixAt(i, dummy.matrix);
+  }
+  fat.instanceMatrix.needsUpdate = true;
+}
+
+function updateContraction(dt) {
+  if (S.auto && S.phase === 'idle') { S.autoT += dt; if (S.autoT > 1.6) { S.autoT = 0; contract(); } }
+  S.pt += dt;
+  if (S.phase === 'contract') { const k = Math.min(1, S.pt / .55); S.c = ease(k); if (k >= 1) { S.phase = 'hold'; S.pt = 0; onPeak(); } }
+  else if (S.phase === 'hold') { if (S.pt > .4) { S.phase = 'relax'; S.pt = 0; } }
+  else if (S.phase === 'relax') { const k = Math.min(1, S.pt / .9); S.c = 1 - ease(k); if (k >= 1) { S.phase = 'idle'; S.pt = 0; } }
+  const sx = 1 - .16 * S.c, sr = 1 / Math.sqrt(sx);
+  fibre.scale.set(sx, sr, sr);
+}
+
+function updateTears(dt, t) {
+  for (let i = 0; i < NT; i++) {
+    const tr = tears[i];
+    if (tr.open) {
+      if (tr.healing) { tr.target -= tr.rate * dt; if (tr.target <= 0) { tr.open = false; tr.target = 0; } }
+      tr.size += (tr.target - tr.size) * Math.min(1, dt * 9);
+      if (!tr.open) tr.size = 0;
+    } else tr.size = Math.max(0, tr.size - dt * 2);
+    tearU[i].set(tr.u, tr.v, tr.size, tr.seed);
+    const s = sats[i];
+    if (s.visible) {
+      const on = tr.open && tr.healing;
+      s.material.opacity += ((on ? .95 : 0) - s.material.opacity) * Math.min(1, dt * 4);
+      s.material.emissiveIntensity = (on ? .35 + .2 * Math.sin(t * 5 + i) : 0) * s.material.opacity;
+      if (!on && s.material.opacity < .02) s.visible = false;
+    }
+  }
+}
+
+const tmp = new V3();
+function updateCa(dt) {
+  for (let i = 0; i < NCA; i++) {
+    const st = ca.st[i], p = ca.pos[i];
+    if (st === 0 || st === 2) {
+      const v = ca.vel[i];
+      v.x += (Math.random() - .5) * 1.2 * dt; v.y += (Math.random() - .5) * 1.2 * dt; v.z += (Math.random() - .5) * 1.2 * dt;
+      v.multiplyScalar(.97); p.addScaledVector(v, dt * 2);
+      const r = Math.hypot(p.y, p.z);
+      if (st === 0) { if (r < R + .75) { const k = (R + .75) / r; p.y *= k; p.z *= k; v.y *= -.5; v.z *= -.5; } if (r > R + 2.8) { const k = (R + 2.8) / r; p.y *= k; p.z *= k; } }
+      else if (r > R - .38) { const k = (R - .38) / r; p.y *= k; p.z *= k; v.y *= -.5; v.z *= -.5; }
+      if (Math.abs(p.x) > L / 2 * .98) { p.x = Math.sign(p.x) * L / 2 * .98; v.x *= -1; }
+    } else if (st === 1) {
+      ca.prog[i] += dt / ca.dur[i]; const t = ca.prog[i];
+      if (t >= 0) {
+        if (t < .6) p.lerpVectors(ca.p0[i], ca.p1[i], ease(t / .6));
+        else p.lerpVectors(ca.p1[i], ca.p2[i], Math.min(1, (t - .6) / .4));
+        if (t >= 1) { ca.st[i] = 2; ca.vel[i].set(0, 0, 0); }
+      }
+    } else if (st === 3) {
+      ca.prog[i] += dt / ca.dur[i]; const t = ca.prog[i];
+      if (t >= 0) { p.lerpVectors(ca.p0[i], ca.p2[i], ease(Math.min(1, t))); if (t >= 1) { ca.st[i] = 0; ca.vel[i].set(0, 0, 0); } }
+    }
+    dummy.position.copy(p); dummy.quaternion.identity();
+    const s = st === 1 && ca.prog[i] > 0 ? 1.5 : 1; dummy.scale.set(s, s, s); dummy.updateMatrix(); caMesh.setMatrixAt(i, dummy.matrix);
+  }
+  caMesh.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- camera views ----------
+let fly = null;
+const VIEWS = { overview: [[1.5, 3.4, 13.5], [0, 0, 0]], close: [[3.6, 2.4, 6.2], [2.2, .8, .4]], end: [[13.5, 1.6, 2.2], [3, 0, 0]] };
+function flyTo(name) { const [p, t] = VIEWS[name]; fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: new V3(...p), t1: new V3(...t), k: 0 }; }
+
+// ---------- labels ----------
+function frontTear() {
+  let best = null, bz = -2;
+  for (const t of tears) if (t.open && t.size > .08) { const z = Math.cos(t.u * TAU) + (t.healing ? 0 : .3); if (z > bz) { bz = z; best = t; } }
+  return best;
+}
+const dyingIdx = (() => { let bi = 0, bt = 9; fibPos.forEach((p, i) => { if (p.z > .6 && Math.abs(p.y) < .7 && fibThr[i] < bt) { bt = fibThr[i]; bi = i; } }); return bi; })();
+const st = () => S.mode === 'healthy' ? -1 : S.stage;
+const labelDefs = [
+  { t: 'Cell membrane', s: 'sarcolemma', c: '#c9b6ff', pos: () => surf(.75, .32, R), vis: () => st() <= 0 },
+  { t: 'Myofibrils', s: 'actin + myosin', c: '#ff9a8a', pos: () => new V3(L / 2 - .6, .25, .55), vis: () => st() <= 0 },
+  { t: 'Dystrophin', s: 'anchors actin to the membrane', c: '#3fd6ff', pos: () => surf(.94, (ringX[4] + L / 2) / L, (R + RA) / 2), vis: () => st() === -1 && S.linkP > .5 },
+  { t: 'No dystrophin', s: 'membrane is not anchored', c: '#ff7a5c', pos: () => surf(.94, (ringX[4] + L / 2) / L, (R + RA) / 2), vis: () => st() === 0 },
+  { t: 'Connective tissue', s: 'outside the cell', c: '#e8dcc8', pos: () => surf(.1, .12, RB + .03), vis: () => st() <= 0 },
+  { t: 'Tear in membrane', s: '', c: '#ff7a5c', pos: () => { const t = frontTear(); return t ? surf(t.u, t.v, R) : new V3(); }, vis: () => (st() === 1 || st() === 5) && !!frontTear() },
+  { t: 'Ca\u00b2\u207a rushing in', s: 'through the tear', c: '#f2c440', pos: () => { const t = frontTear(); return t ? surf(t.u, t.v, R - .5) : new V3(); }, vis: () => st() === 2 && !!frontTear() },
+  { t: 'Dying myofibrils', s: 'turning dark', c: '#ff9a8a', pos: () => new V3(1.5, fibPos[dyingIdx].y, fibPos[dyingIdx].z), vis: () => st() === 3 || (st() === 6 && S.fat < .7) },
+  { t: 'Satellite cell', s: 'repairing the tear', c: '#a6ff4d', pos: () => { const s = sats.find(x => x.visible && x.material.opacity > .5); return s ? s.position.clone() : new V3(); }, vis: () => st() === 4 && sats.some(x => x.visible && x.material.opacity > .5) },
+  { t: 'Fat', s: 'replaces dead muscle', c: '#f2c14e', pos: () => { const f = fatD.find(d => d.t < .15 && d.p.z > 0) || fatD[0]; return f.p.clone(); }, vis: () => st() === 6 }
+];
+const labels = labelDefs.map(d => {
+  const el = document.createElement('div'); el.className = 'lbl';
+  el.innerHTML = `<div class="stem" style="border-color:${d.c}88"></div><div class="dot" style="background:${d.c}"></div><div class="tag" style="color:${d.c}">${d.t}${d.s ? `<small>${d.s}</small>` : ''}</div>`;
+  $('labels').appendChild(el); return { ...d, el };
+});
+const pv = new V3();
+function updateLabels() {
+  for (const lb of labels) {
+    if (!S.labels || !lb.vis()) { lb.el.style.display = 'none'; continue; }
+    pv.copy(lb.pos()).applyMatrix4(fibre.matrixWorld).project(camera);
+    if (pv.z > 1 || pv.z < -1 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05) { lb.el.style.display = 'none'; continue; }
+    lb.el.style.display = 'block';
+    lb.el.style.transform = `translate(${(pv.x * .5 + .5) * innerWidth}px,${(-pv.y * .5 + .5) * innerHeight}px)`;
+  }
+}
+
+// ---------- UI ----------
+function updateUI() {
+  const str = Math.max(.05, 1 - .3 * S.damage - .65 * S.fat);
+  $('vStr').textContent = Math.round(str * 100) + '%'; $('bStr').style.width = str * 100 + '%';
+  $('bStr').style.background = str > .7 ? 'linear-gradient(90deg,#3fd6ff,#7cf0c8)' : str > .4 ? 'linear-gradient(90deg,#ffb347,#ffd166)' : 'linear-gradient(90deg,#ff5a3c,#ff8a5c)';
+  $('vRep').textContent = Math.round(S.repairCap * 100) + '%'; $('bRep').style.width = S.repairCap * 100 + '%';
+  $('bRep').style.background = 'linear-gradient(90deg,#7dff2a,#a6ff4d)';
+  let ins = 0; for (let i = 0; i < NCA; i++) if (ca.st[i] === 2) ins++;
+  const lvl = Math.min(1, Math.max(0, (ins - BASE_IN) / 70));
+  $('vCa').textContent = lvl < .08 ? 'Normal' : lvl < .45 ? 'High' : 'Very high';
+  $('bCa').style.width = (6 + lvl * 94) + '%'; $('bCa').style.background = 'linear-gradient(90deg,#ffc030,#ffe066)';
+  $('vCyc').textContent = S.cycles;
+}
+
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('btnContract').onclick = contract;
+$('btnAuto').onclick = () => { S.auto = !S.auto; $('btnAuto').classList.toggle('on', S.auto); };
+$('speed').oninput = e => { S.speed = +e.target.value; $('spV').textContent = S.speed + '×'; };
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => flyTo(b.dataset.view));
+$('btnLabels').onclick = () => { S.labels = !S.labels; $('btnLabels').classList.toggle('on', S.labels); };
+$('btnReset').onclick = reset;
+$('btnSkip').onclick = () => {
+  setMode('dmd');
+  S.cycles = 18; S.repairCap = 0; S.damage = .8; S.fat = .62; structDirty = true;
+  for (let k = 0; k < 16; k++) { const t = tears[k]; t.u = Math.random(); t.v = .06 + Math.random() * .88; t.target = .22 + Math.random() * .3; t.size = t.target; t.seed = Math.random(); t.open = true; t.healing = false; t.born = simTime - k; }
+  let moved = 0; for (let i = 0; i < NCA && moved < 90; i++) if (ca.st[i] === 0) { ca.st[i] = 2; ca.pos[i] = randIn(); moved++; }
+  setStage(6);
+};
+$('btnFs').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); contract(); }
+  else if (e.key === 'a' || e.key === 'A') $('btnAuto').click();
+  else if (e.key === 'l' || e.key === 'L') $('btnLabels').click();
+  else if (e.key === '1') setMode('healthy');
+  else if (e.key === '2') setMode('dmd');
+  else if (e.key === 'r' || e.key === 'R') reset();
+});
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); bloom.setSize(innerWidth, innerHeight);
+});
+
+// ---------- loop ----------
+let last = performance.now(), first = true;
+function tick(now) {
+  const rdt = Math.min(.05, (now - last) / 1000); last = now;
+  const dt = rdt * S.speed; simTime += dt;
+  for (let i = S.events.length - 1; i >= 0; i--) if (simTime >= S.events[i].at) { const e = S.events.splice(i, 1)[0]; e.fn(); }
+  updateContraction(dt);
+  updateTears(dt, simTime);
+  updateCa(dt);
+  const pl = S.linkP; S.linkP += (S.linkT - S.linkP) * Math.min(1, rdt * 2.5);
+  if (Math.abs(S.linkP - pl) > .0005) setLinks(S.linkP);
+  updateStructure();
+  // force & strain visuals
+  const healthy = S.mode === 'healthy';
+  dysMat.emissiveIntensity = .2 + .8 * S.c * S.linkP;
+  lamMat.emissiveIntensity = .1 + (healthy ? .45 * S.c : 0);
+  colMat.emissiveIntensity = healthy ? .12 * S.c : 0;
+  dgcMat.emissiveIntensity = healthy ? .25 + .5 * S.c : .08;
+  memMat.uniforms.uStrain.value = healthy ? 0 : S.c;
+  memMat.uniforms.uTime.value = simTime;
+  inner.intensity = 5 * (1 - .6 * S.fat);
+  if (fly) { fly.k = Math.min(1, fly.k + rdt / 1.6); const e = ease(fly.k); camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e); if (fly.k >= 1) fly = null; }
+  controls.update();
+  composer.render();
+  updateLabels(); updateUI();
+  if (first) { first = false; const l = $('loading'); l.style.opacity = 0; setTimeout(() => l.remove(), 900); }
+  requestAnimationFrame(tick);
+}
+renderStages(); caption('healthy');
+requestAnimationFrame(tick);
+
+function placeCaption(){ const c=document.getElementById('controls'), k=document.getElementById('caption'); if(c&&k) k.style.bottom=(c.offsetHeight+34)+'px'; }
+addEventListener('resize', placeCaption); setTimeout(placeCaption, 50); setTimeout(placeCaption, 1500);
+</script>
+</body>
+</html>

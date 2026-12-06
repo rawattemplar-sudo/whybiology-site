@@ -1,0 +1,642 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="icon" href="/favicon.ico" sizes="48x48"></head><body>
+<title>Muscle Contraction Step by Step</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: projector player (16:9 stage, transport bar, caption) beside a chapter/step rail; rail drops below on narrow screens */
+:root{
+  --ink:#0b0507; --panel:#170b0e; --line:#3a1f25; --fg:#f6ecea; --muted:#b59a9c;
+  --accent:#ffb347; --ca:#e3964f; --site:#ffd23f; --myo:#a593ec;
+  --display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+body{background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.top{max-width:1500px;margin:0 auto 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.top h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,2.8rem);margin:0;line-height:1;letter-spacing:.01em}
+.top p{margin:0;color:var(--muted);font-size:.92rem}
+.app{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.player{display:grid;gap:10px;min-width:0;background:var(--ink)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#1a0507}
+.stage canvas{display:block;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:500 .92rem var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#ffffff55}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:#ffb34722;border-color:var(--accent);min-width:92px}
+button[aria-pressed="true"]{background:#ffb34722;border-color:var(--accent)}
+.scrub{flex:1 1 220px;display:flex;align-items:center;gap:10px;min-width:0}
+.scrub input{flex:1;accent-color:var(--accent);min-width:0}
+.scrub span{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right}
+.cap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;display:grid;gap:4px;min-height:118px}
+.cap .meta{font-family:var(--mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.cap h2{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,2.6vw,2.1rem);margin:0;line-height:1.05;letter-spacing:.02em;text-wrap:balance}
+.cap p{margin:2px 0 0;max-width:80ch;font-size:1.02rem}
+.rail{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:calc(100vh - 60px);overflow:auto;position:sticky;top:12px}
+.rail h3{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 6px 6px;font-weight:500}
+.rail h3:first-child{margin-top:4px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rail button{width:100%;text-align:left;background:transparent;border:1px solid transparent;padding:6px 8px;display:flex;gap:10px;align-items:baseline;font-size:.9rem;border-radius:6px}
+.rail button b{font-family:var(--mono);font-weight:500;font-size:.78rem;color:var(--muted);min-width:2ch;font-variant-numeric:tabular-nums}
+.rail button[aria-current="step"]{background:#ffb3471f;border-color:#ffb34766}
+.rail button[aria-current="step"] b{color:var(--accent)}
+.keys{font-size:.8rem;color:var(--muted);margin:10px 6px 2px}
+.keys kbd{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.player:fullscreen{padding:14px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.player:fullscreen .stage{width:auto;height:min(calc(100vh - 210px),calc((100vw - 28px)*9/16));margin:0 auto}
+@media (max-width:980px){.app{grid-template-columns:1fr}.rail{position:static;max-height:none}}
+</style>
+
+<div class="top">
+  <h1>Muscle Contraction, Step by Step</h1>
+  <p>28 steps from whole muscle to the cross-bridge cycle. Every step plays, pauses and scrubs on your command.</p>
+</div>
+
+<div class="app">
+  <section class="player" id="player">
+    <div class="stage" id="stage"><canvas id="cv" aria-label="Animated diagram of the current step"></canvas></div>
+    <div class="bar">
+      <button id="bPrev" type="button" aria-label="Previous step">◀ Prev</button>
+      <button id="bPlay" type="button" class="primary">❚❚ Pause</button>
+      <button id="bRe" type="button">↺ Replay</button>
+      <button id="bNext" type="button" aria-label="Next step">Next ▶</button>
+      <label class="scrub"><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Position within this step"><span id="tlab">0.0s</span></label>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.5">1.5×</option>
+      </select>
+      <button id="bAuto" type="button" aria-pressed="false">Auto-advance</button>
+      <button id="bLab" type="button" aria-pressed="true">Labels</button>
+      <button id="bFs" type="button">Full screen</button>
+    </div>
+    <div class="cap" aria-live="polite">
+      <div class="meta" id="meta"></div>
+      <h2 id="ttl"></h2>
+      <p id="txt"></p>
+    </div>
+  </section>
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+</div>
+
+<script>
+(function(){
+const TAU=Math.PI*2,PI=Math.PI,W=1600,H=900;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const E=(t,a,b)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x);};
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const FONT='"IBM Plex Sans",system-ui,sans-serif';
+
+const cv=document.getElementById('cv'),stage=document.getElementById('stage');
+const main=cv.getContext('2d');
+const buf=document.createElement('canvas'),bctx=buf.getContext('2d');
+let ctx=main,K=1,LABELS=true;
+
+/* ---------- colour utils ---------- */
+function hex(h){if(h[0]==='r')return h.match(/[\d.]+/g).slice(0,3).map(Number);h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(h,f){const c=hex(h);const t=f>0?255:0,a=Math.abs(f);return`rgb(${c.map(v=>Math.round(v+(t-v)*a)).join(',')})`;}
+
+/* ---------- shaded sphere sprites ---------- */
+const SPR=2.4,cache=new Map();
+function spr(col,r){r=Math.max(2,Math.round(r));const k=col+'|'+r;let c=cache.get(k);if(c)return c;
+  const pad=Math.ceil(r*.55),s=2*(r+pad);c=document.createElement('canvas');c.width=c.height=Math.ceil(s*SPR);
+  const x=c.getContext('2d');x.scale(SPR,SPR);const cx=s/2,cy=s/2;
+  let g=x.createRadialGradient(cx+r*.18,cy+r*.32,r*.2,cx+r*.18,cy+r*.32,r*1.35);
+  g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(cx+r*.18,cy+r*.32,r*1.35,0,TAU);x.fill();
+  g=x.createRadialGradient(cx-r*.36,cy-r*.42,r*.04,cx,cy,r);
+  g.addColorStop(0,mix(col,.72));g.addColorStop(.28,mix(col,.18));g.addColorStop(.7,col);g.addColorStop(.92,mix(col,-.45));g.addColorStop(1,mix(col,-.6));
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill();
+  g=x.createRadialGradient(cx+r*.45,cy+r*.55,0,cx+r*.45,cy+r*.55,r*.7);g.addColorStop(0,'rgba(255,220,200,.16)');g.addColorStop(1,'rgba(255,220,200,0)');
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,TAU);x.fill();
+  c.pad=pad;c.s=s;cache.set(k,c);return c;}
+function ball(x,y,r,col,a=1){const c=spr(col,r);const rr=Math.max(2,Math.round(r)),sc=r/rr;ctx.save();ctx.globalAlpha*=a;
+  ctx.drawImage(c,x-(rr+c.pad)*sc,y-(rr+c.pad)*sc,c.s*sc,c.s*sc);ctx.restore();}
+function ovoid(x,y,rx,ry,rot,col,a=1){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(1,ry/rx);ball(0,0,rx,col,a);ctx.restore();}
+function glow(x,y,r,col,a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha*=a;
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.restore();}
+
+/* ---------- backgrounds ---------- */
+const bgc={};
+function bg(kind='red'){let c=bgc[kind];if(!c){c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const cols=kind==='red'?['#5a1015','#2c070b','#110306']:['#3a0c12','#1e050a','#0d0205'];
+    let g=x.createRadialGradient(760,330,40,800,420,1150);g.addColorStop(0,cols[0]);g.addColorStop(.5,cols[1]);g.addColorStop(1,cols[2]);x.fillStyle=g;x.fillRect(0,0,W,H);
+    const R=rng(kind==='red'?7:9);x.filter='blur(40px)';
+    for(let i=0;i<9;i++){x.save();x.translate(R()*W,R()*H);x.rotate(-.35);x.fillStyle=`rgba(${150+R()*60|0},${30+R()*30|0},${35+R()*20|0},${.12+R()*.12})`;
+      x.beginPath();x.ellipse(0,0,250+R()*350,50+R()*70,0,0,TAU);x.fill();x.restore();}
+    x.filter='none';
+    g=x.createRadialGradient(800,450,450,800,450,1000);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    bgc[kind]=c;}
+  ctx.drawImage(c,0,0,W,H);}
+
+/* ---------- labels ---------- */
+function label(ax,ay,lx,ly,txt,a,align){if(!LABELS||a<=.01)return;ctx.save();ctx.globalAlpha*=a;
+  ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(lx,ly);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ax,ay,4.5,0,TAU);ctx.fill();
+  const al=align||(lx>=ax?'left':'right');ctx.font=`600 27px ${FONT}`;ctx.textAlign=al;ctx.textBaseline='middle';
+  ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=10;
+  ctx.fillText(txt,lx+(al==='left'?10:al==='right'?-10:0),ly+(al==='center'?(ly<ay?-20:22):0));ctx.restore();}
+function tag(x,y,txt,a,size=27,col='#fff',align='center'){if(!LABELS||a<=.01)return;ctx.save();ctx.globalAlpha*=a;ctx.font=`600 ${size}px ${FONT}`;
+  ctx.textAlign=align;ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=10;ctx.fillStyle=col;ctx.fillText(txt,x,y);ctx.restore();}
+function ring(x,y,r,a){if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;ctx.shadowColor='rgba(255,255,255,.9)';ctx.shadowBlur=14;ctx.strokeStyle='#fff';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();ctx.restore();}
+function bracket(x0,x1,y,txt,a,col='#fff',up=false){if(!LABELS||a<=.01||x1-x0<4)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.lineWidth=2.5;
+  const d=up?10:-10;ctx.beginPath();ctx.moveTo(x0,y+d);ctx.lineTo(x0,y);ctx.lineTo(x1,y);ctx.lineTo(x1,y+d);ctx.stroke();
+  ctx.font=`600 24px ${FONT}`;ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=8;
+  ctx.fillText(txt,(x0+x1)/2,y+(up?-20:22));ctx.restore();}
+function arrow(x0,y0,x1,y1,a,col='#fff',w=4){if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='round';
+  ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=8;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();
+  const an=Math.atan2(y1-y0,x1-x0);ctx.beginPath();ctx.moveTo(x1+Math.cos(an)*6,y1+Math.sin(an)*6);
+  ctx.lineTo(x1-Math.cos(an-.45)*22,y1-Math.sin(an-.45)*22);ctx.lineTo(x1-Math.cos(an+.45)*22,y1-Math.sin(an+.45)*22);ctx.closePath();ctx.fill();ctx.restore();}
+
+/* ---------- disc packing for cross-sections ---------- */
+function pack(seed,n,rmin,rmax){const R=rng(seed),out=[];let tr=0;while(out.length<n&&tr<40000){tr++;const r=rmin+(rmax-rmin)*R(),a=R()*TAU,d=Math.sqrt(R())*(1-r-.02);
+  const x=Math.cos(a)*d,y=Math.sin(a)*d;if(out.every(c=>Math.hypot(c.x-x,c.y-y)>c.r+r+.012))out.push({x,y,r});}return out;}
+const PK={mus:pack(11,24,.12,.22),fas:pack(12,42,.08,.13),fib:pack(13,70,.05,.085),mf:pack(14,46,.05,.075)};
+
+/* ---------- cylinder (2.5D) ---------- */
+function cyl(x0,x1,y,r,o){const rx=o.rx??r*.3;
+  ctx.save();ctx.beginPath();ctx.rect(x0,y-r,x1-x0,2*r);ctx.clip();
+  ctx.fillStyle=o.base;ctx.fillRect(x0,y-r,x1-x0,2*r);if(o.body)o.body(x0,x1,y,r);
+  const g=ctx.createLinearGradient(0,y-r,0,y+r);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(.16,'rgba(0,0,0,.12)');g.addColorStop(.33,'rgba(255,225,205,.2)');
+  g.addColorStop(.55,'rgba(0,0,0,.05)');g.addColorStop(.85,'rgba(0,0,0,.45)');g.addColorStop(1,'rgba(0,0,0,.75)');ctx.fillStyle=g;ctx.fillRect(x0,y-r,x1-x0,2*r);ctx.restore();
+  if(o.face===false)return;
+  ctx.save();ctx.beginPath();ctx.ellipse(x1,y,rx,r,0,0,TAU);ctx.clip();ctx.fillStyle=o.faceBase||o.base;ctx.fillRect(x1-rx,y-r,2*rx,2*r);
+  if(o.face)o.face(x1,y,rx,r);
+  const g2=ctx.createRadialGradient(x1-rx*.3,y-r*.35,r*.1,x1,y,r*1.1);g2.addColorStop(0,'rgba(255,240,220,.18)');g2.addColorStop(1,'rgba(0,0,0,.35)');
+  ctx.fillStyle=g2;ctx.fillRect(x1-rx,y-r,2*rx,2*r);ctx.restore();
+  ctx.save();ctx.strokeStyle=o.rim||'rgba(255,215,195,.55)';ctx.lineWidth=Math.max(1.5,r*.03);ctx.beginPath();ctx.ellipse(x1,y,rx,r,0,0,TAU);ctx.stroke();ctx.restore();}
+function faceDiscs(P,cx,cy,rx,ry,fill,stroke,lw,inner){for(const c of P){const x=cx+c.x*rx,y=cy+c.y*ry,a=c.r*rx,b=c.r*ry;
+  const g=ctx.createRadialGradient(x-a*.3,y-b*.3,0,x,y,Math.max(a,b));g.addColorStop(0,mix(fill,.25));g.addColorStop(1,mix(fill,-.3));
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,TAU);ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}if(inner)inner(x,y,a,b);}}
+const STREAK=(()=>{const R=rng(5),a=[];for(let i=0;i<60;i++)a.push({f:R()*2-1,al:.05+R()*.1,w:1+R()*2.5,ph:R()*10});return a;})();
+function streaks(x0,x1,y,r,col){ctx.save();for(const s of STREAK){ctx.strokeStyle=`rgba(${col},${s.al})`;ctx.lineWidth=s.w;ctx.beginPath();
+  for(let x=x0;x<=x1;x+=30){const yy=y+s.f*r*.98+Math.sin(x/140+s.ph)*3;x===x0?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}ctx.stroke();}ctx.restore();}
+function striate(x0,x1,y,r,sp,dark,light){for(let x=x0-((x0%sp)+sp)%sp;x<x1;x+=sp){ctx.fillStyle=dark;ctx.fillRect(x,y-r,sp*.55,2*r);ctx.fillStyle=light;ctx.fillRect(x+sp*.55,y-r,sp*.45,2*r);}}
+/* sarcomere bands along a myofibril; Z at multiples of L from x=ph */
+function sarcBands(x0,x1,y,r,L,ph){const s0=Math.floor((x0-ph)/L)-1;for(let k=s0;ph+k*L<x1;k++){const z=ph+k*L;
+  ctx.fillStyle='#e9866a';ctx.fillRect(z,y-r,L,2*r);
+  ctx.fillStyle='#a3271f';ctx.fillRect(z+L*.2,y-r,L*.6,2*r);
+  ctx.fillStyle='#c14638';ctx.fillRect(z+L*.41,y-r,L*.18,2*r);
+  ctx.fillStyle='#6f140f';ctx.fillRect(z+L*.5-Math.max(1.5,L*.008),y-r,Math.max(3,L*.016),2*r);
+  ctx.fillStyle='#4a3fb0';ctx.fillRect(z-Math.max(1.5,L*.01),y-r,Math.max(3,L*.02),2*r);}}
+function nucleus(x,y,w,h,a=1){ovoid(x,y,w,h,0,'#9d5bd0',a);}
+
+/* ---------- actin filament (with optional tropomyosin + troponin) ---------- */
+function actinDraw(o){const r=o.r,d=r*1.6,P=d*13.5,A=r*.6,del=(1-(o.cover??1))*.95,SA=-.62,al=o.alpha??1;
+  const u0=o.x0-o.shift-2*d,u1=o.x1-o.shift+2*d,beads=[];
+  for(let i=Math.floor(u0/d);i<=Math.ceil(u1/d);i++)for(let s=0;s<2;s++){const u=i*d+s*d/2,ph=TAU*u/P+s*PI;beads.push({x:u+o.shift,y:o.y+A*Math.sin(ph),z:Math.cos(ph),ph});}
+  const ropeAt=(u,s)=>{const ph=TAU*u/P+s*PI,a=ph+SA+del;return{x:u+o.shift,y:o.y+A*Math.sin(ph)+r*1.02*Math.sin(a),z:Math.cos(a)};};
+  const runs=[];if(o.tropo)for(let s=0;s<2;s++){let cur=null;for(let u=u0;u<=u1;u+=5){const p=ropeAt(u,s),f=p.z>=0;if(!cur||cur.f!==f){if(cur)cur.pts.push(p);cur={f,pts:cur?[cur.pts[cur.pts.length-1]]:[]};runs.push(cur);}cur.pts.push(p);}}
+  ctx.save();ctx.globalAlpha*=al;
+  runs.filter(q=>!q.f).forEach(q=>rope(q.pts,r,false));
+  beads.sort((a,b)=>a.z-b.z);
+  const base=o.col||'#e06a55';
+  for(const b of beads){const k=b.z;ball(b.x,b.y,r*(.9+.1*k),k>.35?base:k>-.35?mix(base,-.18):mix(base,-.38));}
+  const sites=[];for(const b of beads){const a=b.ph+SA,zs=Math.cos(a);if(zs>.25&&b.z>-.4)sites.push({x:b.x,y:b.y+r*.8*Math.sin(a),z:zs});}
+  if(o.sites!==0)for(const s of sites){ball(s.x,s.y,r*(o.siteR||.24),o.siteCol||'#ffd23f',(o.sites??1));if(o.glow)glow(s.x,s.y,r*.75,'rgba(255,225,110,.85)',o.glow*(.5+.4*s.z));}
+  if(o.rings)for(const s of sites)if(s.x>o.x0+40&&s.x<o.x1-40&&s.z>.6&&(o.ringX==null||Math.abs(s.x-o.ringX)<75))ring(s.x,s.y,r*.55,o.rings);
+  runs.filter(q=>q.f).forEach(q=>rope(q.pts,r,true));
+  const tn=[];
+  if(o.troponin)for(let s=0;s<2;s++)for(let k=Math.floor(u0/(7*d))-1;k*7*d<u1+7*d;k++){const u=(k*7+3.3)*d+s*d/2;if(u<u0||u>u1)continue;const p=ropeAt(u,s);if(p.z<-.05)continue;
+    const dm=p.z<.35?.75:1;ball(p.x,p.y,r*.44,'#3f78e0',dm);ball(p.x+r*.5,p.y-r*.34,r*.4,'#2fae9c',dm);ball(p.x-r*.04,p.y-r*.78,r*.46,'#f2c53d',dm);
+    if(o.tnGlow)glow(p.x-r*.04,p.y-r*.78,r*1.3,'rgba(255,220,90,.9)',o.tnGlow);tn.push({x:p.x-r*.04,y:p.y-r*.78,z:p.z});}
+  ctx.restore();return{tn,sites};}
+function rope(pts,r,front){if(pts.length<2)return;ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+  const path=()=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));};
+  path();ctx.strokeStyle='rgba(50,8,18,.65)';ctx.lineWidth=r*.46;ctx.stroke();
+  ctx.strokeStyle=front?'#eaa3ae':'#8e5260';ctx.lineWidth=r*.34;ctx.stroke();
+  ctx.setLineDash([r*.32,r*.26]);ctx.strokeStyle=front?'rgba(150,50,72,.5)':'rgba(60,20,30,.5)';ctx.lineWidth=r*.34;ctx.stroke();ctx.setLineDash([]);
+  if(front){ctx.translate(0,-r*.08);path();ctx.strokeStyle='rgba(255,236,240,.75)';ctx.lineWidth=r*.09;ctx.stroke();}
+  ctx.restore();}
+
+/* ---------- myosin ---------- */
+function backbone(x0,x1,y,w,a=1){ctx.save();ctx.globalAlpha*=a;ctx.lineCap='round';
+  for(let k=0;k<4;k++){ctx.beginPath();for(let x=x0;x<=x1;x+=12){const yy=y+(k-1.5)*w*.32+Math.sin(x/55+k*1.7)*w*.18;x===x0?ctx.moveTo(x,yy):ctx.lineTo(x,yy);}
+    ctx.strokeStyle='rgba(60,25,10,.7)';ctx.lineWidth=w*.42;ctx.stroke();ctx.strokeStyle=k%2?'#c88552':'#dea06a';ctx.lineWidth=w*.3;ctx.stroke();}
+  ctx.restore();}
+/* h: bx,by,ang,len,s,up,a */
+function mhead(h){const dy=h.up===false?1:-1,tx=Math.sin(h.ang),ty=dy*Math.cos(h.ang);const ex=h.bx+tx*h.len,ey=h.by+ty*h.len;
+  const a=h.a??1;ctx.save();ctx.globalAlpha*=a;ctx.lineCap='round';
+  const bend=h.bend??-.25,cxp=h.bx+tx*h.len*.45-ty*h.len*bend*dy*0,cyp=h.by+ty*h.len*.55;
+  const qx=h.bx+(ex-h.bx)*.25+(h.lean??h.s*.9)*(h.ang>=0?-1:1)*.4,qy=h.by+(ey-h.by)*.6;
+  ctx.beginPath();ctx.moveTo(h.bx,h.by);ctx.quadraticCurveTo(qx,qy,ex,ey);ctx.strokeStyle='rgba(40,20,60,.7)';ctx.lineWidth=h.s*.26;ctx.stroke();
+  ctx.strokeStyle='#c49a7a';ctx.lineWidth=h.s*.17;ctx.stroke();ctx.strokeStyle='rgba(255,230,210,.5)';ctx.lineWidth=h.s*.05;ctx.stroke();
+  const cx=ex+tx*h.s*.82,cy=ey+ty*h.s*.82,px=-ty,py=tx,rot=Math.atan2(tx,-ty)+(dy>0?PI:0);
+  ovoid(cx-px*h.s*.26,cy-py*h.s*.26-h.s*.05,h.s*.5,h.s*.92,rot,'#7f6bd0');
+  ovoid(cx+px*h.s*.2,cy+py*h.s*.2,h.s*.52,h.s*.95,rot+(h.ang>0?.12:-.12),'#a896f0');
+  ctx.restore();
+  return{ex,ey,cx,cy,tx,ty,px,py,top:{x:cx+tx*h.s*.92,y:cy+ty*h.s*.92}};}
+function headRow(x0,x1,y,s,sp,seed,up=true,a=1,skip){const R=rng(seed),out=[];for(let x=x0;x<=x1;x+=sp){const j=R();if(skip&&skip(x))continue;
+  out.push({bx:x+(j-.5)*sp*.3,by:y,ang:(R()-.5)*.6,len:s*(2.4+R()*.9),s:s*(.9+R()*.15),up,a});}return out;}
+
+/* ---------- molecules ---------- */
+function atp(x,y,a=1,sc=1){if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;ctx.translate(x,y);ctx.scale(sc,sc);glow(0,0,46,'rgba(255,210,90,.8)',.8);
+  ctx.beginPath();for(let i=0;i<24;i++){const rr=i%2?15:27,an=i/24*TAU;ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}ctx.closePath();
+  const g=ctx.createRadialGradient(-5,-6,2,0,0,27);g.addColorStop(0,'#fff6c2');g.addColorStop(.6,'#ffc22e');g.addColorStop(1,'#e07a0a');ctx.fillStyle=g;ctx.fill();
+  ctx.font=`700 15px ${FONT}`;ctx.fillStyle='#5a2400';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ATP',0,1);ctx.restore();}
+function adp(x,y,a=1){if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;ovoid(x,y,30,21,0,'#f2741c');ctx.font=`700 15px ${FONT}`;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ADP',x,y+1);ctx.restore();}
+function pi_(x,y,a=1){if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;ball(x,y,14,'#e8c22c');ctx.font=`700 14px ${FONT}`;ctx.fillStyle='#4a3500';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Pi',x,y+1);ctx.restore();}
+function ca(x,y,a=1,r=17){if(a<=.01)return;ctx.save();ctx.globalAlpha*=a;glow(x,y,r*2.2,'rgba(255,170,90,.55)',.6);ball(x,y,r,'#c87a36');
+  ctx.font=`700 ${Math.round(r*.72)}px ${FONT}`;ctx.fillStyle='#fff1df';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Ca²⁺',x,y+1);ctx.restore();}
+
+/* =================== CHAPTER 1: muscle → sarcomere =================== */
+function H1(t){bg();const e=E(t,.2,.75);
+  cyl(-200,830,450,320,{base:'#b52a25',rx:105,body:(a,b,y,r)=>streaks(a,b,y,r,'255,190,170'),faceBase:'#efc3ae',
+    face:(cx,cy,rx,ry)=>faceDiscs(PK.mus,cx,cy,rx,ry,'#c9342c','rgba(250,215,200,.9)',3)});
+  ctx.save();ctx.globalAlpha=E(t,.15,.3);
+  cyl(800,800+e*620,560,80,{base:'#c33a30',rx:26,body:(a,b,y,r)=>streaks(a,b,y,r,'255,200,180'),faceBase:'#f1cbb9',
+    face:(cx,cy,rx,ry)=>faceDiscs(PK.fas,cx,cy,rx,ry,'#df5246','rgba(250,215,200,.8)',1.2)});ctx.restore();
+  label(330,300,240,120,'Skeletal muscle',E(t,.02,.18));
+  label(800,450,1020,150,'Fascia (connective tissue)',E(t,.08,.25));
+  label(800+e*560,520,1280,330,'Fascicle (muscle bundle)',E(t,.72,.9));}
+function H2(t){bg();const e=E(t,.2,.75);
+  cyl(-200,720,450,290,{base:'#c33a30',rx:95,body:(a,b,y,r)=>streaks(a,b,y,r,'255,200,180'),faceBase:'#f0c8b6',
+    face:(cx,cy,rx,ry)=>faceDiscs(PK.fas,cx,cy,rx,ry,'#df5246','rgba(250,215,200,.85)',2.5,(x,y,a,b)=>{for(let i=0;i<7;i++){const an=i/7*TAU;ball(x+Math.cos(an)*a*.5,y+Math.sin(an)*b*.5,Math.max(2.5,a*.16),'#f6b35e');}})});
+  const x1=690+e*720;
+  ctx.save();ctx.globalAlpha=E(t,.15,.3);
+  cyl(690,x1,520,64,{base:'#d24a3c',rx:20,body:(a,b,y,r)=>striate(a,b,y,r,16,'#b8342b','#e9806a'),faceBase:'#f2b07a',
+    face:(cx,cy,rx,ry)=>faceDiscs(PK.fib,cx,cy,rx,ry,'#f6b35e',null)});
+  [820,1010,1210].forEach((x,i)=>{if(x<x1-50)nucleus(x,520-64*.42+(i%2)*30,30,11);});ctx.restore();
+  label(300,300,220,110,'Fascicle',E(t,.02,.18));
+  label(x1-60,470,1250,250,'Muscle fibre: one long cell',E(t,.7,.86));
+  label(1010,505,980,700,'Many nuclei (syncytium)',E(t,.8,.95));
+  label(x1-160,585,1330,690,'Sarcolemma',E(t,.86,1),'left');}
+function H3(t){bg();const e=E(t,.2,.75);
+  cyl(-200,660,450,270,{base:'#d24a3c',rx:88,body:(a,b,y,r)=>{striate(a,b,y,r,34,'#b8342b','#e9806a');[[120,300],[420,560],[-60,610]].forEach(([x,yy])=>nucleus(x,yy,46,16));},
+    faceBase:'#5b1914',face:(cx,cy,rx,ry)=>faceDiscs(PK.fib,cx,cy,rx,ry,'#f2a45a','rgba(90,25,20,.8)',1)});
+  const x1=640+e*820;
+  ctx.save();ctx.globalAlpha=E(t,.15,.3);
+  cyl(640,x1,520,58,{base:'#e9866a',rx:18,body:(a,b,y,r)=>sarcBands(a,b,y,r,150,a),faceBase:'#3a1414',
+    face:(cx,cy,rx,ry)=>faceDiscs(PK.mf,cx,cy,rx,ry,'#d08a6a',null)});ctx.restore();
+  label(300,300,330,110,'Muscle fibre (cell)',E(t,.02,.18),'left');
+  label(640,450,780,130,'Sarcoplasm packed with myofibrils',E(t,.08,.25),'left');
+  label(x1-100,470,1240,250,'Myofibril',E(t,.7,.86));
+  label(x1-235,575,1080,700,'Alternate dark and light bands',E(t,.82,.97),'left');}
+const SL=560,SZ=520;
+function H4(t){bg();
+  cyl(-100,1700,450,150,{base:'#e9866a',face:false,body:(a,b,y,r)=>sarcBands(a,b,y,r,SL,SZ)});
+  const hl=E(t,.12,.4);ctx.save();ctx.globalAlpha=hl;ctx.shadowColor='rgba(255,240,200,.9)';ctx.shadowBlur=24;ctx.strokeStyle='#fff3d6';ctx.lineWidth=4;
+  ctx.strokeRect(SZ,300,SL,300);ctx.restore();
+  ctx.save();ctx.globalAlpha=.55*(1-hl*.6);ctx.fillStyle='#000';ctx.fillRect(0,0,SZ,H);ctx.fillRect(SZ+SL,0,W,H);ctx.restore();
+  bracket(SZ,SZ+SL,270,'Sarcomere (Z-line to Z-line)',E(t,.2,.4),'#fff',true);
+  label(SZ,600,SZ-90,700,'Z-line',E(t,.4,.55));label(SZ+SL,600,SZ+SL+90,700,'Z-line',E(t,.42,.57));
+  label(SZ+SL/2,600,SZ+SL/2,760,'M-line',E(t,.5,.65),'center');
+  bracket(SZ+SL*.2,SZ+SL*.8,640,'A-band (dark)',E(t,.62,.77),'#ffd2c4');
+  bracket(SZ+SL*.41,SZ+SL*.59,330,'H-zone',E(t,.7,.85),'#ffd2c4',true);
+  bracket(SZ+SL*.8,SZ+SL,620,'I-band',E(t,.78,.93),'#ffe9df');bracket(SZ,SZ+SL*.2,620,'I-band',E(t,.78,.93),'#ffe9df');}
+/* schematic sarcomere: c = 0 rest … 1 contracted */
+function sarcomere(o){const cx=o.cx,cy=o.cy,c=o.c,Lz=560-180*c,TH=290,TN=370,a=o.a??1;
+  ctx.save();ctx.globalAlpha*=a;
+  ctx.fillStyle='rgba(230,120,95,.16)';ctx.fillRect(cx-Lz,cy-215,2*Lz,430);
+  ctx.fillStyle='rgba(120,20,20,.35)';ctx.fillRect(cx-TH,cy-215,2*TH,430);
+  const thinA=o.thin??1,thickA=o.thick??1;
+  [-165,-55,55,165].forEach(dy=>{for(const side of[-1,1]){const zx=cx+side*Lz,ex=zx-side*TN;ctx.save();ctx.globalAlpha*=thinA;
+      for(let x=Math.min(zx,ex);x<=Math.max(zx,ex);x+=10){const ph=x/22;ball(x,cy+dy+Math.sin(ph)*4,6.5,Math.cos(ph)>0?'#e06a55':'#a8463a');}ctx.restore();}});
+  [-110,0,110].forEach(dy=>{ctx.save();ctx.globalAlpha*=thickA;backbone(cx-TH,cx+TH,cy+dy,16);
+    for(let x=cx-TH+8;x<=cx+TH-8;x+=24){if(Math.abs(x-cx)<44)continue;const side=x<cx?-1:1;
+      for(const up of[true,false])mhead({bx:x,by:cy+dy+(up?-5:5),ang:side*.62,len:13,s:12,up});}ctx.restore();});
+  for(const side of[-1,1]){const zx=cx+side*Lz;ctx.save();ctx.lineWidth=7;ctx.strokeStyle='#5b4bd1';ctx.shadowColor='rgba(170,160,255,.8)';ctx.shadowBlur=12;
+    ctx.beginPath();for(let y=cy-215,k=0;y<=cy+215;y+=27,k++)ctx.lineTo(zx+(k%2?12:-12),y);ctx.stroke();ctx.restore();}
+  ctx.save();ctx.strokeStyle='rgba(255,215,190,.7)';ctx.lineWidth=4;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(cx,cy-215);ctx.lineTo(cx,cy+215);ctx.stroke();ctx.restore();
+  ctx.restore();
+  return{Lz,TH,TN,hz:Math.max(0,TN-Lz)<0?0:Math.max(0,2*(Lz-TN))};}
+function H5(t){bg('deep');
+  const g=sarcomere({cx:800,cy:430,c:0,thin:E(t,.05,.3),thick:E(t,.25,.5)});
+  label(800-g.Lz,215,800-g.Lz-40,95,'Z-line',E(t,.5,.62));label(800+g.Lz,215,800+g.Lz+40,95,'Z-line',E(t,.5,.62));
+  label(800,215,800,95,'M-line',E(t,.55,.67),'center');
+  label(560,430,140,800,'Thick filament (myosin)',E(t,.62,.75),'left');
+  label(340,485,140,850,'Thin filament (actin)',E(t,.68,.82),'left');
+  bracket(800-g.TH,800+g.TH,680,'A-band',E(t,.8,.92),'#ffd2c4');
+  bracket(800+g.TH,800+g.Lz,730,'I-band',E(t,.85,.97),'#ffe9df');bracket(800-g.Lz,800-g.TH,730,'I-band',E(t,.85,.97),'#ffe9df');}
+
+/* =================== CHAPTER 2: myosin + actin =================== */
+const XH=headRow(-40,1660,640,46,118,21,true,1,null),XB=headRow(-20,1660,640,44,118,22,false,.55,null);
+function filScene(shift,heads,dimOthers,actY=262){bg('deep');
+  actinDraw({x0:-60,x1:1660,y:actY,r:24,shift,sites:1});
+  XB.forEach(h=>mhead(h));backbone(-60,1660,640,26,1);
+  heads.forEach(h=>mhead(h));}
+function X1(t){const hs=XH.map((h,i)=>Object.assign({},h,{ang:h.ang+Math.sin(t*6+i)*.04}));filScene(0,hs);
+  const h=hs[7],g=mhead(h);
+  label(300,262,60,95,'Actin (thin filament)',E(t,.05,.2),'left');
+  label(g.cx,g.cy,g.cx+180,g.cy-90,'Myosin head (globular, ATPase)',E(t,.25,.4),'left');
+  label(g.ex,g.ey+30,g.ex+250,g.ey+120,'Short arm (head + arm = HMM)',E(t,.45,.6),'left');
+  label(250,640,60,830,'Tail / backbone (LMM)',E(t,.6,.75),'left');
+  label(1000,256,1180,120,'Myosin-binding sites',E(t,.75,.9),'left');}
+const CYB=640,CYS=50,AY=262,AR=24,ATOP=AY+AR*1.62;
+const lenAtt=(ang,by=CYB,s=CYS,top=ATOP)=>(by-top)/Math.cos(ang)-1.74*s;
+const hX=(bx,ang,len,s=CYS)=>bx+Math.sin(ang)*(len+.82*s);
+const AC=.25,AP=-.35,LD=150;
+function X2(t){const sel=[5,9];const attach=E(t,.1,.45),stroke=E(t,.6,.95);let sh=0;
+  const hs=XH.map((h,i)=>{if(!sel.includes(i))return Object.assign({},h,{a:.75});
+    const ang=lerp(AC,AP,stroke),L=lerp(lerp(h.len,lenAtt(AC,h.by,h.s),attach),lenAtt(ang,h.by,h.s),stroke>0?1:0);
+    if(i===sel[0])sh=hX(h.bx,ang,lenAtt(ang,h.by,h.s),h.s)-hX(h.bx,AC,lenAtt(AC,h.by,h.s),h.s);
+    return Object.assign({},h,{ang:stroke>0?ang:lerp(h.ang,AC,attach),len:L});});
+  filScene(stroke>0?sh:0,hs);
+  sel.forEach(i=>{const g=mhead(hs[i]);ring(g.top.x,g.top.y,34,E(t,.42,.55));});
+  const g=mhead(hs[sel[0]]);
+  label(g.top.x,g.top.y-36,g.top.x-40,110,'Cross bridges',E(t,.45,.6),'center');
+  arrow(1250,150,1250-260*stroke,150,E(t,.6,.7));tag(1120,105,'Actin pulled toward M-line',E(t,.62,.75),24);}
+
+/* =================== CHAPTER 3: cross-bridge cycle (a–g) =================== */
+const BX=820,FS=62,LDF=135;
+const OH=headRow(-40,1660,CYB,44,128,31,true,.3,x=>Math.abs(x-BX)<120),OB=headRow(-20,1660,CYB,42,128,32,false,.2,null);
+const fL=a=>lenAtt(a,CYB,FS),fX=(a,l)=>hX(BX,a,l,FS);
+const SHS=fX(AP,fL(AP))-fX(AC,fL(AC));
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+const CST=['a · ATP binds','b · Hydrolysis','c · Cross bridge','d · Power stroke','e · Relaxed head','f · New ATP: detach','g · Repeat'];
+function cstrip(k){const n=7,w=206,gap=12,x0=(W-(n*w+(n-1)*gap))/2,y=832,h=48;ctx.save();
+  for(let i=0;i<n;i++){const x=x0+i*(w+gap),on=i===k;rrect(x,y,w,h,10);ctx.fillStyle=on?'rgba(255,179,71,.28)':'rgba(16,4,8,.85)';ctx.fill();
+    ctx.strokeStyle=on?'#ffb347':'rgba(255,255,255,.18)';ctx.lineWidth=on?3:1.5;ctx.stroke();
+    ctx.font=`600 19px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=on?'#fff':'#bfa3a6';ctx.fillText(CST[i],x+w/2,y+h/2+1);}
+  ctx.restore();}
+function pocketOf(g,s){return{x:g.cx+g.px*s*.2-g.tx*s*.3,y:g.cy+g.py*s*.2-g.ty*s*.3};}
+function pocket(g,s,p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.atan2(g.tx,-g.ty));ctx.fillStyle='rgba(35,18,85,.8)';ctx.beginPath();ctx.ellipse(0,0,s*.21,s*.15,0,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(235,225,255,.6)';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
+function cycScene(st){bg('deep');
+  actinDraw({x0:-60,x1:1660,y:AY,r:AR,shift:st.shift||0,sites:1,rings:st.rings||0,ringX:st.ringX});
+  OB.forEach(h=>mhead(h));backbone(-60,1660,CYB,26,.6);OH.forEach(h=>mhead(h));
+  const g=mhead({bx:BX,by:CYB,ang:st.ang,len:st.len,s:FS,up:true});const pk=pocketOf(g,FS);pocket(g,FS,pk);
+  if(st.energy)glow(g.cx,g.cy,FS*2.3,'rgba(255,200,120,.45)',st.energy);
+  if(st.site)ring(pk.x,pk.y,FS*.42,st.site);
+  if(st.adp)adp(pk.x+(st.adp.dx||0),pk.y+(st.adp.dy||0),st.adp.a);
+  if(st.pi)pi_(pk.x+28+(st.pi.dx||0),pk.y+22+(st.pi.dy||0),st.pi.a);
+  if(st.atp)atp(lerp(st.atp.x,pk.x,st.atp.p),lerp(st.atp.y,pk.y,st.atp.p),st.atp.a,.9);
+  if(st.flash)glow(pk.x,pk.y,150,'rgba(255,250,230,1)',st.flash);
+  if(st.bridge){ring(g.top.x,g.top.y,46,st.bridge);glow(g.top.x,g.top.y,80,'rgba(190,170,255,.7)',st.bridge*.7);}
+  cstrip(st.k);return{g,pk};}
+function C1(t){const{g,pk}=cycScene({ang:AP,len:LDF,site:E(t,0,.2)*(1-E(t,.75,.9)),atp:{x:1330,y:120,p:E(t,.15,.7),a:E(t,.1,.2)},k:0});
+  label(g.cx+FS*.5,g.cy-FS*.6,g.cx+200,g.cy-170,'Myosin head (detached)',E(t,0,.15),'left');
+  label(pk.x-FS*.3,pk.y,pk.x-230,pk.y+90,'Active site (ATP-binding, ATPase)',E(t,.05,.2),'right');
+  tag(g.cx+260,g.cy+50,'ATP binds to the active site',E(t,.68,.82),27,'#ffd27a','left');}
+function C2(t){const h=E(t,.08,.3),sw=E(t,.35,.95);
+  const{g,pk}=cycScene({ang:lerp(AP,AC,sw),len:lerp(LDF,LDF+20,sw),atp:{x:0,y:0,p:1,a:1-h},adp:{a:h},pi:{a:h},flash:Math.sin(PI*E(t,.04,.34))*.9,energy:E(t,.6,1)*.8,k:1});
+  tag(pk.x+240,pk.y-80,'ATP → ADP + Pi + energy',E(t,.15,.3),29,'#ffd27a','left');
+  label(g.cx+FS*.5,g.cy,g.cx+230,g.cy+60,'Cocked head (high energy)',E(t,.7,.85),'left');}
+function C3(t){const tx=fX(AC,fL(AC)),at=E(t,.35,.8);
+  const{g}=cycScene({ang:AC,len:lerp(LDF+20,fL(AC),at),adp:{a:1},pi:{a:1},energy:.8*(1-at),rings:E(t,0,.25)*(1-E(t,.6,.75)),ringX:tx,bridge:E(t,.78,.92),k:2});
+  tag(tx,100,'Exposed binding site on actin',E(t,.05,.2)*(1-E(t,.6,.75)),25);
+  label(g.top.x+30,g.top.y-20,g.top.x+170,120,'Cross bridge',E(t,.82,.95),'left');}
+function C4(t){const pl=E(t,.02,.3),s=E(t,.22,.92),ang=lerp(AC,AP,s),len=fL(ang),sh=fX(ang,len)-fX(AC,fL(AC));
+  const{pk}=cycScene({shift:sh,ang,len,adp:{a:1},pi:{a:1-pl,dx:pl*130,dy:pl*120},bridge:1,k:3});
+  tag(pk.x+190,pk.y+150,'Pi released',Math.sin(PI*E(t,0,.42)),26,'#ffe28a');
+  arrow(1300,140,1300-300*s,140,E(t,.22,.32));tag(1130,96,'Power stroke: head swings, actin pulled toward M-line',E(t,.24,.36),25);}
+function C5(t){const dl=E(t,.1,.55);
+  const{g,pk}=cycScene({shift:SHS,ang:AP,len:fL(AP),adp:{a:1-dl,dx:-dl*110,dy:dl*130},bridge:1,k:4});
+  tag(pk.x-150,pk.y+160,'ADP released',Math.sin(PI*E(t,.05,.6)),26,'#ffb87a');
+  label(g.cx-FS*.5,g.cy,g.cx-260,g.cy-30,'Relaxed (low-energy) head',E(t,.5,.65),'right');
+  tag(1180,470,'Head still bound to actin (rigor state)',E(t,.6,.75),25,'#d8ccff');}
+function C6(t){const p=E(t,.05,.45),d=E(t,.55,.95);
+  const{g,pk}=cycScene({shift:SHS,ang:AP,len:lerp(fL(AP),LDF,d),atp:{x:1330,y:120,p,a:E(t,0,.08)},bridge:1-E(t,.45,.6),k:5});
+  label(pk.x,pk.y,pk.x-230,pk.y+110,'New ATP binds',E(t,.4,.55),'right');
+  tag(g.cx+120,g.cy-40,'Cross bridge breaks',E(t,.62,.78),27,'#fff','left');
+  tag(1180,520,'No ATP → heads stay locked (rigor mortis)',E(t,.8,.95),23,'#c8acad');}
+const ROW=headRow(-40,1660,CYB,46,100,41,true,1,null).map((h,i)=>Object.assign(h,{off:(i*0.37)%1}));
+function rowPhase(c,h){const la=a=>lenAtt(a,h.by,h.s);
+  if(c<.18){const k=E(c,0,.18);return{ang:lerp(AP,AC,k),len:lerp(LD,LD+20,k),adp:k,pi:k,atp:1-k,k:1};}
+  if(c<.32){const k=E(c,.18,.32);return{ang:AC,len:lerp(LD+20,la(AC),k),adp:1,pi:1,k:2,att:k>.95};}
+  if(c<.6){const k=E(c,.32,.6);const ang=lerp(AC,AP,k);return{ang,len:la(ang),adp:1,pi:1-E(k,0,.3),k:3,att:1};}
+  if(c<.68){const k=E(c,.6,.68);return{ang:AP,len:la(AP),adp:1-k,k:4,att:1};}
+  if(c<.82){const k=E(c,.68,.82);return{ang:AP,len:lerp(la(AP),LD,k),atp:k,k:5};}
+  return{ang:AP,len:LD,atp:1,k:5};}
+function C7(t){const sh=-t*700;bg('deep');
+  actinDraw({x0:-60,x1:1660,y:AY,r:AR,shift:sh%(AR*1.6*13.5*2),sites:1});
+  OB.forEach(h=>mhead(h));backbone(-60,1660,CYB,26,.8);
+  let mid=0;ROW.forEach((h,i)=>{const c=(t*3.2+h.off)%1,s=rowPhase(c,h);if(i===8)mid=s.k;const g=mhead(Object.assign({},h,{ang:s.ang,len:s.len}));
+    const pk=pocketOf(g,h.s);if(s.adp)adp(pk.x,pk.y,s.adp*.95);if(s.pi)pi_(pk.x+24,pk.y+18,s.pi*.95);if(s.atp)atp(pk.x,pk.y,s.atp,.65);
+    if(s.att)glow(g.top.x,g.top.y,40,'rgba(190,170,255,.7)',.6);});
+  cstrip(6);arrow(1300,140,1000,140,1);tag(1150,96,'Cycle repeats while Ca²⁺ and ATP last',E(t,.05,.2),25);
+  tag(60,110,'Heads work out of step, so actin never slips back',E(t,.15,.3),23,'#c8acad','left');}
+
+/* =================== CHAPTER 4: role of calcium =================== */
+const RY=232,RR=30,MB=630,RS=40;
+const RH=headRow(-40,1660,MB,RS,112,51,true,.9,null),RB=headRow(-20,1660,MB,RS,112,52,false,.5,null);
+const CAS=(()=>{const R=rng(61),a=[];for(let i=0;i<16;i++)a.push({sx:-80-R()*300,sy:R()*360-60,fx:120+R()*1350,fy:70+R()*110,ph:R()*6});return a;})();
+function regScene(st){bg('deep');
+  const res=actinDraw({x0:-60,x1:1660,y:RY,r:RR,shift:st.shift||0,tropo:true,troponin:true,cover:st.cover,sites:1,glow:st.glow||0,rings:st.rings||0,tnGlow:st.tnGlow||0});
+  RB.forEach(h=>mhead(h));backbone(-60,1660,MB,24,.9);
+  const bind=st.bind||0,sel=[3,6,9,12];
+  RH.forEach((h,i)=>{if(sel.includes(i)&&bind>0){const L=lerp(h.len,lenAtt(AC,h.by,h.s,RY+RR*1.62),E(bind,0,.6)),an=lerp(h.ang,AC,E(bind,0,.5));
+      const s2=E(bind,.65,1),ang=lerp(an,AP,s2);const g=mhead(Object.assign({},h,{ang,len:s2>0?lenAtt(ang,h.by,h.s,RY+RR*1.62):L,a:1}));
+      ring(g.top.x,g.top.y,32,E(bind,.5,.65)*(1-E(bind,.9,1)*.5));}else mhead(h);});
+  const tn=res.tn.filter(p=>p.x>40&&p.x<1560).sort((a,b)=>a.x-b.x);
+  if(st.caT!=null)CAS.forEach((c,i)=>{const fl=E(st.caIn,i*.02,.7+i*.015),bx=lerp(c.sx,c.fx,fl)+Math.sin(st.time*1.3+c.ph)*8,by=lerp(c.sy,c.fy,fl)+Math.cos(st.time*1.1+c.ph)*6;
+      const tgt=tn[i];let x=bx,y=by;if(tgt){const d=E(st.caT,i*.025,.6+i*.025);x=lerp(bx,tgt.x,d);y=lerp(by,tgt.y-RR*.9,d);}
+      ca(x,y,1);});
+  return res;}
+function R1(t){const r=regScene({cover:1});const tn=r.tn.filter(p=>p.x>600&&p.x<1300&&p.z>.4)[0];
+  if(tn)ring(tn.x,tn.y+RR*.4,RR*1.5,E(t,.1,.25));
+  if(tn)label(tn.x,tn.y-RR*1.1,tn.x+40,80,'Troponin (C, I, T)',E(t,.1,.25),'left');
+  label(330,RY-24,260,95,'Tropomyosin',E(t,.3,.45));
+  label(560,RY+30,500,430,'Actin',E(t,.45,.6),'right');
+  label(1400,MB-20,1440,770,'Myosin',E(t,.55,.7),'center');
+  tag(1160,430,'Binding sites masked: heads cannot attach',E(t,.7,.85),26,'#ffd2c4');}
+function R2(t){regScene({cover:1,caIn:t,caT:0,time:t*6});
+  label(360,140,300,60,'Ca²⁺ released from sarcoplasmic reticulum',E(t,.4,.6),'left');}
+function R3(t){regScene({cover:1,caIn:1,caT:E(t,.05,.85),tnGlow:E(t,.5,.9),time:6+t*6});
+  tag(1180,430,'Ca²⁺ binds troponin C',E(t,.55,.75),27,'#ffd27a');}
+function R4(t){const s=E(t,.1,.7);regScene({cover:1-s,caIn:1,caT:1,tnGlow:1,glow:E(t,.55,.85),rings:E(t,.65,.8)*(1-E(t,.92,1)*.5),time:12+t*6});
+  tag(1160,430,'Tropomyosin rolls aside: sites unmasked',E(t,.2,.4),26,'#9ff0c0');}
+function R5(t){const sh=-E(t,.65,1)*130;regScene({cover:0,caIn:1,caT:1,tnGlow:1,glow:.8*(1-E(t,.3,.6)*.5),bind:E(t,.05,1),shift:sh,time:18+t*6});
+  arrow(1300,120,1300-260*E(t,.65,1),120,E(t,.65,.75));tag(1180,430,'Cross bridges form: contraction',E(t,.4,.55),26,'#d8ccff');}
+
+/* =================== CHAPTER 5: nerve signal =================== */
+function N1(t){bg();const gr=E(t,.05,.55);
+  cyl(-100,1700,600,200,{base:'#d24a3c',face:false,body:(a,b,y,r)=>{striate(a,b,y,r,14,'#b8342b','#e8806a');}});
+  nucleus(230,470,60,18);nucleus(1330,720,70,20);nucleus(700,760,55,17);
+  ctx.save();ctx.lineCap='round';const L=1300;ctx.setLineDash([L*gr,99999]);
+  const nerve=(w,col)=>{ctx.beginPath();ctx.moveTo(180,-30);ctx.bezierCurveTo(260,240,560,250,820,404);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(470,190);ctx.bezierCurveTo(800,170,1100,260,1240,414);ctx.lineWidth=w*.7;ctx.stroke();};
+  nerve(30,'rgba(90,60,0,.6)');nerve(22,'#f2d23a');nerve(7,'rgba(255,250,200,.85)');ctx.restore();
+  const pop=E(t,.5,.65);if(pop>0){ovoid(820,410,74*pop,24*pop,-.05,'#f2d23a');ovoid(1240,418,54*pop,18*pop,.05,'#f2d23a');glow(820,410,150,'rgba(255,240,150,.6)',pop*.6);}
+  label(330,180,300,70,'Motor neuron',E(t,.2,.35));
+  label(820,420,1000,300,'Neuromuscular junction',E(t,.62,.77),'left');
+  label(1000,560,1080,860,'Muscle fibre (sarcolemma)',E(t,.75,.9),'left');}
+const VES=[[650,330],[770,295],[900,330],[690,420],[820,410],[950,420]];
+const RECX=Array.from({length:16},(_,i)=>575+i*30);
+const memY=x=>{let y=520;if(x>545&&x<1065){const f=((x-545)/104)%1;y+=Math.pow(Math.sin(PI*f),6)*78;}return y;};
+const ACH=(()=>{const R=rng(71);return RECX.map((rx,i)=>({v:3+(i%3),cx:600+R()*400,cy:487+R()*12,rx,ph:R()*6}));})();
+const SRP=[[[-20,592],[300,585],[430,600],[700,588],[1000,596],[1300,586],[1620,594]],[[-20,693],[350,700],[430,690],[800,698],[1200,690],[1620,698]],[[-20,797],[300,790],[430,800],[900,792],[1250,800],[1620,792]]];
+const SRDOTS=(()=>{const R=rng(81),a=[];SRP.forEach(p=>{for(let i=0;i<34;i++){const k=R()*(p.length-1),j=Math.floor(k),f=k-j;a.push({x:lerp(p[j][0],p[j+1][0],f),y:lerp(p[j][1],p[j+1][1],f),vx:(R()-.5)*120,vy:30+R()*55,d:R()*.4});}});return a;})();
+function nmj(st){bg('deep');
+  ctx.fillStyle='#2b0a0d';ctx.fillRect(0,520,W,H-520);
+  [645,748,850].forEach((y,i)=>cyl(-40,1640,y,38,{base:'#e9866a',face:false,body:(a,b,yy,r)=>sarcBands(a,b,yy,r,230,40+i*60)}));
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  SRP.forEach(p=>{ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.strokeStyle='#5a3ea8';ctx.lineWidth=20;ctx.stroke();ctx.strokeStyle='#8e6ce0';ctx.lineWidth=13;ctx.stroke();ctx.strokeStyle='rgba(220,200,255,.5)';ctx.lineWidth=4;ctx.stroke();});
+  for(let x=120;x<1600;x+=260)for(const y0 of[592,693]){ctx.beginPath();ctx.moveTo(x,y0);ctx.quadraticCurveTo(x+40,y0+50,x+10,y0+101);ctx.strokeStyle='#7a59cc';ctx.lineWidth=10;ctx.stroke();}
+  [[395,600],[445,600],[395,700],[445,700],[395,800],[445,800]].forEach(([x,y])=>ovoid(x,y,22,30,0,'#8e6ce0'));
+  ctx.restore();
+  if(st.sr){ctx.save();ctx.globalCompositeOperation='lighter';SRP.forEach(p=>{ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.strokeStyle=`rgba(200,160,255,${.35*Math.sin(PI*clamp(st.sr*1.4))})`;ctx.lineWidth=24;ctx.stroke();});ctx.restore();}
+  SRDOTS.forEach(d=>{const k=E(st.sr||0,d.d,d.d+.55);ball(d.x+d.vx*k,d.y+(k>0?-10:0)+d.vy*k*(d.y>700?-1:1)*.6,4.5+k*1.5,'#e3964f',1);});
+  ctx.save();ctx.fillStyle='rgba(190,240,235,.28)';ctx.fillRect(405,515,30,385);ctx.strokeStyle='#bff3ea';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(405,520);ctx.lineTo(405,900);ctx.moveTo(435,520);ctx.lineTo(435,900);ctx.stroke();
+  if(st.tt){ctx.globalCompositeOperation='lighter';const yb=520+st.tt*380;const g=ctx.createLinearGradient(0,520,0,yb+40);g.addColorStop(0,'rgba(160,240,255,.85)');g.addColorStop(1,'rgba(160,240,255,0)');ctx.fillStyle=g;ctx.fillRect(405,520,30,yb-480);}
+  ctx.restore();
+  ctx.save();ctx.beginPath();ctx.moveTo(-20,memY(-20));for(let x=-20;x<=1620;x+=4){if(x>404&&x<436){ctx.lineTo(x,900);continue;}ctx.lineTo(x,memY(x));}
+  for(let x=1620;x>=-20;x-=4){if(x>404&&x<436)continue;ctx.lineTo(x,memY(x)+20);}ctx.closePath();
+  const mg=ctx.createLinearGradient(0,505,0,600);mg.addColorStop(0,'#d99a4a');mg.addColorStop(1,'#6b3a12');ctx.fillStyle=mg;ctx.fill();
+  const mp=new Path2D();for(let x=-20;x<=1620;x+=4){if(x>404&&x<436)continue;const y=memY(x);(x===-20||x===436)?mp.moveTo(x,y):mp.lineTo(x,y);}ctx.strokeStyle='#ffd58a';ctx.lineWidth=3;ctx.stroke(mp);
+  if(st.ap){ctx.save();ctx.beginPath();ctx.rect(800-st.ap*900,0,st.ap*1800,H);ctx.clip();ctx.globalCompositeOperation='lighter';ctx.shadowColor='rgba(140,240,255,1)';ctx.shadowBlur=22;ctx.strokeStyle='rgba(170,245,255,.95)';ctx.lineWidth=7;ctx.stroke(mp);ctx.restore();}
+  ctx.restore();
+  RECX.forEach(x=>{const y=memY(x)-2;ctx.save();ctx.fillStyle='#b48cff';ctx.beginPath();ctx.moveTo(x-8,y);ctx.lineTo(x+8,y);ctx.lineTo(x,y-12);ctx.closePath();ctx.fill();ctx.restore();if(st.rec)glow(x,y-6,26,'rgba(200,170,255,.9)',st.rec);});
+  ctx.save();ctx.beginPath();ctx.moveTo(690,-20);ctx.bezierCurveTo(690,160,520,220,515,340);ctx.bezierCurveTo(512,430,620,478,800,478);ctx.bezierCurveTo(980,478,1088,430,1085,340);ctx.bezierCurveTo(1080,220,910,160,910,-20);ctx.closePath();
+  const tg=ctx.createRadialGradient(760,260,30,800,300,470);tg.addColorStop(0,'#fff7b8');tg.addColorStop(.5,'#f2d23a');tg.addColorStop(1,'#a8800a');ctx.fillStyle=tg;ctx.fill();ctx.strokeStyle='rgba(120,80,0,.8)';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+  if(st.imp!=null&&st.imp<1){const y=lerp(-20,330,st.imp);glow(800,y,120,'rgba(255,255,230,1)',.9);}
+  VES.forEach(([x,y],i)=>{const low=i>=3,m=low?E(st.ves||0,0,1):0,fu=low?E(st.fuse||0,0,1):0;const yy=lerp(y,458,m);if(fu>=1)return;
+    ctx.save();ctx.globalAlpha=1-fu;ball(x,yy,30*(1-fu*.3),'#fdf0a8');for(let k=0;k<5;k++)ball(x+Math.cos(k*1.3)*12,yy+Math.sin(k*1.3)*12,4,'#9d74ff');ctx.restore();});
+  if(st.rel){ACH.forEach(a=>{const vx=VES[a.v][0];const p=E(st.rel,0,1),q=E(st.bind||0,0,1);let x=lerp(vx,a.cx,p),y=lerp(470,a.cy,p);x=lerp(x,a.rx,q);y=lerp(y,memY(a.rx)-16,q);
+      y+=Math.sin(a.ph+(st.time||0)*3)*2*(1-q);ctx.save();ctx.fillStyle='#c79bff';ctx.shadowColor='rgba(200,160,255,.9)';ctx.shadowBlur=8;ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x+6,y+4);ctx.lineTo(x-6,y+4);ctx.closePath();ctx.fill();ctx.restore();});}}
+function N2(t){nmj({imp:E(t,0,.3),ves:E(t,.25,.6),fuse:E(t,.55,.7),rel:E(t,.6,.95),time:t*8});
+  label(1010,200,1150,150,'Axon terminal',E(t,0,.15),'left');
+  label(770,300,600,120,'Synaptic vesicles (ACh)',E(t,.1,.25),'right');
+  label(900,494,1180,440,'Synaptic cleft',E(t,.75,.9),'left');}
+function N3(t){nmj({fuse:1,rel:1,bind:E(t,.05,.6),rec:E(t,.5,.7),ap:E(t,.65,1)*.12,time:t*8});
+  label(1050,memY(1050)-14,1250,440,'ACh receptors',E(t,.1,.25),'left');
+  label(300,520,40,440,'Sarcolemma (motor end plate)',E(t,.2,.35),'left');
+  tag(1260,330,'Action potential starts',E(t,.75,.9),27,'#bff3ff');}
+function N4(t){nmj({fuse:1,rel:1,bind:1,rec:.6,ap:lerp(.12,1,E(t,0,.6)),tt:E(t,.45,1)});
+  label(420,700,250,700,'T-tubule',E(t,.5,.65),'right');
+  tag(1260,330,'Impulse spreads along sarcolemma',E(t,.05,.2),27,'#bff3ff');}
+function N5(t){nmj({fuse:1,rel:1,bind:1,rec:.3,ap:1,tt:1,sr:E(t,.1,.95)});
+  label(1150,591,1260,440,'Sarcoplasmic reticulum',E(t,0,.15),'left');
+  label(1000,640,1140,370,'Ca²⁺ released into sarcoplasm',E(t,.45,.6),'left');}
+
+/* =================== CHAPTER 6: sliding + relaxation =================== */
+function sarcLabels(g,a){bracket(800-g.Lz,800+g.Lz,185,'Sarcomere',a,'#fff',true);bracket(800-g.TH,800+g.TH,690,'A-band (same length)',a,'#ffd2c4');
+  bracket(800+g.TH,800+g.Lz,740,'I-band',a,'#ffe9df');bracket(800-g.Lz,800-g.TH,740,'I-band',a,'#ffe9df');
+  const hz=Math.max(0,g.Lz-g.TN);bracket(800-hz,800+hz,250,'H-zone',a*(hz>20?1:.0),'#ffd2c4',true);}
+function S1(t){bg('deep');const c=E(t,.12,.9);const g=sarcomere({cx:800,cy:450,c});sarcLabels(g,1);
+  arrow(800-g.Lz-110,830,800-g.Lz+10,830,E(t,.1,.2)*(1-E(t,.9,1)));arrow(800+g.Lz+110,830,800+g.Lz-10,830,E(t,.1,.2)*(1-E(t,.9,1)));
+  tag(800,860,'Z-lines pulled inward',E(t,.15,.3)*(1-E(t,.9,1)),24);}
+function S2(t){bg('deep');const c=1-E(t,.35,.95);const g=sarcomere({cx:800,cy:450,c});sarcLabels(g,1);
+  CAS.forEach((q,i)=>{const p=E(t,i*.015,.45+i*.015);ca(200+i*80,lerp(470+(i%3)*90,-60,p),1-p*.6,14);});
+  tag(800,860,'Ca²⁺ pumped back into SR · sites masked · sarcomere relaxes',E(t,.1,.25),24);}
+
+/* myofibril contracting (as at 1:15 in the video) */
+function bandsC(x0,x1,y,r,L,ph,c){const Lc=L*(1-.3*c),A=.6*L,I=(Lc-A)/2,Hh=.18*L*Math.max(0,1-c*1.1);
+  for(let k=Math.floor((x0-ph)/Lc)-1;ph+k*Lc<x1;k++){const z=ph+k*Lc;ctx.fillStyle='#e9866a';ctx.fillRect(z,y-r,Lc,2*r);
+    ctx.fillStyle='#a3271f';ctx.fillRect(z+I,y-r,A,2*r);if(Hh>1){ctx.fillStyle='#c14638';ctx.fillRect(z+Lc/2-Hh/2,y-r,Hh,2*r);}
+    ctx.fillStyle='#6f140f';ctx.fillRect(z+Lc/2-2,y-r,4,2*r);ctx.fillStyle='#4a3fb0';ctx.fillRect(z-2.5,y-r,5,2*r);}}
+function M1(t){bg();const c=E(t,.18,.78),L=190,n=5,Lc=L*(1-.3*c),x0=600,x1=x0+n*Lc,r=72*(1+.1*c);
+  cyl(-200,620,450,270,{base:'#d24a3c',rx:88,body:(a,b,y,rr)=>{striate(a,b,y,rr,34,'#b8342b','#e9806a');[[120,300],[420,560],[-60,610]].forEach(([x,yy])=>nucleus(x,yy,46,16));},
+    faceBase:'#5b1914',face:(cx,cy,rx,ry)=>faceDiscs(PK.fib,cx,cy,rx,ry,'#f2a45a','rgba(90,25,20,.8)',1)});
+  cyl(x0,x1,480,r,{base:'#e9866a',rx:r*.32,body:(a,b,y,rr)=>bandsC(a,b,y,rr,L,x0,c),faceBase:'#3a1414',face:(cx,cy,rx,ry)=>faceDiscs(PK.mf,cx,cy,rx,ry,'#d08a6a',null)});
+  const s0=x0+2*Lc;bracket(s0,s0+Lc,480-r-26,'Sarcomere',1,'#fff',true);
+  bracket(s0+(Lc-.6*L)/2,s0+(Lc+.6*L)/2,480+r+24,'A-band (unchanged)',E(t,.05,.2),'#ffd2c4');
+  arrow(x0+n*L+90,480,x1+50,480,E(t,.2,.3)*(1-E(t,.8,.9)));
+  label(x0+60,480-r+10,520,140,'Myofibril',E(t,0,.15),'right');
+  tag(1180,770,'Every sarcomere shortens, so the myofibril shortens',E(t,.3,.45),26);
+  tag(1180,815,'Z-lines move closer · I-band and H-zone shrink',E(t,.45,.6),23,'#ffd2c4');}
+/* whole muscle: biceps lifting the forearm */
+function bone(ax,ay,bx,by,w){ctx.save();ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.strokeStyle='#5e4c36';ctx.lineWidth=w+7;ctx.stroke();
+  ctx.strokeStyle='#e6dabe';ctx.lineWidth=w;ctx.stroke();ctx.translate(-w*.12,-w*.2);ctx.strokeStyle='rgba(255,252,240,.7)';ctx.lineWidth=w*.28;ctx.stroke();ctx.restore();
+  ball(ax,ay,w*.95,'#e6dabe');ball(bx,by,w*.85,'#e6dabe');}
+function W1(t){bg();const c=E(t,.12,.6)*(1-0)+0;const S={x:300,y:430},El={x:960,y:600};
+  const th=lerp(.1,-1.0,c),u={x:Math.cos(th),y:Math.sin(th)},F={x:El.x+u.x*470,y:El.y+u.y*470};
+  // triceps (behind, faint)
+  ctx.save();ctx.globalAlpha=.55;ctx.beginPath();ctx.moveTo(330,480);ctx.quadraticCurveTo(640,700-30*c,985,640);ctx.quadraticCurveTo(640,585,330,480);ctx.fillStyle='#7d241c';ctx.fill();ctx.restore();
+  bone(S.x,S.y,El.x,El.y,44);
+  const n={x:-u.y,y:u.x};bone(El.x+n.x*12,El.y+n.y*12,F.x+n.x*12,F.y+n.y*12,26);bone(El.x-n.x*14,El.y-n.y*14,F.x-n.x*8,F.y-n.y*8,22);
+  ball(S.x-20,S.y-10,64,'#e6dabe');
+  // dumbbell in hand
+  ctx.save();ctx.translate(F.x,F.y);ctx.rotate(th);ctx.lineCap='round';ctx.strokeStyle='#4b505a';ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(0,-80);ctx.lineTo(0,80);ctx.stroke();
+  ovoid(0,-80,22,40,0,'#3d424c');ovoid(0,80,22,40,0,'#3d424c');ctx.restore();
+  // biceps
+  const O={x:370,y:385},I={x:El.x+u.x*110-n.x*26,y:El.y+u.y*110-n.y*26};const dx=I.x-O.x,dy=I.y-O.y,L=Math.hypot(dx,dy),ax={x:dx/L,y:dy/L};
+  let up={x:ax.y,y:-ax.x};if(up.y>0)up={x:-up.x,y:-up.y};
+  const L0=Math.hypot(El.x+Math.cos(.1)*110+Math.sin(.1)*26-370,El.y+Math.sin(.1)*110-Math.cos(.1)*26-385),T=78*Math.pow(L0/L,1.8);
+  const P={x:O.x+dx*.12,y:O.y+dy*.12},Q={x:O.x+dx*.8,y:O.y+dy*.8},M={x:(P.x+Q.x)/2,y:(P.y+Q.y)/2};
+  ctx.save();ctx.lineCap='round';ctx.strokeStyle='#cfc6b2';ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(O.x,O.y);ctx.lineTo(P.x,P.y);ctx.moveTo(Q.x,Q.y);ctx.lineTo(I.x,I.y);ctx.stroke();
+  ctx.strokeStyle='#f6f2e8';ctx.lineWidth=7;ctx.stroke();ctx.restore();
+  const belly=()=>{ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.quadraticCurveTo(M.x+up.x*T*2.1,M.y+up.y*T*2.1,Q.x,Q.y);ctx.quadraticCurveTo(M.x-up.x*T*1.15,M.y-up.y*T*1.15,P.x,P.y);ctx.closePath();};
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=30;ctx.shadowOffsetY=14;belly();
+  const gg=ctx.createLinearGradient(M.x+up.x*T*1.1,M.y+up.y*T*1.1,M.x-up.x*T*.6,M.y-up.y*T*.6);gg.addColorStop(0,'#f2705a');gg.addColorStop(.45,'#bf3226');gg.addColorStop(1,'#5a0e09');
+  ctx.fillStyle=gg;ctx.fill();ctx.restore();
+  ctx.save();belly();ctx.clip();for(let f=-.55;f<=1.05;f+=.1){ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.quadraticCurveTo(M.x+up.x*T*2.1*f,M.y+up.y*T*2.1*f,Q.x,Q.y);
+    ctx.strokeStyle='rgba(255,200,180,.16)';ctx.lineWidth=2;ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(P.x,P.y);ctx.quadraticCurveTo(M.x+up.x*T*1.5,M.y+up.y*T*1.5,Q.x,Q.y);ctx.strokeStyle='rgba(255,240,230,.3)';ctx.lineWidth=12;ctx.filter='blur(4px)';ctx.stroke();ctx.restore();
+  glow(M.x+up.x*T*.5,M.y+up.y*T*.5,T*2.2,'rgba(255,120,90,.5)',.35*c*(.6+.4*Math.sin(t*20)));
+  label(M.x+up.x*T*.9,M.y+up.y*T*.9,M.x+up.x*T*1.2-40,90,'Biceps (skeletal muscle)',E(t,0,.12),'right');
+  label(I.x,I.y,I.x+150,I.y+110,'Tendon',E(t,.02,.15),'left');
+  label((S.x+El.x)/2,(S.y+El.y)/2+20,560,800,'Bone',E(t,.04,.17),'center');
+  tag(1180,820,'Muscle shortens and thickens, pulling the bone',E(t,.55,.7),26);
+  arrow(Q.x+ax.x*30+up.x*90,Q.y+ax.y*30+up.y*90,P.x+ax.x*260+up.x*120,P.y+ax.y*260+up.y*120,E(t,.15,.25)*(1-E(t,.6,.7)),'#ffd27a');}
+
+/* =================== steps =================== */
+const CH=['From muscle to sarcomere','Myosin, actin and cross bridges','The cross-bridge cycle','Role of calcium','Nerve signal to calcium release','Sliding and relaxation','Whole muscle'];
+const STEPS=[
+ [0,'A muscle is a bundle of bundles','Each skeletal muscle is made of many muscle bundles (fascicles), held together by a collagenous connective tissue layer called fascia.',7,H1],
+ [0,'Each fascicle holds many muscle fibres','A muscle fibre is one long cell with many nuclei (a syncytium). Its plasma membrane is the sarcolemma; its cytoplasm is the sarcoplasm.',7,H2],
+ [0,'Fibres are packed with myofibrils','Myofibrils run parallel along the fibre. Their alternate dark and light bands make the fibre look striated.',7,H3],
+ [0,'The sarcomere: unit of contraction','The part of a myofibril between two Z-lines is a sarcomere. The dark A-band sits in the middle with the H-zone and M-line; light I-bands lie at both ends.',8,H4],
+ [0,'Thick and thin filaments','Thin actin filaments are anchored to the Z-lines. Thick myosin filaments are held together at the M-line. They overlap in the A-band.',8,H5],
+ [1,'Myosin heads face the actin filament','Each myosin head projects from the thick filament as a cross arm. The globular head is an ATPase and has binding sites for ATP and for actin.',8,X1],
+ [1,'Heads bind actin: cross bridges','When a head binds a site on actin it forms a cross bridge. The head then swings and pulls actin toward the centre of the sarcomere.',8,X2],
+ [2,'(a) ATP binds the myosin head','The cycle starts with a detached myosin head. A molecule of ATP binds the active site on the head, which is also its ATPase site.',7,C1],
+ [2,'(b) ATP hydrolysis','The head\'s ATPase splits ATP into ADP and Pi, which stay bound. The released energy swings the head into an upright, high-energy (cocked) position.',8,C2],
+ [2,'(c) Cross bridge formation','The energised head binds an exposed binding site on actin, forming a cross bridge.',7,C3],
+ [2,'(d) Power stroke','Pi is released. The head swings back and pulls the attached actin filament toward the M-line (centre of the A-band).',9,C4],
+ [2,'(e) Relaxed myosin head','ADP is released. The head is now in its relaxed, low-energy position but stays bound to actin (rigor state).',8,C5],
+ [2,'(f) New ATP binds: cross bridge breaks','A fresh ATP binds the active site and the head lets go of actin. Without ATP the heads stay locked on actin, which causes rigor mortis.',8,C6],
+ [2,'(g) The cycle repeats','The new ATP is hydrolysed (step b) and the head binds a site further along. Many heads cycle out of step while Ca²⁺ and ATP are present.',10,C7],
+ [3,'At rest the binding sites are masked','Tropomyosin runs along actin with troponin at regular intervals. At rest the troponin–tropomyosin complex covers the myosin-binding sites (NCERT: a subunit of troponin masks them).',8,R1],
+ [3,'Ca²⁺ enters the sarcoplasm','A nerve signal makes the sarcoplasmic reticulum release Ca²⁺ ions around the filaments.',7,R2],
+ [3,'Ca²⁺ binds troponin','Ca²⁺ binds troponin C, the calcium-binding subunit of troponin. Troponin changes shape.',8,R3],
+ [3,'Binding sites are unmasked','Troponin shifts tropomyosin into the groove of actin, exposing the myosin-binding sites.',8,R4],
+ [3,'Heads bind and contraction begins','Energised myosin heads attach to the exposed sites, form cross bridges and pull actin toward the M-line.',8,R5],
+ [4,'A motor neuron reaches the fibre','A motor neuron meets the sarcolemma at the neuromuscular junction, also called the motor end plate.',7,N1],
+ [4,'Acetylcholine is released','A nerve impulse reaches the axon terminal. Synaptic vesicles fuse with its membrane and release acetylcholine (ACh) into the synaptic cleft.',9,N2],
+ [4,'ACh binds: action potential','ACh binds receptors on the sarcolemma and generates an action potential in the muscle fibre.',8,N3],
+ [4,'The action potential spreads','The action potential travels along the sarcolemma and down the T-tubules, deep into the fibre.',8,N4],
+ [4,'SR releases Ca²⁺','The sarcoplasmic reticulum releases Ca²⁺ into the sarcoplasm. This Ca²⁺ binds troponin (step 17) and starts the cross-bridge cycle.',8,N5],
+ [5,'The sarcomere shortens','Actin slides over myosin toward the M-line. Z-lines come closer, the I-band and H-zone shorten, and the A-band keeps its length.',9,S1],
+ [5,'The myofibril contracts','Hundreds of sarcomeres lie end to end in a myofibril. When each one shortens, the whole myofibril shortens; the A-band length stays the same.',9,M1],
+ [5,'Relaxation','Ca²⁺ is pumped back into the sarcoplasmic reticulum. The sites are masked again, cross bridges stop forming, and the sarcomere returns to its resting length.',9,S2],
+ [6,'The entire muscle contracts','Millions of sarcomeres shorten together. The whole muscle shortens and thickens, and pulls on the bone through its tendon.',9,W1]
+].map(s=>({ch:s[0],title:s[1],body:s[2],dur:s[3],draw:s[4]}));
+
+/* =================== player =================== */
+let idx=0,tt=0,playing=true,speed=.5,auto=false,hold=0,prev=-1,fade=1;
+const $=id=>document.getElementById(id);
+const rail=$('rail');let html='',cur=-1;STEPS.forEach((s,i)=>{if(s.ch!==cur){if(cur>=0)html+='</ol>';cur=s.ch;html+=`<h3>${CH[cur]}</h3><ol>`;}html+=`<li><button type="button" data-i="${i}"><b>${i+1}</b><span>${s.title}</span></button></li>`;});
+html+='</ol><p class="keys"><kbd>←</kbd> <kbd>→</kbd> or clicker: step · <kbd>Space</kbd> play/pause · <kbd>R</kbd> replay · <kbd>L</kbd> labels · <kbd>F</kbd> full screen</p>';rail.innerHTML=html;
+rail.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i);});
+function setPlay(p){playing=p;$('bPlay').textContent=p?'❚❚ Pause':'▶ Play';}
+function go(i,keepT){i=clamp(i,0,STEPS.length-1);if(i!==idx){prev=idx;fade=0;}idx=i;tt=keepT?tt:0;hold=0;setPlay(true);ui();}
+function ui(){const s=STEPS[idx];$('meta').textContent=`Step ${idx+1} of ${STEPS.length} · ${CH[s.ch]}`;$('ttl').textContent=s.title;$('txt').textContent=s.body;
+  rail.querySelectorAll('button[data-i]').forEach(b=>b.toggleAttribute('aria-current',+b.dataset.i===idx)||b.setAttribute('aria-current',+b.dataset.i===idx?'step':''));
+  rail.querySelectorAll('button[data-i]').forEach(b=>{if(+b.dataset.i===idx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  const a=rail.querySelector('[aria-current="step"]');if(a&&rail.scrollHeight>rail.clientHeight){const r=a.getBoundingClientRect(),rr=rail.getBoundingClientRect();if(r.top<rr.top||r.bottom>rr.bottom)rail.scrollTop+=r.top-rr.top-rr.height/2;}
+  $('bPrev').disabled=idx===0;$('bNext').disabled=idx===STEPS.length-1;}
+$('bPrev').onclick=()=>go(idx-1);$('bNext').onclick=()=>go(idx+1);
+$('bPlay').onclick=()=>{if(!playing&&tt>=1)tt=0;setPlay(!playing);};
+$('bRe').onclick=()=>{tt=0;hold=0;setPlay(true);};
+$('speed').onchange=e=>{speed=+e.target.value;};
+$('bAuto').onclick=()=>{auto=!auto;$('bAuto').setAttribute('aria-pressed',auto);};
+$('bLab').onclick=()=>{LABELS=!LABELS;$('bLab').setAttribute('aria-pressed',LABELS);};
+$('bFs').onclick=()=>{const p=$('player');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else if(p.requestFullscreen)p.requestFullscreen().catch(()=>{});};
+const scrub=$('scrub');scrub.addEventListener('input',()=>{tt=scrub.value/1000;setPlay(false);});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'){if(e.target===scrub)return;e.preventDefault();go(idx+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){if(e.target===scrub)return;e.preventDefault();go(idx-1);}
+  else if(k===' '){e.preventDefault();$('bPlay').click();}
+  else if(k==='r'||k==='R')$('bRe').click();else if(k==='l'||k==='L')$('bLab').click();else if(k==='f'||k==='F')$('bFs').click();});
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight,d=Math.min(devicePixelRatio||1,2);cv.width=buf.width=Math.round(w*d);cv.height=buf.height=Math.round(h*d);K=cv.width/W;}
+new ResizeObserver(size).observe(stage);size();
+
+function render(i,t,c){ctx=c;c.setTransform(K,0,0,c===main?K*cv.height/(H*K):K,0,0);c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+  try{STEPS[i].draw(t);}catch(err){console.error(err);}}
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const s=STEPS[idx];
+  if(playing){tt+=dt*speed/s.dur;if(tt>=1){tt=1;if(auto&&idx<STEPS.length-1){hold+=dt;if(hold>1.6)go(idx+1);}else setPlay(false);}}
+  if(fade<1)fade=Math.min(1,fade+dt/.45);
+  if(fade<1&&prev>=0){render(prev,1,main);render(idx,tt,bctx);main.setTransform(1,0,0,1,0,0);main.globalAlpha=fade;main.drawImage(buf,0,0);main.globalAlpha=1;}
+  else render(idx,tt,main);
+  if(document.activeElement!==scrub)scrub.value=Math.round(tt*1000);$('tlab').textContent=(tt*s.dur/1).toFixed(1)+'s';
+  requestAnimationFrame(frame);}
+ui();requestAnimationFrame(frame);
+window.__dbg={go:(i,t)=>{idx=i;tt=t;prev=-1;fade=1;setPlay(false);ui();}};
+})();
+</script>
+
+</body></html>

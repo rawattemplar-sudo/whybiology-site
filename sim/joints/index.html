@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synovial Joints — 3D Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#04060a; --bg1:#0f1a24; --ink:#eef2f6; --mute:#9aa7b4; --line:rgba(255,255,255,.09);
+    --amber:#f3b77e; --cyan:#67d4ff; --glass:rgba(9,13,19,.74);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 42% 38%,#182a38 0%,#0b131b 45%,var(--bg0) 100%);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  #stage{position:fixed;inset:0}
+  #stage canvas{display:block}
+  .labels{position:absolute;inset:0;touch-action:none}
+  .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+
+  header{position:fixed;left:28px;top:22px;pointer-events:none;max-width:56vw}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:600}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:650;font-size:clamp(26px,3.1vw,46px);margin:6px 0 4px;letter-spacing:-.01em;line-height:1.05}
+  .sub{color:var(--mute);font-size:clamp(13px,1.05vw,16px)}
+
+  #tabs{position:fixed;left:28px;bottom:24px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 440px)}
+  .tab{appearance:none;border:1px solid var(--line);background:rgba(12,18,26,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding:10px 16px;border-radius:999px;font:600 14px Inter;cursor:pointer;display:flex;gap:8px;align-items:center;transition:.2s}
+  .tab .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08);font-size:11px;color:var(--mute)}
+  .tab:hover{border-color:rgba(255,255,255,.25)}
+  .tab[aria-selected=true]{background:linear-gradient(180deg,#f6c592,#e2a066);color:#1b1208;border-color:transparent}
+  .tab[aria-selected=true] .n{background:rgba(0,0,0,.18);color:#1b1208}
+
+  #readout{position:fixed;left:28px;bottom:84px;font-size:clamp(15px,1.25vw,20px);font-weight:600;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);pointer-events:none}
+  #readout small{display:block;font-weight:500;color:var(--mute);font-size:.72em;margin-top:3px}
+
+  #panel{position:fixed;right:20px;top:20px;bottom:20px;width:380px;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+  .pscroll{overflow:auto;padding:18px 20px 22px}
+  .sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:4px 0 10px}
+  .motions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .mbtn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:9px 12px;border-radius:10px;font:600 13px Inter;cursor:pointer;text-align:left;transition:.15s}
+  .mbtn:hover{background:rgba(255,255,255,.08)}
+  .mbtn[aria-pressed=true]{border-color:var(--cyan);background:rgba(103,212,255,.12);color:#dff6ff}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  .ctl{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:7px 11px;border-radius:999px;font:500 12.5px Inter;cursor:pointer}
+  .ctl[aria-pressed=true]{background:rgba(243,183,126,.16);border-color:rgba(243,183,126,.55);color:#ffe3c6}
+  .ctl.icon{width:38px;height:34px;padding:0;display:grid;place-items:center;font-size:14px}
+  .speed{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:12px}
+  input[type=range]{accent-color:var(--amber);width:110px}
+  dl{margin:0;display:grid;gap:12px}
+  dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:3px}
+  dd{margin:0;font-size:14.5px;line-height:1.45;color:#e3e9ef}
+  .note{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(103,212,255,.07);border:1px solid rgba(103,212,255,.18);font-size:13.5px;line-height:1.5;color:#d9eef8}
+  .note b{color:#fff}
+  .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 1px;vertical-align:0}
+  #detailsBtn{display:none}
+  .hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);font-size:12px;color:var(--mute);opacity:.8;pointer-events:none;margin-left:-190px}
+
+  .lbl{font:600 12.5px Inter;color:#f4f7fa;background:rgba(6,10,15,.74);border:1px solid rgba(255,255,255,.16);padding:4px 9px 4px 8px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:6px;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+  .lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .lbl.c::before{background:var(--cyan)}
+  .lbl.ax{background:rgba(6,10,15,.55);font-weight:500;color:#cfe0ea}
+  .lbl.ax::before{background:#ff7a7a}
+  #loading{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;letter-spacing:.1em}
+
+  @media (min-width:1600px){ .lbl{font-size:15px} dd{font-size:16px} #panel{width:430px} #tabs{max-width:calc(100vw - 490px)} }
+  @media (max-width:820px){
+    header{left:16px;top:12px;max-width:calc(100vw - 32px)}
+    .kicker{font-size:10px}
+    h1{font-size:24px;margin:3px 0 2px}
+    .sub{font-size:12px}
+    .hint{display:none}
+    #tabs{left:0;right:0;top:auto;bottom:calc(var(--sheet,210px) + 8px);max-width:none;flex-wrap:nowrap;overflow-x:auto;padding:0 12px;scrollbar-width:none}
+    #tabs::-webkit-scrollbar{display:none}
+    .tab{padding:8px 12px;font-size:13px;flex:0 0 auto}
+    #readout{left:16px;bottom:auto;top:96px;font-size:14px}
+    #panel{left:0;right:0;bottom:0;top:auto;width:auto;max-height:62vh;border-radius:18px 18px 0 0;border-bottom:none}
+    .pscroll{padding:14px 14px 18px}
+    #detailsBtn{display:inline-block}
+    #panel:not(.open) .details{display:none}
+    .lbl{font-size:11px;padding:3px 7px}
+  }
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="icon" href="/favicon.ico" sizes="48x48"></head>
+<body>
+<div id="stage"></div>
+<div class="vignette"></div>
+<div id="loading">Preparing bones…</div>
+
+<header>
+  <div class="kicker">Locomotion &amp; Movement · Synovial joints in 3D</div>
+  <h1 id="jTitle">Ball and Socket Joint</h1>
+  <div class="sub" id="jSub"></div>
+</header>
+<div class="hint">Drag to rotate · Scroll / pinch to zoom · Keys 1–5 switch joints · Space = pause</div>
+
+<div id="readout"></div>
+<nav id="tabs" role="tablist"></nav>
+
+<aside id="panel">
+  <div class="pscroll">
+    <div class="sec">Movement</div>
+    <div class="motions" id="motions"></div>
+    <div class="row">
+      <button class="ctl icon" id="playBtn" title="Play / pause">❚❚</button>
+      <div class="speed">Speed <input type="range" id="speed" min="0.2" max="2" step="0.05" value="1"></div>
+      <button class="ctl" id="resetBtn">Reset view</button>
+    </div>
+    <div class="row" id="toggles"></div>
+    <button class="ctl" id="detailsBtn">Show details ▾</button>
+    <div class="details">
+      <div class="sec" style="margin-top:6px">Teacher notes</div>
+      <dl id="facts"></dl>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ---------------- renderer / scene ---------------- */
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.className = 'labels';
+stage.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
+const controls = new OrbitControls(camera, labelRenderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+controls.minDistance = 2.5; controls.maxDistance = 30;
+
+scene.add(new THREE.HemisphereLight(0xbcd3ff, 0x20150c, 0.35));
+const key = new THREE.DirectionalLight(0xfff0dd, 2.6);
+key.position.set(5, 8, 7); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left:-7, right:7, top:7, bottom:-7, near:1, far:40 });
+key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x8fb8ff, 2.0); rim.position.set(-7, 4, -6); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffd6b0, 0.55); fill.position.set(-4, -1, 6); scene.add(fill);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity:0.38 }));
+ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+
+/* ---------------- textures ---------------- */
+function tileNoise(S, seedOct){
+  const out = new Float32Array(S*S); let amp = 1, tot = 0;
+  for (const cells of seedOct){
+    const g = new Float32Array(cells*cells); for (let i=0;i<g.length;i++) g[i] = Math.random();
+    for (let y=0;y<S;y++){
+      const fy=y/S*cells, y0=Math.floor(fy), ty=fy-y0, sy=ty*ty*(3-2*ty), y1=(y0+1)%cells;
+      for (let x=0;x<S;x++){
+        const fx=x/S*cells, x0=Math.floor(fx), tx=fx-x0, sx=tx*tx*(3-2*tx), x1=(x0+1)%cells;
+        const a=g[y0*cells+x0], b=g[y0*cells+x1], c=g[y1*cells+x0], d=g[y1*cells+x1];
+        out[y*S+x] += amp*((a*(1-sx)+b*sx)*(1-sy)+(c*(1-sx)+d*sx)*sy);
+      }
+    }
+    tot += amp; amp *= 0.55;
+  }
+  for (let i=0;i<out.length;i++) out[i] /= tot;
+  return out;
+}
+function makeBoneTextures(){
+  const S = 512;
+  const n1 = tileNoise(S, [4,8,16,32,64,128,256]);
+  const n2 = tileNoise(S, [3,6,12]);
+  const bump = document.createElement('canvas'); bump.width = bump.height = S;
+  const col  = document.createElement('canvas'); col.width = col.height = S;
+  const bg = bump.getContext('2d'), cg = col.getContext('2d');
+  const bi = bg.createImageData(S,S), ci = cg.createImageData(S,S);
+  const dark=[205,184,150], light=[246,238,222], stain=[214,176,128];
+  for (let i=0;i<S*S;i++){
+    const v = n1[i];
+    const b = Math.max(0, Math.min(255, (v-0.5)*2.2*128+128));
+    bi.data[i*4]=bi.data[i*4+1]=bi.data[i*4+2]=b; bi.data[i*4+3]=255;
+    let t = Math.max(0, Math.min(1, (v-0.32)*1.9));
+    const s = Math.max(0, Math.min(1, (n2[i]-0.52)*3));
+    for (let k=0;k<3;k++){
+      let c = dark[k]*(1-t)+light[k]*t;
+      c = c*(1-s*0.45) + stain[k]*s*0.45;
+      ci.data[i*4+k] = c;
+    }
+    ci.data[i*4+3]=255;
+  }
+  bg.putImageData(bi,0,0); cg.putImageData(ci,0,0);
+  // vascular pores (foramina)
+  for (let i=0;i<1600;i++){
+    const x=Math.random()*S, y=Math.random()*S, r=Math.random()*1.4+0.3, a=Math.random()*0.5;
+    bg.fillStyle=`rgba(20,20,20,${a})`; bg.beginPath(); bg.arc(x,y,r,0,7); bg.fill();
+    cg.fillStyle=`rgba(150,120,85,${a*0.35})`; cg.beginPath(); cg.arc(x,y,r,0,7); cg.fill();
+  }
+  const bt = new THREE.CanvasTexture(bump); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(2,2); bt.colorSpace = THREE.NoColorSpace;
+  const ct = new THREE.CanvasTexture(col);  ct.wrapS = ct.wrapT = THREE.RepeatWrapping; ct.repeat.set(2,2); ct.colorSpace = THREE.SRGBColorSpace;
+  bt.anisotropy = ct.anisotropy = 8;
+  return { bt, ct };
+}
+const { bt:boneBump, ct:boneColor } = makeBoneTextures();
+
+/* ---------------- materials ---------------- */
+const M = {
+  bone: new THREE.MeshPhysicalMaterial({ map:boneColor, bumpMap:boneBump, bumpScale:1.6, roughness:0.66, clearcoat:0.12, clearcoatRoughness:0.6, sheen:0.45, sheenRoughness:0.75, sheenColor:new THREE.Color(0xfff0d8), side:THREE.DoubleSide, envMapIntensity:0.55 }),
+  cart: new THREE.MeshPhysicalMaterial({ color:0xcfe4ee, roughness:0.2, clearcoat:1, clearcoatRoughness:0.1, sheen:0.4, sheenColor:new THREE.Color(0xe6f6ff), side:THREE.DoubleSide, envMapIntensity:1.0 }),
+  lig:  new THREE.MeshPhysicalMaterial({ color:0xeee2cf, roughness:0.42, sheen:1, sheenColor:new THREE.Color(0xffffff), sheenRoughness:0.35, clearcoat:0.35, envMapIntensity:0.7 }),
+  capsule: new THREE.MeshPhysicalMaterial({ color:0xffc8a8, transparent:true, opacity:0.11, roughness:0.25, clearcoat:1, depthWrite:false, side:THREE.DoubleSide }),
+  fluid: new THREE.MeshPhysicalMaterial({ color:0x8fd3ff, transparent:true, opacity:0.26, roughness:0.05, depthWrite:false, emissive:0x0b2a40, emissiveIntensity:0.7, side:THREE.DoubleSide }),
+  ghost: new THREE.MeshPhysicalMaterial({ color:0xf2c9a8, transparent:true, opacity:0.075, roughness:0.4, depthWrite:false, side:THREE.DoubleSide }),
+};
+const lineMat = c => new THREE.MeshBasicMaterial({ color:c, toneMapped:false });
+
+/* ---------------- geometry helpers ---------------- */
+const UP = new THREE.Vector3(0,1,0);
+const v2 = (x,y)=>new THREE.Vector2(x,y);
+const V = (x,y,z)=>new THREE.Vector3(x,y,z);
+function noise3(x,y,z){
+  return Math.sin(x*1.7+1.3)*Math.sin(y*2.1+0.4)*Math.sin(z*1.3+2.2)*0.6
+       + Math.sin(x*4.1+2.0)*Math.sin(y*3.7+1.1)*Math.sin(z*4.3+0.3)*0.3
+       + Math.sin(x*9.3)*Math.sin(y*8.1+2.0)*Math.sin(z*9.7+1.0)*0.1;
+}
+const radialDir = (x,y,z,o)=>{ const l=Math.hypot(x,z)||1; return o.set(x/l,0,z/l); };
+const centerDir = (x,y,z,o)=>{ const l=Math.hypot(x,y,z)||1; return o.set(x/l,y/l,z/l); };
+function smoothSeams(geo){
+  geo.computeVertexNormals();
+  const p=geo.attributes.position, n=geo.attributes.normal, map=new Map();
+  for (let i=0;i<p.count;i++){
+    const k=`${Math.round(p.getX(i)*1e4)},${Math.round(p.getY(i)*1e4)},${Math.round(p.getZ(i)*1e4)}`;
+    let a=map.get(k); if(!a){a=[];map.set(k,a);} a.push(i);
+  }
+  const v=new THREE.Vector3();
+  for (const a of map.values()){
+    if (a.length<2) continue; v.set(0,0,0);
+    for (const i of a){ v.x+=n.getX(i); v.y+=n.getY(i); v.z+=n.getZ(i); }
+    v.normalize(); for (const i of a) n.setXYZ(i,v.x,v.y,v.z);
+  }
+  n.needsUpdate = true; return geo;
+}
+function organic(geo, amp, freq=1, dirFn=centerDir, mask=null){
+  const p=geo.attributes.position, d=new THREE.Vector3();
+  for (let i=0;i<p.count;i++){
+    const x=p.getX(i), y=p.getY(i), z=p.getZ(i);
+    const m = mask ? mask(x,y,z) : 1; if (m<=0) continue;
+    dirFn(x,y,z,d); const k = noise3(x*freq+3.1,y*freq,z*freq)*amp*m;
+    p.setXYZ(i, x+d.x*k, y+d.y*k, z+d.z*k);
+  }
+  return smoothSeams(geo);
+}
+function mesh(geo, mat, cast=true){ const m=new THREE.Mesh(geo,mat); m.castShadow=cast; m.receiveShadow=true; return m; }
+// long bone shaft along +y from 0..len, flared ends & rounded caps
+function shaftGeo(len, r, fb=0.5, ft=0.5, o={}){
+  const n=56, pts=[]; const capB=o.capB ?? r*1.3, capT=o.capT ?? r*1.3;
+  for (let i=0;i<=n;i++){
+    const u = 0.5-0.5*Math.cos(Math.PI*i/n), y=u*len;
+    let rad = r*(1 + fb*Math.exp(-Math.pow(u/0.17,2)) + ft*Math.exp(-Math.pow((1-u)/0.17,2)));
+    const eb=Math.min(1,y/capB), et=Math.min(1,(len-y)/capT);
+    rad *= Math.sqrt(1-Math.pow(1-eb,2))*Math.sqrt(1-Math.pow(1-et,2));
+    pts.push(v2(Math.max(rad,0.0008), y));
+  }
+  const g = new THREE.LatheGeometry(pts, 64);
+  if (o.sx) g.scale(o.sx,1,o.sz||1);
+  return organic(g, o.amp ?? r*0.07, o.f ?? 2.2, radialDir);
+}
+function boneBetween(a, b, r, fb, ft, o={}){
+  const d = new THREE.Vector3().subVectors(b,a); const L=d.length();
+  const m = mesh(shaftGeo(L, r, fb, ft, o), o.mat || M.bone);
+  m.position.copy(a); m.quaternion.setFromUnitVectors(UP, d.normalize()); return m;
+}
+function blob(r, sx, sy, sz, amp=0.05, f=2.5, mat=M.bone){
+  const g = new THREE.SphereGeometry(r, 64, 48); g.scale(sx,sy,sz);
+  return mesh(organic(g, amp, f), mat);
+}
+function rod(dir, len, color, r=0.022){
+  const g = new THREE.Group(); const mat = lineMat(color);
+  const c = new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,12), mat); g.add(c);
+  for (const s of [1,-1]){ const cone=new THREE.Mesh(new THREE.ConeGeometry(r*3.2, r*9, 16), mat); cone.position.y=s*len/2; if(s<0) cone.rotation.z=Math.PI; g.add(cone); }
+  g.quaternion.setFromUnitVectors(UP, dir.clone().normalize());
+  return g;
+}
+function curveTube(pts, r, color){
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, r, 10, false), lineMat(color));
+}
+// square grid mapped to a disc, lying in XZ, height from fn
+function surfaceDisc(radius, fn, seg=48){
+  const g = new THREE.PlaneGeometry(2,2,seg,seg); g.rotateX(-Math.PI/2);
+  const p = g.attributes.position;
+  for (let i=0;i<p.count;i++){
+    const x=p.getX(i), z=p.getZ(i);
+    const dx = x*Math.sqrt(1-z*z/2)*radius, dz = z*Math.sqrt(1-x*x/2)*radius;
+    p.setXYZ(i, dx, fn(dx,dz), dz);
+  }
+  g.computeVertexNormals(); return g;
+}
+
+/* ---------------- labels ---------------- */
+function label(text, cls=''){
+  const d=document.createElement('div'); d.className='lbl '+cls; d.textContent=text;
+  return new CSS2DObject(d);
+}
+
+/* ================= JOINTS ================= */
+const joints = [];
+
+/* ---------- 1. BALL & SOCKET (hip) ---------- */
+(function(){
+  const J = { id:'ball', name:'Ball & Socket', group:new THREE.Group(), labels:[], axes:new THREE.Group(), soft:[] };
+  const G = J.group;
+  // acetabulum cup
+  const Ri=0.61, Ro=1.0, th=1.45, pts=[];
+  for (let i=0;i<=40;i++){ const t=i/40*th; pts.push(v2(Ri*Math.sin(t), -Ri*Math.cos(t))); }
+  const rad=V(Math.sin(th),-Math.cos(th)), tan=V(Math.cos(th),Math.sin(th)), h=(Ro-Ri)/2;
+  const mid=V((Ri+Ro)/2*Math.sin(th), -(Ri+Ro)/2*Math.cos(th));
+  for (let j=1;j<10;j++){ const a=Math.PI*j/10; pts.push(v2(mid.x - rad.x*h*Math.cos(a) + tan.x*h*0.9*Math.sin(a), mid.y - rad.y*h*Math.cos(a) + tan.y*h*0.9*Math.sin(a))); }
+  for (let i=40;i>=0;i--){ const t=i/40*th, R=Ro+0.28*(1-t/th); pts.push(v2(R*Math.sin(t), -R*Math.cos(t))); }
+  const cupG = organic(new THREE.LatheGeometry(pts, 80), 0.05, 2.4, centerDir, (x,y,z)=>Math.hypot(x,y,z)>Ri+0.08?1:0);
+  const socket = new THREE.Group(); socket.rotation.z = Math.PI + 0.62;
+  socket.add(mesh(cupG, M.bone));
+  // lunate (horseshoe) articular cartilage, with acetabular notch
+  const lp=[]; for (let i=0;i<=30;i++){ const t=0.5+i/30*(th-0.55); lp.push(v2((Ri-0.012)*Math.sin(t), -(Ri-0.012)*Math.cos(t))); }
+  socket.add(mesh(new THREE.LatheGeometry(lp, 72, 0.5, Math.PI*2-1.0), M.cart, false));
+  G.add(socket);
+  // ilium blade + pubis/ischium
+  const ilium = blob(1, 0.34, 1.55, 1.15, 0.07, 1.6); ilium.position.set(-0.75,1.85,-0.15); ilium.rotation.set(0,0.45,0.32); G.add(ilium);
+  const pub = boneBetween(V(-0.55,-0.35,0.25), V(-1.9,-0.95,0.55), 0.24, 0.6, 0.4); G.add(pub);
+  const isch = boneBetween(V(-0.5,-0.55,-0.35), V(-1.0,-1.75,-0.6), 0.27, 0.6, 0.7); G.add(isch);
+
+  // femur (pivot at head centre)
+  const fem = new THREE.Group(); fem.rotation.order='XZY'; G.add(fem);
+  fem.add(mesh(new THREE.SphereGeometry(0.56, 72, 54), M.cart));
+  const nd = V(0.86,-0.51,0).normalize();
+  fem.add(boneBetween(nd.clone().multiplyScalar(0.25), nd.clone().multiplyScalar(1.2), 0.27, 0.25, 0.55));
+  const gt = blob(0.42, 0.9, 1.25, 0.95, 0.06, 2.8); gt.position.set(1.12,-0.5,-0.06); fem.add(gt);
+  const lt = blob(0.2, 1, 1.2, 1); lt.position.set(0.72,-1.32,-0.2); fem.add(lt);
+  fem.add(boneBetween(V(1.0,-0.55,0), V(0.62,-4.1,0.05), 0.31, 0.45, 0.85));
+  // fluid & capsule
+  const fluid = mesh(new THREE.SphereGeometry(0.585, 48, 36), M.fluid, false); G.add(fluid);
+  const cap = mesh(new THREE.SphereGeometry(1, 48, 36), M.capsule, false); cap.scale.set(1.35,1.15,1.25); cap.position.set(0.3,-0.35,0); G.add(cap);
+  J.soft.push(fluid, cap);
+  // labels
+  const L = (t,c,parent,p,cat)=>{ const o=label(t,c); o.position.copy(p); parent.add(o); J.labels.push({o,cat}); };
+  L('Acetabulum (hip bone)','',G,V(-1.15,0.75,0.6));
+  L('Head of femur — the “ball”','',fem,V(0.42,-0.55,0.45));
+  L('Socket lined by hyaline cartilage','c',G,V(-0.35,-0.15,0.95));
+  L('Femur','',fem,V(0.95,-3.0,0.35));
+  L('Joint capsule + synovial fluid','c',G,V(1.45,0.45,0.4),'soft');
+  // axes
+  J.axes.add(rod(V(1,0,0),3.4,0xff6b6b), rod(V(0,1,0),3.4,0x7ee787), rod(V(0,0,1),3.4,0x6cb6ff));
+  G.add(J.axes);
+  const A=(t,p)=>{ const o=label(t,'ax'); o.position.copy(p); G.add(o); J.labels.push({o,cat:'axis'}); };
+  A('Axis 1', V(1.85,0,0)); A('Axis 2', V(0,1.85,0)); A('Axis 3', V(0,0,1.85));
+
+  J.params = { fx:0, fz:0, ry:0 };
+  J.apply = p => { fem.rotation.set(p.fx, p.ry, p.fz); };
+  J.motions = [
+    { id:'flex', name:'Flexion ↔ Extension', fn:t=>({ fx:-0.35-0.6*Math.sin(t) }), read:p=> (p.fx<0?'Flexion ':'Extension ')+deg(p.fx)+'°' },
+    { id:'abd',  name:'Abduction ↔ Adduction', fn:t=>({ fz:0.2+0.45*Math.sin(t) }), read:p=> (p.fz>0?'Abduction ':'Adduction ')+deg(p.fz)+'°' },
+    { id:'rot',  name:'Rotation (medial ↔ lateral)', fn:t=>({ ry:0.6*Math.sin(t) }), read:p=> (p.ry<0?'Medial rotation ':'Lateral rotation ')+deg(p.ry)+'°' },
+    { id:'circ', name:'Circumduction', fn:t=>({ fx:-0.35+0.5*Math.sin(t), fz:0.15+0.4*Math.cos(t) }), read:()=>'Circumduction', sub:'The shaft traces a cone — all axes working together' },
+  ];
+  J.ground = -4.45;
+  J.cam = { pos:V(5.2,1.6,8.6), target:V(0.1,-1.0,0) };
+  J.info = {
+    title:'Ball and Socket Joint', sub:'Multiaxial · the widest range of movement',
+    facts:[
+      ['NCERT example','Between <b>humerus and pectoral girdle</b> — the shoulder joint (head of humerus in the glenoid cavity of scapula).'],
+      ['Shown here','<b>Hip joint</b> — head of femur in the acetabulum. Same type, deeper socket, easier to see.'],
+      ['Axes','Multiaxial (triaxial) — 3 axes at right angles.'],
+      ['Movements','Flexion–extension, abduction–adduction, medial–lateral rotation, circumduction.'],
+    ],
+    note:'<b>Shoulder vs hip:</b> the glenoid cavity is shallow → shoulder is the most mobile and most frequently dislocated joint. The acetabulum is deep → hip is stable and weight-bearing. Mobility and stability trade off.'
+  };
+  joints.push(J);
+})();
+
+/* ---------- 2. HINGE (elbow) ---------- */
+(function(){
+  const J = { id:'hinge', name:'Hinge', group:new THREE.Group(), labels:[], axes:new THREE.Group(), soft:[], radius:[] };
+  const G = J.group;
+  const hum = new THREE.Group(); G.add(hum);
+  // trochlea (spool) along x, centred x=-0.25
+  const tp=[]; const half=0.42;
+  for (let i=0;i<=48;i++){ const y=-half+2*half*i/48; let r=0.40-0.11*Math.exp(-Math.pow(y/0.15,2)); const e=Math.min(1,(half-Math.abs(y))/0.09); r*=Math.sqrt(1-Math.pow(1-e,2)); tp.push(v2(Math.max(r,0.0008),y)); }
+  const trG = new THREE.LatheGeometry(tp, 72); trG.rotateZ(Math.PI/2); trG.translate(-0.25,0,0); smoothSeams(trG);
+  hum.add(mesh(trG, M.cart));
+  const capit = mesh(new THREE.SphereGeometry(0.34, 64, 48), M.cart); capit.position.set(0.48,0,0); hum.add(capit);
+  const dist = blob(1, 1.08, 0.55, 0.42, 0.05, 2.2); dist.position.set(0.1,0.45,-0.06); hum.add(dist);
+  const me = blob(0.22, 1.25, 0.9, 0.85); me.position.set(-0.9,0.38,-0.06); hum.add(me);
+  const le = blob(0.15, 1.1, 0.9, 0.9); le.position.set(0.92,0.4,-0.06); hum.add(le);
+  hum.add(boneBetween(V(0.05,0.5,-0.06), V(0.0,4.0,-0.1), 0.27, 1.1, 0.3));
+
+  const fore = new THREE.Group(); G.add(fore);
+  // trochlear notch: articular ridge + bony body
+  const ridge = new THREE.TorusGeometry(0.43, 0.1, 24, 96, 3.5); ridge.rotateZ(-3.0); ridge.rotateY(Math.PI/2); ridge.translate(-0.25,0,0); smoothSeams(ridge);
+  fore.add(mesh(ridge, M.cart));
+  const body = new THREE.TorusGeometry(0.62, 0.18, 32, 96, 3.5); body.scale(1,1,2.2); body.rotateZ(-3.0); body.rotateY(Math.PI/2); body.translate(-0.25,0,0);
+  fore.add(mesh(organic(body,0.03,3), M.bone));
+  const olec = blob(1, 0.36, 0.44, 0.32, 0.04, 3); olec.position.set(-0.25,0.28,-0.62); fore.add(olec);
+  const cor = blob(1, 0.3, 0.2, 0.26, 0.03, 3); cor.position.set(-0.25,-0.2,0.52); fore.add(cor);
+  fore.add(boneBetween(V(-0.27,-0.55,-0.12), V(-0.18,-4.0,0.0), 0.2, 1.0, 0.45));
+  // radius (spins on its own axis = proximal radio-ulnar pivot)
+  const radSpin = new THREE.Group(); radSpin.position.set(0.48,0,0); fore.add(radSpin);
+  const hp=[v2(0.0008,-0.37)];
+  for (let i=1;i<=10;i++){ const r=0.26*i/10; hp.push(v2(r,-Math.sqrt(0.37*0.37-r*r))); }
+  hp.push(v2(0.275,-0.30), v2(0.275,-0.50), v2(0.24,-0.56), v2(0.15,-0.62), v2(0.0008,-0.62));
+  const head = mesh(smoothSeams(new THREE.LatheGeometry(hp, 64)), M.cart); radSpin.add(head);
+  const rshaft = mesh(shaftGeo(3.4, 0.17, 0.25, 1.1), M.bone); rshaft.position.y=-4.0; radSpin.add(rshaft);
+  J.radius.push(radSpin);
+  const cap = mesh(new THREE.SphereGeometry(1,48,36), M.capsule, false); cap.scale.set(1.45,0.95,0.9); cap.position.set(0.12,0,0); G.add(cap); J.soft.push(cap);
+
+  const L = (t,c,parent,p,cat)=>{ const o=label(t,c); o.position.copy(p); parent.add(o); J.labels.push({o,cat}); };
+  L('Humerus','',hum,V(0.35,2.6,0.1));
+  L('Trochlea (humerus)','c',hum,V(-0.55,-0.1,0.6));
+  L('Capitulum','c',hum,V(0.85,0.12,0.35),'radius');
+  L('Ulna — trochlear notch','',fore,V(-0.75,-0.7,0.35));
+  L('Olecranon','',fore,V(-0.4,0.45,-0.95));
+  L('Radius','',radSpin,V(0.3,-1.6,0.1),'radius');
+  L('Joint capsule','c',G,V(1.5,-0.55,0.3),'soft');
+  J.axes.add(rod(V(1,0,0), 3.0, 0xff6b6b)); G.add(J.axes);
+  { const o=label('Single axis (one plane only)','ax'); o.position.set(1.55,0,0); G.add(o); J.labels.push({o,cat:'axis'}); }
+
+  J.params = { fl:0, pr:0 };
+  J.apply = p => { fore.rotation.x = -p.fl; radSpin.rotation.y = p.pr; };
+  J.motions = [
+    { id:'flex', name:'Flexion ↔ Extension', fn:t=>({ fl:1.2-1.15*Math.cos(t) }), read:p=>'Flexion '+deg(p.fl)+'°', sub:'Humero-ulnar joint: one axis, one plane' },
+    { id:'pron', name:'Pronation ↔ Supination', needs:'radius', fn:t=>({ fl:Math.PI/2, pr:1.2*Math.sin(t) }), read:p=>'Radius spinning '+deg(p.pr)+'°', sub:'Proximal radio-ulnar joint (a pivot) inside the same capsule' },
+  ];
+  J.toggles = [{ id:'radius', name:'Radius', on:true }];
+  J.ground = -4.45;
+  J.cam = { pos:V(5.6,1.2,6.6), target:V(0.1,-0.6,0) };
+  J.info = {
+    title:'Hinge Joint', sub:'Uniaxial · movement in one plane only',
+    facts:[
+      ['NCERT example','<b>Knee joint</b> (femur + tibia, with patella in front).'],
+      ['Shown here','<b>Elbow</b> — trochlea of humerus turning in the trochlear notch of ulna.'],
+      ['Also found','Ankle (talocrural), interphalangeal joints of fingers and toes.'],
+      ['Axes','Uniaxial — one transverse axis.'],
+      ['Movements','Flexion and extension only, like a door hinge.'],
+    ],
+    note:'<b>Elbow = all three bones.</b> Humero-ulnar (hinge) + humero-radial + proximal radio-ulnar (pivot), all in one capsule. Toggle the radius and try “Pronation ↔ Supination”.'
+  };
+  joints.push(J);
+})();
+
+/* ---------- 3. PIVOT (atlas–axis) ---------- */
+(function(){
+  const J = { id:'pivot', name:'Pivot', group:new THREE.Group(), labels:[], axes:new THREE.Group(), soft:[] };
+  const G = J.group;
+  const ax = new THREE.Group(); G.add(ax);
+  const bodyM = mesh(shaftGeo(0.78, 0.52, 0.12, 0.12, { capB:0.14, capT:0.14, sx:1.08, sz:0.86, amp:0.025 }), M.bone); bodyM.position.set(0,-1.0,0.05); ax.add(bodyM);
+  const dens = mesh(shaftGeo(1.2, 0.19, 0.6, 0.05, { capT:0.22, amp:0.01 }), M.bone); dens.position.set(0,-0.38,0); ax.add(dens);
+  const df = blob(1, 0.15, 0.2, 0.06, 0.0, 1, M.cart); df.position.set(0,0.3,0.165); ax.add(df);
+  for (const s of [1,-1]){
+    const f = mesh(new THREE.CylinderGeometry(0.29,0.32,0.14,40), M.bone); f.position.set(s*0.62,-0.24,-0.12); ax.add(f);
+    const fc = mesh(new THREE.CylinderGeometry(0.27,0.27,0.02,40), M.cart); fc.position.set(s*0.62,-0.16,-0.12); ax.add(fc);
+    ax.add(boneBetween(V(s*0.42,-0.55,-0.2), V(s*0.52,-0.55,-0.75), 0.13, 0.3, 0.2));
+    ax.add(boneBetween(V(s*0.5,-0.42,-0.15), V(s*0.98,-0.5,-0.3), 0.1, 0.3, 0.6));
+  }
+  const lam = new THREE.TorusGeometry(0.52, 0.13, 24, 64, Math.PI); lam.rotateX(-Math.PI/2); lam.translate(0,-0.55,-0.75);
+  ax.add(mesh(organic(lam,0.02,3), M.bone));
+  const sp = blob(1, 0.3, 0.22, 0.48, 0.04, 2.5); sp.position.set(0,-0.62,-1.45); ax.add(sp);
+  for (const s of [1,-1]){ const k=blob(0.15,1,1,1.2); k.position.set(s*0.17,-0.66,-1.85); ax.add(k); }
+
+  const atlas = new THREE.Group(); G.add(atlas);
+  const rp = [V(0,0.3,0.40),V(0.36,0.28,0.33),V(0.6,0.24,0.02),V(0.66,0.26,-0.5),V(0.46,0.3,-1.15),V(0,0.32,-1.4),V(-0.46,0.3,-1.15),V(-0.66,0.26,-0.5),V(-0.6,0.24,0.02),V(-0.36,0.28,0.33)];
+  const ring = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rp,true), 200, 0.12, 24, true);
+  atlas.add(mesh(organic(ring,0.015,3), M.bone));
+  for (const s of [1,-1]){
+    const lm = blob(1, 0.3, 0.28, 0.42, 0.03, 2.5); lm.position.set(s*0.64,0.14,-0.25); atlas.add(lm);
+    const sf = blob(1, 0.2, 0.035, 0.3, 0, 1, M.cart); sf.position.set(s*0.62,0.41,-0.25); atlas.add(sf);
+    atlas.add(boneBetween(V(s*0.82,0.2,-0.25), V(s*1.38,0.22,-0.3), 0.11, 0.3, 0.7));
+  }
+  const at = blob(0.11,1,1,1); at.position.set(0,0.3,0.52); atlas.add(at);
+  const pt = blob(0.14,1,1,1); pt.position.set(0,0.32,-1.52); atlas.add(pt);
+  const lig = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-0.56,0.3,-0.25),V(-0.32,0.3,-0.2),V(-0.2,0.3,-0.25),V(0,0.3,-0.3),V(0.2,0.3,-0.25),V(0.32,0.3,-0.2),V(0.56,0.3,-0.25)]), 80, 0.065, 16, false);
+  atlas.add(mesh(lig, M.lig));
+  // skull ghost — nods on atlas (atlanto-occipital) for comparison
+  const skull = new THREE.Group(); skull.position.set(0,0.45,-0.25); atlas.add(skull);
+  const hd = mesh(new THREE.SphereGeometry(1,48,36), M.ghost, false); hd.scale.set(1.25,1.4,1.55); hd.position.set(0,1.75,0.35); skull.add(hd);
+  const nose = mesh(new THREE.ConeGeometry(0.22,0.55,24), M.ghost, false); nose.rotation.x=Math.PI/2; nose.position.set(0,1.55,2.05); skull.add(nose);
+  J.soft.push(skull);
+
+  const L = (t,c,parent,p,cat)=>{ const o=label(t,c); o.position.copy(p); parent.add(o); J.labels.push({o,cat}); };
+  L('Atlas (C1) — the ring','',atlas,V(0.95,0.55,0.3));
+  L('Axis (C2)','',ax,V(0.9,-1.05,0.4));
+  L('Dens (odontoid process) — the peg','c',ax,V(-0.55,0.95,0.2));
+  L('Transverse ligament','c',atlas,V(-0.4,0.42,-0.55));
+  L('Skull (ghost)','',skull,V(1.2,2.6,0.4),'soft');
+  J.axes.add(rod(V(0,1,0), 4.0, 0xff6b6b)); J.axes.position.y=0.4; G.add(J.axes);
+  { const o=label('Vertical axis through the dens','ax'); o.position.set(0,2.45,0); G.add(o); J.labels.push({o,cat:'axis'}); }
+
+  J.params = { ry:0, nod:0 };
+  J.apply = p => { atlas.rotation.y = p.ry; skull.rotation.x = p.nod; };
+  J.motions = [
+    { id:'no', name:'Rotation — saying “No”', fn:t=>({ ry:0.7*Math.sin(t) }), read:p=>'Rotation '+deg(p.ry)+'°', sub:'Atlas + skull turn around the dens of axis' },
+    { id:'yes', name:'Compare: nodding “Yes”', fn:t=>({ nod:0.26*Math.sin(t) }), read:()=>'Nodding — NOT this joint', sub:'Happens at atlanto-occipital joint; atlas stays still' },
+  ];
+  J.ground = -1.45;
+  J.cam = { pos:V(4.4,3.4,6.4), target:V(0,0.25,-0.35) };
+  J.info = {
+    title:'Pivot Joint', sub:'Uniaxial · rotation only',
+    facts:[
+      ['NCERT example','Between <b>atlas and axis</b> vertebrae.'],
+      ['How it works','The <b>dens (odontoid process)</b> of axis is the peg; the <b>ring</b> is the anterior arch of atlas + the transverse ligament. The ring turns around the peg.'],
+      ['Also found','Proximal radio-ulnar joint (pronation–supination of forearm).'],
+      ['Axes','Uniaxial — one vertical (longitudinal) axis.'],
+      ['Movements','Rotation only — shaking the head “No”.'],
+    ],
+    note:'<b>Common confusion:</b> nodding “Yes” happens at the <b>atlanto-occipital joint</b> (skull on atlas, a condyloid joint), not at the pivot. Compare both buttons.'
+  };
+  joints.push(J);
+})();
+
+/* ---------- 4. GLIDING (intercarpal) ---------- */
+(function(){
+  const J = { id:'glide', name:'Gliding', group:new THREE.Group(), labels:[], axes:new THREE.Group(), soft:[] };
+  const G = J.group;
+  const cbone = (w,h,d,r,keepY,dir)=>{
+    const g = new RoundedBoxGeometry(w,h,d,7,r);
+    return organic(g, 0.05, 2.2, centerDir, (x,y,z)=> dir*y < keepY ? 1 : 0);
+  };
+  const b1 = mesh(cbone(1.3,1.0,1.4,0.3,0.32,1), M.bone); b1.position.set(-0.68,-0.5,0); G.add(b1);
+  const b2 = mesh(cbone(1.2,1.1,1.3,0.32,0.37,1), M.bone); b2.position.set(0.66,-0.55,0.03); G.add(b2);
+  for (const [x,w,d] of [[-0.68,1.0,1.1],[0.66,0.92,1.0]]){ const c=mesh(new RoundedBoxGeometry(w,0.035,d,2,0.015), M.cart); c.position.set(x,0.0175,0); G.add(c); }
+  const top = new THREE.Group(); G.add(top);
+  const b3 = mesh(cbone(1.75,1.0,1.3,0.32,-0.32,-1), M.bone); b3.position.set(0,0.57,0); top.add(b3);
+  const c3 = mesh(new RoundedBoxGeometry(1.45,0.035,1.05,2,0.015), M.cart); c3.position.set(0,0.0525,0); top.add(c3);
+  const cap = mesh(new THREE.SphereGeometry(1,48,36), M.capsule, false); cap.scale.set(1.9,0.45,1.15); cap.position.y=0.03; G.add(cap); J.soft.push(cap);
+  J.axes.add((()=>{ const r=rod(V(1,0,0),3.4,0xff6b6b); r.position.set(0,0.04,1.15); return r; })());
+  J.axes.add((()=>{ const r=rod(V(0,0,1),3.0,0x6cb6ff); r.position.set(1.65,0.04,0); return r; })());
+  G.add(J.axes);
+  const L = (t,c,parent,p,cat)=>{ const o=label(t,c); o.position.copy(p); parent.add(o); J.labels.push({o,cat}); };
+  L('Carpal bone (moving)','',top,V(0.2,1.15,0.4));
+  L('Carpal bones','',G,V(-0.9,-1.0,0.7));
+  L('Flat articular surfaces','c',G,V(-1.45,0.05,0.4));
+  { const o=label('Slides — no axis of rotation','ax'); o.position.set(0,0.1,1.75); G.add(o); J.labels.push({o,cat:'axis'}); }
+
+  J.params = { gx:0, gz:0, gr:0 };
+  J.apply = p => { top.position.set(p.gx,0,p.gz); top.rotation.y = p.gr; };
+  J.motions = [
+    { id:'side', name:'Glide side-to-side', fn:t=>({ gx:0.24*Math.sin(t) }), read:()=>'Gliding side-to-side' },
+    { id:'fb',   name:'Glide front-to-back', fn:t=>({ gz:0.2*Math.sin(t) }), read:()=>'Gliding front-to-back' },
+    { id:'mix',  name:'Mixed small glides', fn:t=>({ gx:0.18*Math.sin(t), gz:0.14*Math.sin(1.7*t+1), gr:0.05*Math.sin(1.3*t) }), read:()=>'Small mixed glides', sub:'Many such glides add up to wrist flexibility' },
+  ];
+  J.ground = -1.25;
+  J.cam = { pos:V(3.9,3.0,5.4), target:V(0,0,0) };
+  J.info = {
+    title:'Gliding Joint', sub:'Plane joint · sliding, no axis',
+    facts:[
+      ['NCERT example','<b>Between the carpals</b> (wrist bones).'],
+      ['Also found','Between tarsals, between articular processes of vertebrae, acromioclavicular joint.'],
+      ['Axes','Non-axial — surfaces slide; no rotation around an axis.'],
+      ['Movements','Small gliding movements: side-to-side and front-to-back.'],
+    ],
+    note:'<b>Least movable synovial joint.</b> Each glide is tiny, but many together give the wrist and vertebral column their flexibility. Don’t confuse with “carpal–metacarpal of thumb” — that is the saddle joint.'
+  };
+  joints.push(J);
+})();
+
+/* ---------- 5. SADDLE (1st carpometacarpal) ---------- */
+(function(){
+  const J = { id:'saddle', name:'Saddle', group:new THREE.Group(), labels:[], axes:new THREE.Group(), soft:[] };
+  const G = J.group;
+  const a = 0.42, R = 1/(2*a), c = 0.0425;
+  const S = (x,z)=> a*(x*x - z*z);
+  // trapezium: top face is the saddle
+  const tg = new RoundedBoxGeometry(1.75,1.5,1.75,9,0.28);
+  { const p=tg.attributes.position; for (let i=0;i<p.count;i++){ const x=p.getX(i), y=p.getY(i), z=p.getZ(i); const t=(y+0.75)/1.5; p.setY(i, y + t*S(x,z) - 0.75); } }
+  organic(tg, 0.06, 2.0, centerDir, (x,y,z)=> y < -0.45 ? 1 : 0);
+  const trap = mesh(tg, M.bone); G.add(trap);
+  G.add(mesh(surfaceDisc(0.74, (x,z)=>S(x,z)+0.02), M.cart));
+
+  const pivF = new THREE.Group(); pivF.position.set(0, c-R, 0); G.add(pivF);
+  const pivA = new THREE.Group(); pivA.position.set(0, 2*R, 0); pivF.add(pivA);
+  const lift = new THREE.Group(); lift.position.set(0, -(c+R), 0); pivA.add(lift);
+  const mg = new RoundedBoxGeometry(1.45,1.0,1.45,9,0.26);
+  { const p=mg.attributes.position; for (let i=0;i<p.count;i++){ const x=p.getX(i), y=p.getY(i), z=p.getZ(i); const t=(0.5-y); p.setY(i, y + t*S(x,z) + 0.5 + 0.085); } }
+  organic(mg, 0.04, 2.0, (x,y,z,o)=>o.set(x,0,z).normalize(), (x,y,z)=> y > 0.55 + 0.085 ? 1 : 0);
+  lift.add(mesh(mg, M.bone));
+  lift.add(mesh(surfaceDisc(0.66, (x,z)=>S(x,z)+0.065), M.cart));
+  const mshaft = mesh(shaftGeo(3.1, 0.3, 0.75, 0.75), M.bone); mshaft.position.y = 0.75; lift.add(mshaft);
+  const phal = mesh(shaftGeo(1.75, 0.24, 0.6, 0.55), M.bone); phal.position.y = 3.93; lift.add(phal);
+  // curvature guides — orange = convex, cyan = concave
+  const OR=0xffa24a, CY=0x37d6ff, xs=[], zs=[];
+  for (let i=0;i<=24;i++){ const u=-0.72+1.44*i/24; xs.push(u); }
+  J.axes.add(curveTube(xs.map(x=>V(x,S(x,0)+0.032,0)), 0.022, CY));   // trapezium: concave along x
+  J.axes.add(curveTube(xs.map(z=>V(0,S(0,z)+0.032,z)), 0.022, OR));   // trapezium: convex along z
+  const mguides = new THREE.Group(); lift.add(mguides);
+  mguides.add(curveTube(xs.map(x=>V(x*0.9,S(x*0.9,0)+0.053,0)), 0.022, OR)); // metacarpal: convex along x
+  mguides.add(curveTube(xs.map(z=>V(0,S(0,z*0.9)+0.053,z*0.9)), 0.022, CY)); // metacarpal: concave along z
+  const rF = rod(V(1,0,0), 2.6, 0xff6b6b); rF.position.set(0, c-R, 0); J.axes.add(rF);
+  G.add(J.axes);
+  const rA = rod(V(0,0,1), 2.6, 0x7ee787); rA.position.set(0, 2*R, 0); rA.userData.axisRod = true; pivF.add(rA);
+  const fluid = mesh(surfaceDisc(0.7,(x,z)=>S(x,z)+0.0425), M.fluid, false); G.add(fluid);
+  const cap = mesh(new THREE.SphereGeometry(1,48,36), M.capsule, false); cap.scale.set(1.15,0.62,1.15); cap.position.y=0.04; G.add(cap);
+  J.soft.push(fluid, cap);
+
+  const L = (t,c,parent,p,cat)=>{ const o=label(t,c); o.position.copy(p); parent.add(o); J.labels.push({o,cat}); };
+  L('Trapezium (carpal bone)','',G,V(0.95,-0.9,0.7));
+  L('1st metacarpal (thumb)','',lift,V(0.45,2.6,0.2));
+  L('Proximal phalanx','',lift,V(0.4,4.9,0.1));
+  L('Saddle-shaped surfaces','c',G,V(-1.25,0.15,0.55));
+  { const o=label('Axis 1 — in trapezium','ax'); o.position.set(1.45,c-R,0); G.add(o); J.labels.push({o,cat:'axis'}); }
+  { const o=label('Axis 2 — in metacarpal','ax'); o.position.set(0,2*R,1.4); pivF.add(o); J.labels.push({o,cat:'axis'}); }
+
+  J.params = { f:0, ab:0, up:0, tilt:0 };
+  J.apply = p => { pivF.rotation.x = p.f; pivA.rotation.z = p.ab; lift.position.y = -(c+R) + p.up; lift.rotation.x = p.tilt; };
+  J.motions = [
+    { id:'flex', name:'Flexion ↔ Extension', fn:t=>({ f:0.3*Math.sin(t) }), read:p=>'Flexion–extension '+deg(p.f)+'°', sub:'Concave metacarpal rides over the convex ridge · Axis 1' },
+    { id:'abd',  name:'Abduction ↔ Adduction', fn:t=>({ ab:0.3*Math.sin(t) }), read:p=>'Abduction–adduction '+deg(p.ab)+'°', sub:'Convex metacarpal rolls in the concave valley · Axis 2' },
+    { id:'circ', name:'Circumduction → opposition', fn:t=>({ f:0.27*Math.sin(t), ab:0.27*Math.cos(t) }), read:()=>'Circumduction', sub:'Both axes together — the basis of thumb opposition' },
+    { id:'apart',name:'Pull apart — see both saddles', fn:()=>({ up:1.9, tilt:-0.7 }), read:()=>'Surfaces separated', sub:'Orange = convex · Cyan = concave · they meet at 90°' },
+  ];
+  J.ground = -1.75;
+  J.cam = { pos:V(4.8,3.2,7.2), target:V(0,0.9,0) };
+  J.info = {
+    title:'Saddle Joint', sub:'Biaxial · two axes at right angles',
+    facts:[
+      ['NCERT example','<b>Between carpal and metacarpal of thumb</b> — trapezium + 1st metacarpal.'],
+      ['Also found','Sternoclavicular joint; incudomalleolar joint (middle ear).'],
+      ['Shape','Each surface is <b>concave in one direction</b> and <b>convex at right angles</b> to it — like a horse saddle. The two bones sit on each other turned 90°, like a rider on a saddle.'],
+      ['Axes','Biaxial. Note the two axes lie at different levels — one passes through the trapezium, the other through the metacarpal base.'],
+      ['Movements','Flexion–extension, abduction–adduction, circumduction → <b>opposition</b> of thumb. No independent spin (axial rotation).'],
+    ],
+    note:'<b>How to imagine it:</b> tap “Pull apart”. On the trapezium, the <span class="sw" style="background:#37d6ff"></span>cyan line dips (concave) and the <span class="sw" style="background:#ffa24a"></span>orange line arches (convex). The metacarpal is the exact opposite. Concave fits convex in <b>both</b> directions, so the thumb can rock two ways but cannot twist.'
+  };
+  joints.push(J);
+})();
+
+/* ================= app state & UI ================= */
+function deg(r){ return Math.round(Math.abs(r)*180/Math.PI); }
+const state = { j:0, motion:{}, playing:true, speed:1, t:0, labels:true, axes:true, soft:true, radius:true };
+for (const J of joints){ scene.add(J.group); J.cur={...J.params}; state.motion[J.id]=J.motions[0].id; }
+
+const $ = s=>document.querySelector(s);
+const tabs = $('#tabs'), motionsEl=$('#motions'), togglesEl=$('#toggles');
+joints.forEach((J,i)=>{
+  const b=document.createElement('button'); b.className='tab'; b.role='tab';
+  b.innerHTML=`<span class="n">${i+1}</span>${J.name}`; b.onclick=()=>select(i); tabs.appendChild(b);
+});
+
+function toggleBtn(name, keyName, after){
+  const b=document.createElement('button'); b.className='ctl'; b.textContent=name;
+  b.setAttribute('aria-pressed', state[keyName]);
+  b.onclick=()=>{ state[keyName]=!state[keyName]; b.setAttribute('aria-pressed',state[keyName]); refreshVis(); after&&after(); };
+  togglesEl.appendChild(b);
+}
+function buildPanel(){
+  const J=joints[state.j];
+  $('#jTitle').textContent=J.info.title; $('#jSub').textContent=J.info.sub;
+  motionsEl.innerHTML='';
+  for (const m of J.motions){
+    if (m.needs && !state[m.needs]) continue;
+    const b=document.createElement('button'); b.className='mbtn'; b.textContent=m.name;
+    b.setAttribute('aria-pressed', state.motion[J.id]===m.id);
+    b.onclick=()=>{ state.motion[J.id]=m.id; if(!state.playing) setPlaying(true); buildPanel(); };
+    motionsEl.appendChild(b);
+  }
+  togglesEl.innerHTML='';
+  toggleBtn('Labels','labels'); toggleBtn('Axes & guides','axes'); toggleBtn('Capsule / soft tissue','soft');
+  if (J.toggles) for (const t of J.toggles) toggleBtn(t.name, t.id, ()=>{
+    const cur=J.motions.find(m=>m.id===state.motion[J.id]); if (cur.needs && !state[cur.needs]) state.motion[J.id]=J.motions[0].id; buildPanel();
+  });
+  $('#facts').innerHTML = J.info.facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  $('#note').innerHTML = J.info.note;
+  [...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected', i===state.j));
+  refreshVis();
+}
+function refreshVis(){
+  joints.forEach((J,i)=>{
+    const act = i===state.j;
+    J.group.visible = act;
+    J.axes.visible = state.axes;
+    J.soft.forEach(o=>o.visible=state.soft);
+    if (J.radius) J.radius.forEach(o=>o.visible=state.radius);
+    for (const {o,cat} of J.labels){
+      o.visible = act && state.labels && (cat!=='axis'||state.axes) && (cat!=='soft'||state.soft) && (cat!=='radius'||state.radius);
+      o.element.style.display = o.visible ? '' : 'none';
+    }
+  });
+  // saddle's moving axis rod lives under pivF
+  const sj = joints[4]; sj.group.traverse(o=>{ if(o.userData.axisRod) o.visible=state.axes; });
+}
+function setPlaying(p){ state.playing=p; $('#playBtn').textContent=p?'❚❚':'▶'; }
+$('#playBtn').onclick=()=>setPlaying(!state.playing);
+$('#speed').oninput=e=>state.speed=+e.target.value;
+$('#resetBtn').onclick=()=>flyTo(joints[state.j].cam);
+$('#detailsBtn').onclick=()=>{ const p=$('#panel'); p.classList.toggle('open'); $('#detailsBtn').textContent=p.classList.contains('open')?'Hide details ▴':'Show details ▾'; resize(); };
+addEventListener('keydown',e=>{
+  if (e.key>='1'&&e.key<='5') select(+e.key-1);
+  if (e.code==='Space'){ e.preventDefault(); setPlaying(!state.playing); }
+});
+
+
+/* camera fly */
+let fly=null;
+function flyTo(c){ fly={ p0:camera.position.clone(), t0:controls.target.clone(), p1:c.pos.clone(), t1:c.target.clone(), s:0 }; }
+function select(i){
+  state.j=i; buildPanel(); ground.position.y=joints[i].ground; flyTo(joints[i].cam);
+  const sel = tabs.children[i]; sel && sel.scrollIntoView && sel.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+
+/* layout */
+function resize(){
+  const w=innerWidth, h=innerHeight;
+  renderer.setSize(w,h); labelRenderer.setSize(w,h);
+  camera.aspect=w/h;
+  const panel=$('#panel').getBoundingClientRect();
+  if (w>820){ camera.setViewOffset(w,h, panel.width/2, 0, w,h); document.documentElement.style.removeProperty('--sheet'); }
+  else { document.documentElement.style.setProperty('--sheet', panel.height+'px'); camera.setViewOffset(w,h,0,(panel.height+50)/2 - 40,w,h); }
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+new ResizeObserver(resize).observe($('#panel'));
+
+/* loop */
+const clock = new THREE.Clock();
+const readout = $('#readout');
+let lastRead='';
+function frame(){
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (state.playing) state.t += dt*state.speed*1.5;
+  const J = joints[state.j];
+  const m = J.motions.find(x=>x.id===state.motion[J.id]);
+  const tgt = {...J.params, ...m.fn(state.t)};
+  const k = 1-Math.exp(-dt*7);
+  for (const key in J.cur) J.cur[key] += (tgt[key]-J.cur[key])*k;
+  J.apply(J.cur);
+  const r = m.read(J.cur) + (m.sub?`<small>${m.sub}</small>`:'');
+  if (r!==lastRead){ readout.innerHTML=r; lastRead=r; }
+  if (fly){
+    fly.s=Math.min(1,fly.s+dt/1.1); const e=fly.s<.5?2*fly.s*fly.s:1-Math.pow(-2*fly.s+2,2)/2;
+    camera.position.lerpVectors(fly.p0,fly.p1,e); controls.target.lerpVectors(fly.t0,fly.t1,e);
+    if (fly.s>=1) fly=null;
+  }
+  controls.update();
+  renderer.render(scene,camera); labelRenderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+camera.position.copy(joints[0].cam.pos); controls.target.copy(joints[0].cam.target);
+const hashIdx = joints.findIndex(J=>'#'+J.id===location.hash);
+select(hashIdx>=0?hashIdx:0); fly=null;
+camera.position.copy(joints[state.j].cam.pos); controls.target.copy(joints[state.j].cam.target);
+resize(); $('#loading').remove(); frame();
+window.__ready = true;
+</script>
+</body>
+</html>
