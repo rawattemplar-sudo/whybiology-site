@@ -8,7 +8,7 @@ def build(name):
     html = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} NEET Notes with PYQs | WhyBiology</title>
-<link rel="canonical" href="https://whybiology.netlify.app/scan/notes/{name}">
+<link rel="canonical" href="https://whybiology.in/scan/notes/{name}">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:site_name" content="WhyBiology">
 <meta name="description" content="Free NEET notes: {title} — hand-drawn diagrams, the why behind every NCERT section, and the PYQs asked from each.">
 <link rel="stylesheet" href="notes.css"><script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>

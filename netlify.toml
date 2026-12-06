@@ -14,3 +14,10 @@
 
 [functions]
   node_bundler = "esbuild"
+
+# Old address → new domain (keeps links already shared in reels working)
+[[redirects]]
+  from = "https://whybiology.netlify.app/*"
+  to = "https://whybiology.in/:splat"
+  status = 301
+  force = true

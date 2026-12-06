@@ -67,9 +67,9 @@ for p in parts:
     if flt: floats.add(len(blocks))
     blocks.append((p.strip(), brk)); brk = False; flt = False
 head = f'<div class="head"><span class="q">?</span><span class="pill">WHY<i>BIOLOGY</i></span><span class="tag">{tag}</span></div>'
-FOOT1 = '<span><b>WhyBiology</b> · whybiology.netlify.app · YouTube @whybiology.medico · Instagram @why_biology</span>'
-FOOTN = '<span><b>WhyBiology</b> · whybiology.netlify.app</span>'
-FOOTL = '<span>Scan any NCERT line for its PYQs: <b>whybiology.netlify.app/scan</b></span>'
+FOOT1 = '<span><b>WhyBiology</b> · whybiology.in · YouTube @whybiology.medico · Instagram @why_biology</span>'
+FOOTN = '<span><b>WhyBiology</b> · whybiology.in</span>'
+FOOTL = '<span>Scan any NCERT line for its PYQs: <b>whybiology.in/scan</b></span>'
 def page(inner, first, n, N, last):
     f = FOOT1 if first else (FOOTL if last else FOOTN)
     return f'<div class="page">\n {head}\n {title if first else ""}\n <div class="flowp">\n{inner}\n </div>\n <div class="foot">{f}<span>Page {n} / {N}</span></div>\n</div>\n'

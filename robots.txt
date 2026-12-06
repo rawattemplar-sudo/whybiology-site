@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /stats/
 
-Sitemap: https://whybiology.netlify.app/sitemap.xml
+Sitemap: https://whybiology.in/sitemap.xml
