@@ -145,7 +145,7 @@ body.pen #pen{touch-action:none}
     <div id="tip"></div>
     <div id="tools">
       <a class="tool" id="tHome" href="index.html">← Home</a>
-      <button class="tool" id="tIso">Isolate<kbd>I</kbd></button>
+      <button class="tool" id="tIso">Select parts<kbd>I</kbd></button>
       <button class="tool" id="tCut">Cut in half<kbd>H</kbd></button>
       <button class="tool" id="tBody">Brain: faint<kbd>G</kbd></button>
       <button class="tool" id="tRot">Rotate<kbd>Space</kbd></button>
@@ -166,7 +166,7 @@ body.pen #pen{touch-action:none}
     <div id="body"></div>
     <div id="iso">
       <div id="isoList"></div>
-      <p class="hint">Enter adds the top match. Double-click (double-tap on a phone) any part on the model to add it too. Esc goes back to the lesson.</p>
+      <p class="hint"><b>Pick as many parts as you like:</b> click (or tap) any part on the model to add it, click it again to remove it. Or search above and press Enter. Esc goes back to the lesson.</p>
       <div class="isoBtns"><button id="isoClear">Clear all</button><button id="isoBack">Back to lesson</button></div>
     </div>
     <div id="count">
@@ -429,11 +429,22 @@ function isoPanel(){
 }
 function isoFit(){ const names = iso.flatMap(i => i.names); if (!names.length) return;
   const dir = camera.position.clone().sub(controls.target); fitTo(names, [dir.x, dir.y, dir.z], false, 7); }
-function enterIso(){ if (!isoOn){ isoOn = true; document.body.classList.add('iso'); $('tIso').classList.add('on'); savedBody = bodyMode; bodyMode = 1; $('tBody').firstChild.textContent = bodyNames[bodyMode]; paint(); isoPanel(); } }
+function enterIso(){ if (!isoOn){ isoOn = true; document.body.classList.add('iso'); $('tIso').classList.add('on'); savedBody = bodyMode; bodyMode = 0; $('tBody').firstChild.textContent = bodyNames[bodyMode]; paint(); isoPanel(); } }
 function exitIso(){ if (!isoOn) return; isoOn = false; document.body.classList.remove('iso'); $('tIso').classList.remove('on'); bodyMode = savedBody; $('tBody').firstChild.textContent = bodyNames[bodyMode]; go(idx); }
-function addIso(item){
+function addIso(item, fit = true){
     enterIso(); const have = new Set(iso.flatMap(i => i.names)); const names = item.names.filter(n => !have.has(n)); if (!names.length) return;
-  iso.push({label:item.label, names, color:PAL[iso.length % PAL.length]}); $('q').value = ''; showRes(); paint(); isoPanel(); isoFit(); }
+  iso.push({label:item.label, names, color:PAL[iso.length % PAL.length]}); $('q').value = ''; showRes(); paint(); isoPanel(); if (fit) isoFit(); }
+function toggleIso(name){
+  const j = iso.findIndex(it => it.names.includes(name));
+  if (j < 0){ addIso({label:nice(name), names:[name]}, false); return; }
+  const it = iso[j]; it.names = it.names.filter(n => n !== name);
+  if (!it.names.length) iso.splice(j, 1); else if (it.names.length === 1) it.label = nice(it.names[0]);
+  iso.forEach((x, k) => x.color = PAL[k % PAL.length]); paint(); isoPanel(); }
+// what a click lands on: solid parts first; a see-through outer lobe only if nothing else is under the pointer
+function pick(){ const vis = all.filter(m => m.visible && (!m.material.transparent || m.material.opacity > .02));
+  const hs = ray.intersectObjects(vis, false); if (!hs.length) return null;
+  const solid = hs.find(h => !(h.object.material.transparent && h.object.material.opacity < .5));
+  if (solid) return solid; const inner = hs.find(h => !SHELL.has(h.object.name)); return inner || hs[0]; }
 $('tIso').onclick = () => { if (isoOn) exitIso(); else { enterIso(); $('q').focus(); } };
 $('q').addEventListener('input', showRes);
 $('q').addEventListener('keydown', e => {
@@ -509,16 +520,19 @@ const nice = n => { const sideL = /l$/.test(n) && meshes[n.slice(0, -1) + 'r'], 
   return (NAMES[b] || b.replace(/_/g, ' ')) + (sideL ? ' (left)' : sideR ? ' (right)' : ''); };
 renderer.domElement.addEventListener('pointermove', e => {
   const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(all.filter(m => m.visible && (!m.material.transparent || m.material.opacity > .1)), false)[0];
+  ray.setFromCamera(mouse, camera); const hit = pick();
+  renderer.domElement.style.cursor = isoOn && hit ? 'pointer' : '';
   const tip = $('tip'); if (hit){ tip.textContent = nice(hit.object.name); tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; } else tip.style.display = 'none';
 });
 // touch: single tap shows the bone's name, double tap isolates it
 let lastTap = 0, lastXY = [0, 0], downXY = [0, 0];
 renderer.domElement.addEventListener('pointerdown', e => { downXY = [e.clientX, e.clientY]; });
 renderer.domElement.addEventListener('pointerup', e => {
-  if (e.pointerType === 'mouse' || Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10) return;
+  if (Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10 || drawing) return;
   const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(all.filter(m => m.visible && (!m.material.transparent || m.material.opacity > .1)), false)[0];
+  ray.setFromCamera(mouse, camera); const hit = pick();
+  if (isoOn){ if (hit){ $('tip').style.display = 'none'; toggleIso(hit.object.name); } return; }
+  if (e.pointerType === 'mouse') return;
   const now = performance.now(), dbl = now - lastTap < 350 && Math.hypot(e.clientX - lastXY[0], e.clientY - lastXY[1]) < 30;
   lastTap = dbl ? 0 : now; lastXY = [e.clientX, e.clientY];
   const tip = $('tip');
@@ -529,7 +543,7 @@ renderer.domElement.addEventListener('pointerup', e => {
 });
 renderer.domElement.addEventListener('dblclick', e => {
   const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-  ray.setFromCamera(mouse, camera); const hit = ray.intersectObjects(all.filter(m => m.visible), false)[0];
+  if (isoOn) return; ray.setFromCamera(mouse, camera); const hit = pick();
   if (hit) addIso({label:nice(hit.object.name), names:[hit.object.name]});
 });
 renderer.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
