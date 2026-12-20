@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 3D Breathing Mechanism – ribs, diaphragm, pleura and intrapleural pressure | WhyBiology</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:site_name" content="WhyBiology">
+<meta name="application-name" content="WhyBiology">
+<link rel="canonical" href="https://whybiology.in/breathing">
+<meta property="og:url" content="https://whybiology.in/breathing">
+<meta name="description" content="Free interactive 3D model of breathing: watch the diaphragm, intercostal muscles and ribs move, see alveolar and intrapleural pressure change live, forced breathing, lung volumes, the bell-jar model and what happens when the chest wall is punctured. Made for NEET students and classrooms.">
+<meta property="og:title" content="3D Breathing Board | WhyBiology">
+<meta property="og:description" content="Watch breathing happen in 3D: ribs, diaphragm, pleura and live lung pressures. Free for NEET students.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: WhyBiology "Premium Lab Notebook" — friendly, bright, readable from the last bench
+   IDEA: a notebook page where the 3D chest is an inked sticker you can turn
+   PICTURE: toon-shaded organs with ink outlines; the part being taught gets the mustard highlighter
+   COLOUR and TYPE: paper #f4efe6 + dot grid, ink #232323, crimson, forest green, mustard, blush, blue-purple; Plus Jakarta Sans
+   LAYOUT: model left (wide), lesson page right, step strip along the foot */
+:root{color-scheme:light;--paper:#f4efe6;--paper2:#fbf7f0;--ink:#232323;--mute:#6b645a;--line:#232323;--red:#c93b3b;--green:#1e6b52;--mus:#f2c94c;--blush:#f3cfc8;--blue:#4a5aa8;
+--c1:#f3ae9a;--c2:#4a6fa5;--c3:#8fd0c4;--c4:#e4572e;--c5:#d9779a;--c6:#a995d4;--c7:#2a9d8f;--c8:#e8a0b4;--l1:#9db3d8;--l2:#8fd0c4;--l3:#f0cd7d;--l4:#f3ae9a;--d1:#4a6fa5;--d2:#e4572e;--d3:#1e6b52;--d4:#7b5cc4;--d5:#8ccfff;--m1:#8fd0c4;--m2:#5fb3a5;--m3:#2a9d8f;--h1:#f3ae9a;--h2:#d9624a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background-color:#efe8dc;background-image:radial-gradient(#ddd4c5 1px,transparent 1.2px);background-size:30px 30px;color:var(--ink);font:17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 450px;grid-template-rows:minmax(0,1fr) auto;height:100vh}
+#stage{position:relative;grid-row:1;grid-column:1;background:radial-gradient(60% 65% at 50% 48%,rgba(251,247,240,.85),rgba(251,247,240,0) 75%)}
+#stage>canvas:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+body.pen #pen{pointer-events:auto;cursor:crosshair}
+#pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+#pinlbl{position:absolute;z-index:2;pointer-events:none;font-weight:800;font-size:27px;color:var(--ink);background:var(--paper2);border:2.5px solid var(--ink);border-radius:12px;padding:4px 16px;white-space:nowrap;display:none;box-shadow:2px 2px 0 var(--ink)}
+#pinlbl span{background:linear-gradient(transparent 55%,var(--mus) 55%,var(--mus) 92%,transparent 92%)}
+#tip{position:absolute;z-index:4;pointer-events:none;background:var(--ink);color:var(--paper);font-size:15px;font-weight:700;padding:5px 11px;border-radius:8px;display:none;white-space:nowrap}
+#panel{grid-row:1;grid-column:2;background:var(--paper2);border-left:2.5px solid var(--ink);padding:22px 28px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .q{width:38px;height:38px;border-radius:50%;background:#fff6e4;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--red);line-height:1}
+.brand .pill{background:var(--ink);border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px;letter-spacing:.02em}
+.brand .pill b{color:#fff6e4}.brand .pill i{font-style:normal;color:var(--mus)}
+.sec{font-size:15px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-size:14px;color:var(--ink);background:var(--blush);font-weight:700}
+h1{font-size:46px;line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 58%,var(--mus) 58%,var(--mus) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.side{font-size:19px;color:var(--red);font-weight:800;margin-top:-4px}
+.card{background:#fffdf8;border:2px solid #3b342c;border-radius:14px;padding:13px 16px;box-shadow:2px 2px 0 #3b342c}
+.card b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:3px}
+.card p{margin:0;font-size:18px;font-weight:500}
+.card.neet{background:#eaf4ef}
+.card.neet b{color:var(--green)}
+.legend{display:grid;gap:7px;font-size:17px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:10px}
+.legend b.n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;flex:none;margin:0}
+.legend i{width:16px;height:16px;border-radius:5px;flex:none;border:2px solid var(--ink)}
+#count{margin-top:auto;display:grid;gap:10px;border-top:2.5px dashed var(--ink);padding-top:14px}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px;color:var(--mute);font-weight:600}
+.bar{height:14px;background:#fff;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.bar div{height:100%;background:var(--red);width:0;transition:width .6s}
+.row.total .bar div{background:var(--mus)}
+.row em{font-style:normal;color:var(--ink);font-weight:800;text-align:right;white-space:nowrap}
+.row.total{font-size:18px;color:var(--ink)}.row.total em{font-size:26px}
+#foot{grid-row:2;grid-column:1/3;display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:2.5px solid var(--ink);background:var(--paper2)}
+#steps{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:thin;padding:4px 6px 8px 2px}
+#steps button{flex:none;font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--mute);border:2px solid #b9b0a2;border-radius:9px;padding:6px 11px;cursor:pointer;min-height:38px}
+#steps button.done{color:var(--ink);border-color:var(--ink)}
+#steps button.on{background:var(--mus);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#steps .div{flex:none;width:2px;background:var(--ink);margin:0 4px}
+.nav{font:inherit;font-size:20px;font-weight:800;background:var(--red);color:#fff;border:2.5px solid var(--ink);border-radius:12px;min-width:56px;min-height:46px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.nav:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.nav:focus-visible,#steps button:focus-visible,.tool:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#tools{position:absolute;left:16px;top:16px;z-index:5;display:flex;gap:7px;flex-wrap:wrap}
+.tool{font:inherit;font-size:14px;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:6px 11px;cursor:pointer;min-height:38px}
+.tool.on{background:var(--mus)}
+a.tool{text-decoration:none;display:inline-flex;align-items:center}
+.tool kbd{font:inherit;color:var(--mute);margin-left:5px;font-weight:600}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:6;text-align:center;color:var(--mute);font-size:20px;font-weight:600}
+#loading strong{display:block;color:var(--ink);font-size:32px;font-weight:800;margin-bottom:8px}
+#credit{position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--mute);z-index:5}
+#credit a{color:var(--blue)}
+#iso{display:none;flex-direction:column;gap:12px}
+body.iso #iso{display:flex}body.iso #body,body.iso #sec,body.iso #count{display:none}
+#qwrap{position:relative;z-index:3}
+#res{position:absolute;left:0;right:0;top:100%;box-shadow:3px 3px 0 #3b342c}
+#q{width:100%;font:inherit;font-size:20px;font-weight:600;padding:12px 14px;border:2px solid #3b342c;border-radius:12px;background:#fffdf8;color:var(--ink)}
+#q:focus{outline:3px solid var(--mus);outline-offset:1px}
+#res{list-style:none;margin:6px 0 0;padding:0;border:2px solid #3b342c;border-radius:12px;background:#fffdf8;overflow:hidden}
+#res:empty{display:none}
+#res li{padding:9px 14px;font-size:17px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#res li small{color:var(--mute);font-size:13px;white-space:nowrap;align-self:center}
+#res li.sel,#res li:hover{background:#fbefc4}
+#isoList{display:flex;flex-wrap:wrap;gap:8px}
+#isoList span{display:inline-flex;align-items:center;gap:8px;border:2px solid #3b342c;border-radius:999px;padding:4px 6px 4px 12px;font-size:16px;font-weight:700;background:#fffdf8}
+#isoList i{width:14px;height:14px;border-radius:50%;border:2px solid #3b342c;flex:none}
+#isoList button{font:inherit;font-size:16px;line-height:1;border:0;background:#efe6d6;border-radius:50%;width:26px;height:26px;cursor:pointer}
+.isoBtns{display:flex;gap:8px;flex-wrap:wrap}
+.isoBtns button{font:inherit;font-size:15px;font-weight:700;border:2px solid #3b342c;border-radius:10px;background:#fffdf8;padding:8px 12px;cursor:pointer;min-height:42px}
+.hint{font-size:14px;color:var(--mute);margin:0}
+.ilbl{position:absolute;z-index:2;pointer-events:none;font-weight:700;font-size:18px;background:#fffdf8;border:2px solid #3b342c;border-left-width:8px;border-radius:9px;padding:2px 10px;white-space:nowrap;transform:translate(14px,-50%)}
+/* phone & tablet portrait: model on top, lesson below, steps pinned to the bottom */
+@media(max-width:900px) and (orientation:portrait){
+ #app{display:block;height:auto}body{overflow:auto}
+ #stage{height:56svh;min-height:320px;position:sticky;top:0;z-index:1;background:#f3ede3;border-bottom:2.5px solid var(--ink)}
+ #panel{border-left:0;padding:16px 16px 90px;gap:12px;overflow:visible}
+ #foot{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ h1{font-size:30px}.side{font-size:17px}.card p{font-size:16px}.legend{font-size:15px}
+ .brand{display:none}
+ #tools{left:8px;right:8px;top:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ #tools::-webkit-scrollbar{display:none}
+ .tool{flex:none;font-size:13px;padding:5px 9px;min-height:36px}.tool kbd,#tFs{display:none}
+ .sys{font-size:14px}
+ #pinlbl{font-size:17px;padding:2px 10px}.ilbl{font-size:13px;padding:1px 7px;border-left-width:6px}
+ #credit{font-size:10px;bottom:4px;right:6px}
+ #q{font-size:17px;padding:10px 12px}
+ .row{grid-template-columns:118px minmax(0,1fr) auto;font-size:14px}.row.total em{font-size:20px}
+ .nav{min-width:46px}
+ #steps button{font-size:13px;padding:5px 9px}
+ #panel .mob-brand{display:flex}
+}
+/* phone landscape: side by side, slimmer panel */
+@media(max-width:950px) and (orientation:landscape){
+ #app{grid-template-columns:minmax(0,1fr) 300px;height:100svh}
+ #panel{padding:12px 14px;gap:10px}h1{font-size:24px}.side{font-size:15px}.card p{font-size:14px}.card{padding:9px 12px}
+ .brand{display:none}.tool{font-size:12px;padding:4px 8px;min-height:32px}.tool kbd,#tFs{display:none}
+ #tools{flex-wrap:nowrap;overflow-x:auto;right:8px;scrollbar-width:none}
+ #count{gap:6px;padding-top:8px}.row{grid-template-columns:96px minmax(0,1fr) auto;font-size:12px}.row.total em{font-size:16px}
+ #foot{padding:5px 8px}.nav{min-height:38px}#steps button{min-height:32px;font-size:12px}
+ #pinlbl{font-size:16px}.ilbl{font-size:12px}#q{font-size:16px;padding:8px 10px}
+}
+body.pen #pen{touch-action:none}
+@media(prefers-reduced-motion:reduce){.bar div{transition:none}}
+</style>
+<style>
+#sysbar{display:flex;gap:6px}
+.sys{font:inherit;font-size:15px;font-weight:800;border:2.5px solid var(--ink);border-radius:999px;background:#fff;padding:6px 14px;cursor:pointer;min-height:40px}
+.sys.on{background:var(--ink);color:var(--paper)}
+.sys:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:900px) and (orientation:portrait){#sysbar{position:sticky;top:0}}
+</style>
+<script data-goatcounter="https://whybiology.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#stage{background:radial-gradient(70% 70% at 50% 45%,#ffffff,#eef1f4 80%)!important}
+#modebar,#viewbar{display:flex;gap:6px;flex-wrap:wrap}
+.mode{font:inherit;font-size:15px;font-weight:800;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);padding:6px 16px;cursor:pointer;min-height:40px}
+.mode.on{background:var(--ink);color:#fff}
+.mode:focus-visible,.sb:focus-visible,.lay input:focus-visible,.tool:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card.mist{background:#fdecea}.card.mist b{color:var(--red)}
+.card.mist p+p{margin-top:6px}
+.card .x{text-decoration:line-through;text-decoration-thickness:2px;color:#7a5a55}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;border:2px solid var(--ink);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px;background:#e7e3fb}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border-bottom:1.5px solid #d8cfc0;padding:5px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--mute)}
+#mon{display:grid;gap:8px}
+#mon .ph{font-weight:800;font-size:17px}
+#mon .ph i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:2px solid var(--ink);vertical-align:-1px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.val{border:2px solid #3b342c;border-radius:10px;padding:5px 9px;background:#fff}
+.val small{display:block;font-size:12px;color:var(--mute);font-weight:700;line-height:1.2}
+.val b{font-size:21px;font-weight:800;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+.val b em{font-style:normal;font-size:13px;color:var(--mute);font-weight:700;margin-left:3px}
+#graph{width:100%;height:150px;display:block;border:2px solid #3b342c;border-radius:10px;background:#fff}
+.gkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;font-weight:700;color:var(--mute)}
+.gkey span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:3px;background:var(--c)}
+.musc{font-size:14px;font-weight:700;color:var(--mute)}
+.musc b{display:inline;color:var(--ink);font-size:14px}
+#sim{display:none;gap:12px;flex-direction:column}
+body.simmode #sim{display:flex}
+body.simmode #lesson,body.simmode #foot .nav,body.simmode #steps{display:none}
+#lesson{display:flex;flex-direction:column;gap:14px}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sb{font:inherit;font-size:15px;font-weight:800;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:9px 10px;cursor:pointer;min-height:46px;text-align:left;line-height:1.2}
+.sb small{display:block;font-weight:600;font-size:12px;color:var(--mute)}
+.sb.on{background:var(--mus);box-shadow:3px 3px 0 var(--ink)}
+.inset{border:2px solid #3b342c;border-radius:14px;background:#fff;padding:6px;display:none}
+.inset.show{display:block}
+.inset svg{width:100%;height:auto;display:block}
+.inset .cap{font-size:13px;font-weight:700;color:var(--mute);padding:2px 6px 4px}
+#simnote{font-size:14px;color:var(--mute);font-weight:600}
+#foot .simfoot{display:none;font-weight:700;color:var(--mute);font-size:15px;flex:1}
+body.simmode #foot .simfoot{display:block}
+#credit{position:absolute;left:12px;bottom:8px;z-index:4;font-size:12px;color:var(--mute)}
+#credit a{color:inherit}
+#lbls{position:absolute;inset:0;pointer-events:none;z-index:2}
+#lbls svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lb{position:absolute;transform:translateY(-50%);background:#fff;border:2px solid #2b2b2b;border-radius:9px;padding:2px 9px;font-size:15px;font-weight:800;color:#1d1d1d;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:6px}
+.lb i{width:11px;height:11px;border-radius:3px;border:1.5px solid #2b2b2b;flex:none}
+.lb.hi{background:var(--mus)}
+.lb.act{border-color:#c62828;color:#c62828}
+.lb small{font-weight:700;color:#555;font-size:13px}
+#scalenote{position:absolute;right:12px;bottom:8px;z-index:4;font-size:12px;font-weight:800;color:#1565c0;background:#fff;border:1.5px solid #1565c0;border-radius:6px;padding:1px 7px}
+@media(max-width:900px) and (orientation:portrait){#scalenote{bottom:auto;top:56px;font-size:11px}#credit{font-size:10px}.val b{font-size:17px}#graph{height:120px}.sb{font-size:14px;min-height:42px}.lb{font-size:12px;padding:1px 6px}.lb small{font-size:11px}}
+/* v4 controls */
+#tools{align-items:center}
+.seg{display:flex}.seg .tool{border-radius:0}.seg .tool:first-child{border-radius:10px 0 0 10px}.seg .tool:last-child{border-radius:0 10px 10px 0;border-left:0}
+.tool.big{min-width:92px;background:var(--ink);color:#fff}.tool.big.on{background:var(--mus);color:var(--ink)}
+#menu{position:absolute;top:calc(100% + 8px);left:0;width:270px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;z-index:9}
+#menu[hidden]{display:none}
+.mi{font:inherit;font-size:14px;font-weight:700;text-align:left;background:#fff;border:2px solid #cfc6b8;border-radius:9px;padding:7px 9px;cursor:pointer;color:var(--ink);display:flex;justify-content:space-between;gap:4px}
+.mi.on{background:var(--mus);border-color:var(--ink)}.mi kbd{font:inherit;color:var(--mute);font-weight:600}
+.mcred{grid-column:1/3;font-size:11px;color:var(--mute);line-height:1.4;margin:2px 2px 0}.mcred a{color:inherit}
+#breathe{position:absolute;right:14px;top:50%;transform:translateY(-62%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:2.5px solid var(--ink);border-radius:16px;padding:8px 7px;box-shadow:3px 3px 0 var(--ink)}
+#breathe .bt{font-size:13px;font-weight:800}
+#track{position:relative;width:44px;height:230px;border-radius:12px;background:linear-gradient(to top,#ffcdd2 0 20%,#e3f2fd 20% 60%,#c8e6c9 60%);border:2px solid var(--ink);touch-action:none;cursor:ns-resize}
+#track .z{position:absolute;left:0;right:0;text-align:center;font-size:10px;font-weight:800;line-height:1.05;color:#555;pointer-events:none}
+.z1{bottom:3%}.z2{bottom:36%}.z3{top:9%}
+#track::before,#track::after{content:"";position:absolute;left:0;right:0;border-top:1.5px dashed #888}
+#track::before{bottom:20%}#track::after{bottom:60%}
+#knob{position:absolute;left:-7px;right:-7px;height:20px;margin-bottom:-10px;bottom:20%;border-radius:10px;background:var(--mus);border:2.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);pointer-events:none}
+#breathe.man #knob{background:#ff8a65}
+#bAuto{min-height:30px;font-size:12px;padding:3px 9px}
+#breathe:not(.man) #bAuto{display:none}
+body.spiro #breathe{display:none}
+#stabHint{white-space:nowrap;position:absolute;z-index:6;transform:translate(-50%,-50%);font:inherit;font-size:15px;font-weight:800;background:#fff;color:#b71c1c;border:2.5px solid #b71c1c;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:3px 3px 0 #b71c1c;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.07)}}
+#dragHint{position:absolute;z-index:4;transform:translate(-50%,0);font-size:12px;font-weight:800;color:#6d1b1b;background:rgba(255,255,255,.85);border-radius:8px;padding:1px 7px;pointer-events:none;display:none}
+#gauges{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:4;display:flex;gap:8px;align-items:stretch;pointer-events:none}
+.g{background:rgba(255,255,255,.94);border:2.5px solid var(--ink);border-radius:14px;padding:4px 8px 5px;display:flex;flex-direction:column;align-items:center;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.g svg{width:118px;height:69px;display:block}
+.gl{font-size:12px;font-weight:800;color:var(--mute);text-align:center;line-height:1.1}
+.gl b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:1px}
+.gl b small{font-size:11px;color:var(--mute)}
+.gv{justify-content:space-between;width:190px}
+.vbar{position:relative;width:100%;height:20px;margin:6px 0 13px;border:2px solid var(--ink);border-radius:7px;background:#fff;overflow:visible}
+.vbar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#f8bbd0,#f48fa0)}
+.vbar s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed #555}
+.vbar em{position:absolute;top:19px;font-style:normal;font-size:10px;font-weight:800;color:#555;transform:translateX(-50%)}.vbar em[style*=right]{transform:none}
+.gph{width:200px;justify-content:center;align-items:flex-start;gap:3px}
+.gph b{font-size:16px;line-height:1.15}.gph span{font-size:13px;font-weight:700;color:var(--mute);line-height:1.25}
+body:not(.simmode) #mon{display:none}
+#mon .vals,#mon .ph,#mon .musc{display:none}
+#scalenote{bottom:auto!important;right:auto!important;top:64px;left:16px}
+.lb.dim{opacity:.4}
+#foot .chaps{display:flex;gap:8px;flex:1;overflow-x:auto;scrollbar-width:none;padding:3px 2px 6px;justify-content:center}
+#foot .chaps::-webkit-scrollbar{display:none}
+.chap{flex:none;font:inherit;background:#fff;border:2.5px solid #b9b0a2;border-radius:12px;padding:5px 12px;cursor:pointer;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px}
+.chap b{font-size:15px;font-weight:800}
+.chap.on{background:var(--mus);color:var(--ink);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.chap.done{color:var(--ink);border-color:var(--ink)}
+.dots{display:flex;gap:4px}.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}.dots i.on{background:var(--ink);border-color:var(--ink)}.dots i.done{background:currentColor;opacity:.55}
+#stepname{display:none}
+.stepno{font-size:13px;font-weight:800;color:var(--mute);margin-left:4px}
+.gl{max-width:150px}
+@media(max-width:900px) and (orientation:portrait){
+ .g svg{width:78px;height:46px}.gl{font-size:10px}.gl b{font-size:15px}.g{padding:2px 5px 3px;border-width:2px;border-radius:10px}
+ .gv{width:96px}.vbar{height:12px;margin:3px 0 11px}.vbar em{font-size:8px;top:11px}.gph{display:none}#gauges{gap:5px;bottom:6px}
+ #track{width:34px;height:150px}#breathe{right:6px;padding:5px 4px;border-width:2px}#breathe .bt{font-size:11px}#track .z{font-size:8px}
+ #menu{width:230px;left:auto;right:0}.hide-s{display:none}#stabHint{font-size:13px}
+ #tools{overflow:visible!important}
+ .gl b small{font-size:9px}.vbar em:nth-of-type(2){display:none}#foot .simfoot{display:none!important}#dragHint{display:none!important}.gl{max-width:96px}
+ .chap{padding:3px 8px;min-height:38px}.chap b{font-size:12px}
+}
+@media(max-height:560px) and (orientation:landscape){.g svg{width:80px;height:47px}.gl b{font-size:15px}.gph{display:none}.gv{width:110px}#track{height:130px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="loading"><div><strong>Building the 3D chest…</strong><span id="lp">0%</span></div></div>
+    <div id="lbls"><svg id="lsvg"></svg></div>
+    <canvas id="pen"></canvas>
+    <div id="tip"></div>
+    <div id="tools">
+      <a class="tool" id="tHome" href="index.html" aria-label="WhyBiology home">←</a>
+      <div class="seg" role="group" aria-label="View"><button class="tool on" id="tCutV">Cutaway</button><button class="tool" id="tRealV">Real 3D</button></div>
+      <button class="tool big" id="tPlay">Pause</button>
+      <button class="tool" id="tMenu" aria-expanded="false" aria-controls="menu">⚙<span class="hide-s"> More</span></button>
+      <div id="menu" hidden>
+        <button class="mi" id="tFocus">Focus: on<kbd>O</kbd></button>
+        <button class="mi" id="tF">Forces: on<kbd>A</kbd></button>
+        <button class="mi" id="tLbl">Labels: on<kbd>L</kbd></button>
+        <button class="mi" id="tX">Motion: ×3<kbd>X</kbd></button>
+        <button class="mi" id="tSlow">Speed: 1×<kbd>S</kbd></button>
+        <button class="mi" id="tPen">Pen<kbd>P</kbd></button>
+        <button class="mi" id="tClr">Clear pen<kbd>C</kbd></button>
+        <button class="mi" id="tRst">Re-centre<kbd>R</kbd></button>
+        <button class="mi" id="tFs">Full screen<kbd>F</kbd></button>
+        <button class="mi" id="tFront">Front ribs: off<kbd>K</kbd></button>
+        <p class="mcred">Keys: ← → steps · Space play · M simulator · V view<br>Real 3D anatomy: <a href="https://github.com/LluisV/Z-Anatomy">Z-Anatomy</a> / BodyParts3D, CC BY-SA 4.0 · cutaway and pressures: WhyBiology model</p>
+      </div>
+    </div>
+    <div id="breathe" aria-label="Breathe control">
+      <div class="bt">Breathe</div>
+      <div id="track" role="slider" tabindex="0" aria-label="Lung volume: drag up to breathe in, down to breathe out" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+        <span class="z z3">deep<br>in</span><span class="z z2">normal</span><span class="z z1">hard<br>out</span><div id="knob"></div>
+      </div>
+      <button id="bAuto" class="tool">Auto</button>
+    </div>
+    <button id="stabHint" hidden>👆 Tap<span class="hide-s"> the left chest wall</span> to stab</button>
+    <div id="dragHint">↕ drag the diaphragm</div>
+    <div id="gauges">
+      <div class="g"><svg id="gA" viewBox="0 0 120 70" aria-hidden="true"></svg><div class="gl">Alveolar<b id="gAv">0</b></div></div>
+      <div class="g"><svg id="gP" viewBox="0 0 120 70" aria-hidden="true"></svg><div class="gl" id="gPl">Pleural<b id="gPv">−4</b></div></div>
+      <div class="g gv"><div class="gl">Air in lungs<b id="gVv">2300 mL</b></div><div class="vbar"><i id="gVf"></i><s style="left:20.7%"></s><s style="left:39.7%"></s><s style="left:48.3%"></s><em style="left:20.7%">RV</em><em style="left:39.7%">FRC</em><em style="right:0">TLC</em></div></div>
+      <div class="g gph"><b id="gPh">—</b><span id="gMu"></span></div>
+    </div>
+    <div id="scalenote">Pleural space drawn thicker: not to scale</div>
+  </div>
+  <aside id="panel">
+    <a class="brand" href="index.html" aria-label="WhyBiology home"><span class="q">?</span><span class="pill"><b>WHY</b><i>BIOLOGY</i></span></a>
+    <div id="modebar" role="group" aria-label="Choose a mode"><button class="mode on" id="mLesson">Lesson</button><button class="mode" id="mSim">Simulator</button></div>
+    <div id="lesson">
+      <div class="sec" id="sec"></div>
+      <h1 id="title"><span>Breathing</span></h1>
+      <div class="side" id="side"></div>
+      <div id="body"></div>
+    </div>
+    <div id="sim">
+      <h1><span>Breathing simulator</span></h1>
+      <div class="sbs" role="group" aria-label="What happens">
+        <button class="sb" data-m="quiet">Normal breathing<small>quiet, at rest</small></button>
+        <button class="sb" data-m="forced">Forceful breathing<small>deep in, hard out</small></button>
+        <button class="sb" data-m="spiro">Lung volumes<small>spirometer test</small></button>
+        <button class="sb" data-m="stab">Stab the left chest<small>open pneumothorax</small></button>
+      </div>
+      <p id="simnote"></p>
+    </div>
+    <div class="inset" id="insSlides"><div class="cap">Why the lung can’t pull away: two wet glass slides</div><svg id="svgSlides" viewBox="0 0 400 190" role="img" aria-label="Two glass slides with water between them slide easily but cannot be pulled apart"></svg></div>
+    <div class="inset" id="insJar"><div class="cap">Bell-jar model</div><svg id="svgJar" viewBox="0 0 400 260" role="img" aria-label="Bell-jar model of breathing"></svg></div>
+    <div id="mon" class="card">
+      <div class="ph" id="phase"><i></i>—</div>
+      <div class="vals">
+        <div class="val"><small>Alveolar pressure</small><b id="vAlv">0<em>mm Hg</em></b></div>
+        <div class="val"><small id="lPip">Intrapleural pressure</small><b id="vPip">−4<em>mm Hg</em></b></div>
+        <div class="val" id="boxPipR" hidden><small>Intrapleural (right)</small><b id="vPipR">−4<em>mm Hg</em></b></div>
+        <div class="val"><small>Air in the lungs</small><b id="vVol">2300<em>mL</em></b></div>
+      </div>
+      <canvas id="graph" aria-label="Live graph of pressures and lung volume"></canvas>
+      <div class="gkey" id="gkey"></div>
+      <div class="musc" id="musc"></div>
+    </div>
+  </aside>
+  <div id="foot">
+    <button class="nav" id="prev" aria-label="Previous step">←</button>
+    <div id="steps" class="chaps"></div>
+    <div class="simfoot">Pressures are against the air outside (0 = atmospheric, 760 mm Hg). Drag the model to turn it.</div>
+    <button class="nav" id="next" aria-label="Next step">→</button>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt = x => (Math.abs(x) < .05 ? '0' : (x > 0 ? '+' : '−') + Math.abs(x).toFixed(1));
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+// =============== breathing model (mm Hg, relative to the air outside) ===============
+const RV = 1200, ERV = 1100, TV = 500, IRV = 3000, FRC = RV + ERV;
+const PTP = v => Math.max(0.6, 4 + 2 * v / TV);                      // lung recoil pressure: 4 at FRC, 6 after a quiet breath in
+const cosr = (a, b, t) => a + (b - a) * (1 - Math.cos(Math.PI * clamp(t, 0, 1))) / 2;
+const dcos = (a, b, t, T) => (b - a) * Math.PI / 2 * Math.sin(Math.PI * clamp(t, 0, 1)) / T;
+const seg = (a, b, t, T, ph) => ({v:cosr(a, b, t / T), f:dcos(a, b, t / T, T), ph});
+function quiet(t){ t %= 5; return t < 2 ? seg(0, TV, t, 2, 'in') : seg(TV, 0, t - 2, 3, 'out'); }
+function forced(t){ t %= 9; return t < 2.5 ? seg(0, IRV + TV, t, 2.5, 'fin') : t < 6 ? seg(IRV + TV, -ERV, t - 2.5, 3.5, 'fout') : seg(-ERV, 0, t - 6, 3, 'rec'); }
+function spiro(t){ t %= 33; if (t < 15) return quiet(t); if (t < 18) return seg(0, IRV + TV, t - 15, 3, 'fin'); if (t < 22) return seg(IRV + TV, -ERV, t - 18, 4, 'fout'); if (t < 25) return seg(-ERV, 0, t - 22, 3, 'rec'); return quiet(t - 25); }
+function palv(s){ return s.ph === 'in' ? -s.f / 393 : s.ph === 'out' ? -s.f / 262 : s.ph === 'fin' ? -s.f / 630 : s.ph === 'fout' ? -s.f / 115 : -s.f / 400; }
+const WORK = {in:['dia', 'eicm'], out:[], fin:['dia', 'eicm', 'acc'], fout:['iicm', 'abd'], rec:[], rest:[]};
+const PHASE = {in:['Inspiration · active', '#2e7d32'], out:['Expiration · passive (recoil)', '#1565c0'], fin:['Forceful inspiration · active', '#1b5e20'], fout:['Forceful expiration · active', '#c62828'], rec:['Back to normal · passive', '#1565c0'], rest:['Holding still (after a quiet breath out)', '#9e9e9e']};
+const MNAME = {dia:'Diaphragm', eicm:'External intercostals', iicm:'Internal intercostals', abd:'Abdominal muscles', acc:'Neck muscles'};
+let mode = 'quiet', simT = 0, playing = true, speed = 1, X = 3;
+const STAB_AT = 6; let stabAt = STAB_AT;
+// student control: p = slider position 0..1 (0–.2 hard out, .2–.6 normal breath, .6–1 deep in)
+const MAN = {on:false, p:.2, v:0, f:0};
+const P2V = p => p < .2 ? -ERV * (1 - p / .2) : p < .6 ? TV * (p - .2) / .4 : TV + IRV * (p - .6) / .4;
+const V2P = v => v < 0 ? .2 * (1 + v / ERV) : v < TV ? .2 + .4 * v / TV : .6 + .4 * (v - TV) / IRV;
+function manStep(dt){ const tgt = P2V(MAN.p), nv = MAN.v + (tgt - MAN.v) * Math.min(1, dt * 3.2), f = (nv - MAN.v) / Math.max(dt, 1e-3); MAN.f += (f - MAN.f) * Math.min(1, dt * 12); MAN.v = nv; }
+function manSample(){ const v = MAN.v, f = Math.abs(MAN.f) < 8 ? 0 : MAN.f;
+  const ph = f > 0 ? (v > TV + 60 ? 'fin' : 'in') : f < 0 ? (v < -60 ? 'fout' : 'out') : (v > TV + 60 ? 'fin' : v > 30 ? 'in' : v < -60 ? 'fout' : 'rest');
+  return {v, f, ph}; }
+function sample(t){
+  const s = MAN.on && mode !== 'spiro' ? manSample() : mode === 'forced' ? forced(t) : mode === 'spiro' ? spiro(t) : mode === 'rest' ? {v:0, f:0, ph:'rest'} : quiet(t);
+  const pa = clamp(palv(s), -25, 25); let pipL = pa - PTP(s.v), pipR = pipL, coll = 0, vol = s.v;
+  if (mode === 'stab' && t > stabAt){ const k = clamp((t - stabAt) / 2.5, 0, 1), kk = k * k * (3 - 2 * k);
+    coll = kk; pipL *= 1 - kk; vol = s.v * (1 - .5 * kk) - .45 * FRC * kk; }
+  return {...s, v:vol, chest:s.v, pa, pipL, pipR, coll};
+}
+// how far the drawing moves (× X makes quiet breathing easy to see)
+const EXP = e => e >= 0 ? X * Math.min(e, 1) * .34 + Math.max(e - 1, 0) * .26 : e * .36;
+
+// =============== 3D setup ===============
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer:coarse)').matches ? 1.5 : 2));
+renderer.setClearColor(0x000000, 0); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, .5, 3000);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d4cc, 1.2));
+const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(30, 50, 80); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, .6); fill.position.set(-40, -10, 40); scene.add(fill);
+{ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .3; }
+function resize(){ const r = stage.getBoundingClientRect(); if (!r.width || !r.height) return; renderer.setSize(r.width, r.height, false); const gh = ($('gauges')?.offsetHeight || 0) + 12; camera.aspect = r.width / (r.height + gh); camera.setViewOffset(r.width, r.height + gh, 0, gh, r.width, r.height); camera.updateProjectionMatrix(); const p = $('pen'); p.width = r.width * devicePixelRatio; p.height = r.height * devicePixelRatio; drawGraph(); }
+new ResizeObserver(resize).observe(stage);
+
+// =============== TEACHING CUTAWAY (front half of the chest removed) ===============
+// units ≈ cm; x: patient's left is +x (right of the screen), y up, z toward the viewer; cut face at z = 0
+const C = {aorta:'#d64545', svc:'#4f6fc4', pulm:'#5a7bd0', liver:'#a9574a', stomach:'#e59a8f', bone:'#f3ead7', marrow:'#e7c9a0', eicm:'#e0483e', iicm:'#8e3fb5', parietal:'#1565c0', fluid:'#22b3c8', visceral:'#7e57c2', lung:'#ef8197', lungSide:'#e5788c', dia:'#b23a3a', medi:'#d9c2cc', heart:'#c9606a', air:'#90b4e0', abdo:'#efe2d0', abdm:'#cf6d5b', skin:'#f1d3c2', acc:'#b85c4c', airgap:'#eef6ff'};
+const DEPTH = 7;
+const MAT = {};
+const WET = {parietal:1, visceral:1, fluid:1, lung:1, heart:1, dia:1};
+function mat(name, opts = {}){ return MAT[name] ??= (WET[name] ? new THREE.MeshPhysicalMaterial({color:C[name] || name, roughness:.5, metalness:0, clearcoat:name === 'lung' || name === 'heart' ? .8 : .3, clearcoatRoughness:.3, ...opts}) : new THREE.MeshStandardMaterial({color:C[name] || name, roughness:.55, metalness:0, ...opts})); }
+// a flat-fronted prism: front face at z=0, back at z=-depth. Caps use material 0, sides material 1 (a little darker)
+// a rounded "pillow" version for the lungs: bevelled front edge, smooth normals
+function resample(p, n){ const L = [0]; for (let i = 1; i <= p.length; i++) L.push(L[i - 1] + Math.hypot(p[i % p.length][0] - p[i - 1][0], p[i % p.length][1] - p[i - 1][1]));
+  const tot = L[L.length - 1], out = []; let j = 0; for (let k = 0; k < n; k++){ const d = k / n * tot; while (L[j + 1] < d) j++; const t = (d - L[j]) / (L[j + 1] - L[j] || 1), a = p[j], b = p[(j + 1) % p.length]; out.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t)]); } return out; }
+function pillow(pts, depth, r, off = -r){ const c = resample(chaikin(resample(pts, 90), 2), 130).map(p => new THREE.Vector2(p[0], p[1])); if (THREE.ShapeUtils.isClockWise(c)) c.reverse();
+  let g = new THREE.ExtrudeGeometry(new THREE.Shape(c), {depth: depth - r, bevelEnabled:true, bevelThickness:r * 1.1, bevelSize:r, bevelOffset:off, bevelSegments:4, curveSegments:1});
+  g.deleteAttribute('uv'); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-3); g.computeVertexNormals(); g.translate(0, 0, -(depth - r)); g.clearGroups(); g.addGroup(0, g.index.count, 0); return g; }
+function prismFlat(pts, holes = [], depth = DEPTH){
+  const contour = pts.map(p => new THREE.Vector2(p[0], p[1])), hs = holes.map(h => h.map(p => new THREE.Vector2(p[0], p[1])));
+  if (THREE.ShapeUtils.isClockWise(contour)) contour.reverse(); hs.forEach(h => { if (!THREE.ShapeUtils.isClockWise(h)) h.reverse(); });
+  const shape = new THREE.Shape(contour); hs.forEach(h => shape.holes.push(new THREE.Path(h)));
+  const g = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:false, curveSegments:1}); g.translate(0, 0, -depth); return g;
+}
+// ---- loft: a real half-chest. The cut face is at z = 0; every layer curves back toward the spine (x squeezed to the midline),
+// organs get a rounded front too. Built fresh every frame from the 2D outlines.
+const LK = 9, LT = Array.from({length:LK + 1}, (_, k) => Math.sin(k / LK * Math.PI / 2));
+const planarUV = (x, y) => [x / 5, y / 5];
+function loft(outer, holes = [], D = 11, o = {}){
+  const N = o.n || 90, O = ccw(resample(outer, N)), H = holes.map(h => ccw(resample(h, Math.max(16, Math.round(N * .85)))).reverse());
+  const pos = [], uv = [], idx = [], uvf = o.uv || planarUV;
+  const add = (x, y, z) => { pos.push(x, y, z); const t = uvf(x, y); uv.push(t[0], t[1]); };
+  if (!o.front){ const all = [O, ...H].flat(), base = pos.length / 3; for (const p of all) add(p[0], p[1], 0);
+    const f = THREE.ShapeUtils.triangulateShape(O.map(p => new THREE.Vector2(p[0], p[1])), H.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))));
+    for (const t of f){ const a = all[t[0]], b = all[t[1]], c = all[t[2]]; const z = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+      if (z >= 0) idx.push(base + t[0], base + t[1], base + t[2]); else idx.push(base + t[0], base + t[2], base + t[1]); } }
+  const capCount = idx.length;
+  const ring = (C, t, dir, Dd) => { const F = Math.sqrt(Math.max(0, 1 - t * t)), base = pos.length / 3;
+    for (const p of C){ if (dir > 0) add(o.c[0] + (p[0] - o.c[0]) * F, o.c[1] + (p[1] - o.c[1]) * F, Dd * t);
+      else if (o.cb) add(o.cb[0] + (p[0] - o.cb[0]) * F, o.cb[1] + (p[1] - o.cb[1]) * F, -Dd * t);
+      else add(p[0] * F, o.cy != null ? o.cy + (p[1] - o.cy) * (.45 + .55 * F) : p[1], -Dd * t); } return base; };
+  const sides = (C, dir, Dd) => { const n = C.length, bases = LT.map(t => ring(C, t, dir, Dd));
+    for (let k = 0; k < LK; k++) for (let i = 0; i < n; i++){ const a = bases[k] + i, b = bases[k] + (i + 1) % n, c = bases[k + 1] + i, d = bases[k + 1] + (i + 1) % n;
+      if (dir < 0) idx.push(a, c, b, b, c, d); else idx.push(a, b, c, b, d, c); } };
+  if (D > 0){ sides(O, -1, D); for (const h of H) sides(h, -1, D); } if (o.front) sides(O, 1, o.front);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  if (o.one || !capCount) g.addGroup(0, idx.length, 0); else { g.addGroup(0, capCount, 0); g.addGroup(capCount, idx.length - capCount, 1); }
+  return g; }
+function prism(pts, holes = [], depth = DEPTH){ return loft(pts, holes, depth * 11 / DEPTH); }
+const bbox = P => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, y] of P){ if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return [a, b, c, d]; };
+// ---- textures (drawn once): spongy lung with lobes, muscle fibres, bone, diaphragm with central tendon ----
+function canvasTex(w, h, draw, rep){ const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; if (rep){ t.wrapS = t.wrapT = THREE.RepeatWrapping; } t.anisotropy = 4; return t; }
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function lungTex(side){ return canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++){ const x = rnd() * w, y = rnd() * h, r = 2 + rnd() * 6; g.strokeStyle = `rgba(150,40,70,${.08 + rnd() * .12})`; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); }
+  for (let i = 0; i < 160; i++){ g.fillStyle = `rgba(120,40,70,${.05 + rnd() * .06})`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 6 + rnd() * 16, 0, 7); g.fill(); }
+  // fissures (u: 0 = screen-left of the lung, v: 0 = bottom). Right lung (screen left): oblique + horizontal; left lung: oblique only
+  const P = (u, v) => [u * w, (1 - v) * h], line = (pts) => { g.beginPath(); g.moveTo(...P(...pts[0])); g.quadraticCurveTo(...P(...pts[1]), ...P(...pts[2])); g.stroke(); };
+  g.lineCap = 'round'; for (const [lw, col] of [[11, 'rgba(255,255,255,.55)'], [5, 'rgba(95,20,45,.85)']]){ g.lineWidth = lw; g.strokeStyle = col;
+    if (side < 0){ line([[0, .66], [.4, .32], [.78, .02]]); line([[.22, .5], [.6, .56], [1, .6]]); } else { line([[1, .7], [.6, .34], [.2, .02]]); } } }); }
+const fibre = (ang, gap = 9, a = .2) => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.strokeStyle = `rgba(60,0,0,${a})`; g.lineWidth = 2.2;
+  g.save(); g.translate(w / 2, h / 2); g.rotate(ang); for (let x = -w; x < w; x += gap){ g.beginPath(); g.moveTo(x, -h); g.lineTo(x, h); g.stroke(); } g.restore(); }, true);
+const boneTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++){ g.fillStyle = `rgba(140,110,70,${rnd() * .12})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); } }, true);
+const diaTex = canvasTex(1024, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#b23a3a'); gr.addColorStop(.36, '#b23a3a'); gr.addColorStop(.42, '#efe2cf'); gr.addColorStop(.58, '#efe2cf'); gr.addColorStop(.64, '#b23a3a'); gr.addColorStop(1, '#b23a3a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(60,0,0,.22)'; g.lineWidth = 2; for (let x = 0; x < w; x += 9){ if (x > w * .4 && x < w * .6) continue; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 6, h); g.stroke(); } });
+const capTex = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#f3ead7'; g.fillRect(0, 0, w, h); g.fillStyle = '#d9a86c'; g.beginPath(); g.ellipse(64, 64, 40, 40, 0, 0, 7); g.fill();
+  for (let i = 0; i < 160; i++){ g.fillStyle = `rgba(150,70,30,${rnd() * .5})`; const a = rnd() * 7, r = rnd() * 38; g.fillRect(64 + Math.cos(a) * r, 64 + Math.sin(a) * r, 3, 3); } });
+const sideMats = {};
+function sideMat(name){ return sideMats[name] ??= new THREE.MeshStandardMaterial({color:new THREE.Color(C[name] || name).multiplyScalar(.78), roughness:.7}); }
+const T = new THREE.Group(); scene.add(T);
+const parts = {}; // name → mesh
+function part(name, colorName, opts){ const m = new THREE.Mesh(new THREE.BufferGeometry(), [mat(colorName, opts), sideMat(colorName)]); m.userData.color = colorName; parts[name] = m; T.add(m); return m; }
+function setGeo(m, g){ m.geometry.dispose(); m.geometry = g; }
+// ---- polygon helpers ----
+const lerp = (a, b, t) => a + (b - a) * t;
+function table(tb, y){ if (y >= tb[0][0]) return tb[0][1]; for (let i = 1; i < tb.length; i++) if (y >= tb[i][0]){ const [y0, a] = tb[i - 1], [y1, b] = tb[i]; return lerp(a, b, (y - y0) / (y1 - y0)); } return tb[tb.length - 1][1]; }
+function offsetRaw(poly, d){ const n = poly.length, out = [];
+  for (let i = 0; i < n; i++){ const a = poly[(i - 1 + n) % n], b = poly[(i + 1) % n]; let tx = b[0] - a[0], ty = b[1] - a[1]; const L = Math.hypot(tx, ty) || 1; out.push([poly[i][0] - ty / L * d, poly[i][1] + tx / L * d]); }
+  return out; }
+function segDist(p, a, b){ const dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+// move a closed counter-clockwise polygon inward by d; points that fold back past a sharp corner are dropped
+function offset(poly, d){ const raw = offsetRaw(poly, d), keep = [];
+  for (const q of raw){ let m = 1e9; for (let i = 0; i < poly.length; i += 1){ const e = segDist(q, poly[i], poly[(i + 1) % poly.length]); if (e < m) m = e; if (m < d * .8) break; } if (m >= d * .8) keep.push(q); }
+  return keep.length > 8 ? chaikin(keep, 1) : raw; }
+const ccw = poly => { let s = 0; for (let i = 0; i < poly.length; i++){ const a = poly[i], b = poly[(i + 1) % poly.length]; s += (b[0] - a[0]) * (b[1] + a[1]); } return s < 0 ? poly : poly.slice().reverse(); };
+const toward = (poly, c, k) => poly.map(p => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k]);
+// ---- shape of the chest at a given moment ----
+// half-width of the outside of the chest wall at height y (rest)
+const OUTW = [[17, 4.6], [16, 6.6], [14.5, 9.2], [12, 11.4], [8, 12.9], [3, 13.5], [-2, 13.6], [-6, 13.2], [-9, 12.6], [-11.5, 12]];
+const WALL = 2.4, RIB_Y = [13.6, 11.2, 8.8, 6.4, 4.0, 1.6, -0.8, -3.2, -5.6, -8.0, -10.2];
+let G = {}; // current geometry numbers
+function chestState(s){
+  const E = EXP(s.chest / TV), spring = 1.6 * s.coll;              // E: how much the chest has expanded; spring: left wall jumps out after the stab
+  const lat = y => 1 + .055 * E * lerp(.35, 1.1, clamp((14 - y) / 24, 0, 1)); // lower ribs swing out more (bucket handle)
+  const lift = y => .55 * E * lerp(1, .55, clamp((14 - y) / 24, 0, 1));       // ribs and sternum rise
+  const yb = -10.6 + .35 * E;                                       // where the diaphragm joins the wall
+  const top = -2.2 - 2.3 * E;                                       // top of each diaphragm dome
+  const abdIn = s.ph === 'fout' ? 1.3 * Math.sin(Math.PI * clamp(-s.f / 1800, 0, 1)) : 0;
+  return {E, spring, lat, lift, yb, top, abdIn};
+}
+function outerX(st, y, side){ const base = table(OUTW, y) * st.lat(y); return side * (base + (side > 0 ? st.spring * clamp((14 - y) / 10, 0, 1) * clamp((y + 12) / 8, 0, 1) : 0)); }
+// lowest point of the side wall (the costophrenic angle), where the diaphragm is attached
+function wallFoot(st, side){ const y0 = -10.6; return [outerX(st, y0, side) - side * WALL, y0 + st.lift(y0)]; }
+// top surface of the diaphragm: rises steeply from the wall, peaks under each lung, dips a little to the central tendon in the middle
+function domeY(st, x, side){ const [xw, yw] = wallFoot(st, side); const t = clamp((x - xw) / (0 - xw), 0, 1); const top = st.top + (side > 0 ? -.4 : 0);
+  if (t < .5) return yw + (top - yw) * Math.sin(t / .5 * Math.PI / 2) ** .85;
+  return top - 1.2 * ((t - .5) / .5) ** 2; }
+const MED = 2.4; // half-width of the mediastinum above the heart
+function medX(y, side){ const heart = side > 0 ? 3.4 : 1.4; const b = Math.exp(-(((y + .5) / 4.4) ** 2)); const narrow = clamp((y - 9) / 6, 0, 1); return side * ((MED - .9 * narrow) + heart * b); }
+function chaikin(p, n = 2){ for (let k = 0; k < n; k++){ const q = []; for (let i = 0; i < p.length; i++){ const a = p[i], b = p[(i + 1) % p.length]; q.push([.75 * a[0] + .25 * b[0], .75 * a[1] + .25 * b[1]], [.25 * a[0] + .75 * b[0], .25 * a[1] + .75 * b[1]]); } p = q; } return p; }
+// the outline of one pleural layer, d cm in from the chest wall, diaphragm and mediastinum (counter-clockwise).
+// Built from the three walls themselves, so sharp corners (costophrenic angle) never fold over.
+function cavity(st, side, d = 0){
+  const wallX = y0 => outerX(st, y0, side) - side * (WALL + d), dome = x => domeY(st, x, side) + d, medD = y => medX(y, side) + side * d;
+  const pts = []; let foot = null;
+  for (let i = 0; i <= 60; i++){ const y0 = lerp(14.6 - d * .5, -10.6, i / 60), y = y0 + st.lift(y0), x = wallX(y0); if (y <= dome(x)){ foot = [x, dome(x)]; break; } pts.push([x, y]); }
+  pts.push(foot || pts[pts.length - 1]);
+  const x0 = pts[pts.length - 1][0];
+  for (let k = 1; k <= 80; k++){ const x = lerp(x0, 0, k / 80), y = dome(x), xm = medD(y); if (side * x <= side * xm){ pts.push([xm, y]); break; } pts.push([x, y]); }
+  const ym = pts[pts.length - 1][1], yTop = 14.2 + st.lift(14) - d * .7;
+  for (let k = 1; k <= 16; k++){ const y = lerp(ym, yTop, k / 16); pts.push([medD(y), y]); }
+  const a = pts[pts.length - 1], b = pts[0];
+  for (let i = 1; i < 10; i++){ const t = i / 10; pts.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t) + Math.sin(Math.PI * t) * Math.max(.6, 2.2 - d)]); }
+  return ccw(chaikin(pts, 1));
+}
+// ---- build all parts once, then update their geometry every frame ----
+const P_THK = .32, GAP = .55, V_THK = .3;
+for (const s of ['R', 'L']){
+  part('parietal' + s, 'parietal'); part('fluid' + s, 'fluid'); part('visceral' + s, 'visceral'); part('lung' + s, 'lung', {roughness:.5, clearcoat:.55, clearcoatRoughness:.3});
+  part('abdm' + s, 'abdm'); part('acc' + s, 'acc');
+  for (let i = 0; i < RIB_Y.length - 1; i++){ part(`eicm${s}${i}`, 'eicm'); part(`iicm${s}${i}`, 'iicm'); }
+}
+part('dia', 'dia'); part('medi', 'medi'); part('heart', 'heart'); part('abdo', 'abdo');
+// ribs: curved bones that run from the cut face back to the spine; the cut end shows bone and marrow
+const RD = 11;
+const ribs = [], capGeo = new THREE.CircleGeometry(.74, 24), capMat = new THREE.MeshStandardMaterial({map:capTex, roughness:.7});
+for (const side of [-1, 1]) RIB_Y.forEach((y, i) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), [mat('bone')]); m.userData = {side, i, color:'bone'}; T.add(m); ribs.push(m); parts['rib' + (side > 0 ? 'L' : 'R') + i] = m;
+  const cp = new THREE.Mesh(capGeo, capMat); cp.scale.set(1, .85, 1); T.add(cp); m.userData.cap = cp; });
+// spine at the back (static)
+{ const gs = []; for (let y = -13; y <= 17; y += 2.5){ const b = new THREE.CylinderGeometry(1.9, 1.9, 1.9, 20); b.translate(0, y, -RD + 2.2); gs.push(b); const sp = new THREE.BoxGeometry(.8, 1.6, 3.4); sp.rotateX(-.35); sp.translate(0, y - .5, -RD - .6); gs.push(sp);
+    for (const sd of [-1, 1]){ const tp = new THREE.BoxGeometry(2.6, 1, 1.2); tp.translate(sd * 2.4, y + .3, -RD + .9); gs.push(tp); } }
+  const g = mergeGeometries(gs); g.clearGroups(); g.addGroup(0, g.index.count, 0);
+  const sp = new THREE.Mesh(g, [mat('bone')]); sp.userData.color = 'bone'; parts.spine = sp; T.add(sp);
+  const dg = []; for (let y = -11.75; y <= 16; y += 2.5){ const d = new THREE.CylinderGeometry(1.75, 1.75, .55, 20); d.translate(0, y, -RD + 2.2); dg.push(d); }
+  T.add(new THREE.Mesh(mergeGeometries(dg), new THREE.MeshStandardMaterial({color:'#b9d9e6', roughness:.6}))); }
+// front of the chest (removed by the cut): drawn faint so the cut stays visible
+const ghostBone = new THREE.MeshStandardMaterial({color:'#efe3c8', transparent:true, opacity:.13, depthWrite:false, roughness:.6});
+const ghostCart = new THREE.MeshStandardMaterial({color:'#8fcbe0', transparent:true, opacity:.2, depthWrite:false, roughness:.5});
+const front = new THREE.Group(); front.renderOrder = 8; T.add(front); let frontOn = true, frontStep = false;
+const frontRibs = RIB_Y.slice(0, 10).map(() => { const b = new THREE.Mesh(new THREE.BufferGeometry(), ghostBone), c = new THREE.Mesh(new THREE.BufferGeometry(), ghostCart); b.renderOrder = c.renderOrder = 8; front.add(b, c); return [b, c]; });
+const sternum = new THREE.Mesh(new THREE.BoxGeometry(3.2, 14.5, 1.2), ghostBone); sternum.renderOrder = 8; front.add(sternum);
+// great vessels, liver and stomach
+for (const n of ['aorta', 'svc', 'pulm']) part(n, n);
+part('liver', 'liver'); part('stomach', 'stomach');
+// airway: trachea and bronchi sitting on the cut face
+const airMat = new THREE.MeshStandardMaterial({color:C.air, roughness:.4});
+const airX = new THREE.MeshBasicMaterial({color:'#7fa6e0', transparent:true, opacity:.62, depthTest:false});
+
+const airPaths = { trachea:[[0, 26], [0, 18], [0, 11.5]], R:[[0, 11.5], [-2.6, 9.6], [-5.2, 8]], L:[[0, 11.5], [2.8, 9.8], [5.6, 8.2]] };
+const airway = new THREE.Group(); T.add(airway);
+for (const [k, p] of Object.entries(airPaths)){ const c = new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, .4))); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 30, k === 'trachea' ? 1.05 : .8, 14), k === 'trachea' ? airMat : airX); if (k !== 'trachea') m.renderOrder = 24; airway.add(m); }
+// bronchial tree inside each lung: drawn see-through on top, like an X-ray, and stretched with the lung
+const branches = {R:new THREE.Group(), L:new THREE.Group()}; T.add(branches.R, branches.L); branches.R.renderOrder = branches.L.renderOrder = 24;
+const HIL = {R:[-5.4, 8.1], L:[5.4, 8.1]};
+function twig(g, a, ang, len, r, d){ const b = [a[0] + Math.cos(ang) * len, a[1] + Math.sin(ang) * len]; const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(a[0], a[1], 2), new THREE.Vector3(b[0], b[1], 2)), 2, r, 6), airX); m.renderOrder = 24; g.add(m);
+  if (d > 0){ twig(g, b, ang + .42, len * .7, r * .72, d - 1); twig(g, b, ang - .42, len * .7, r * .72, d - 1); } }
+for (const side of [-1, 1]){ const S = side > 0 ? 'L' : 'R', h = HIL[S];
+  for (const [dx, dy] of side < 0 ? [[1.2, 5.2], [3.6, .6], [2.4, -7.8]] : [[1.4, 5.2], [3, -2.4], [2, -7.8]]) twig(branches[S], h, Math.atan2(dy, side * dx), Math.hypot(dx, dy) * .48, .36, 2); }
+// wound
+const wound = new THREE.Mesh(new THREE.BoxGeometry(3.4, .55, 3), new THREE.MeshBasicMaterial({color:0x3a0d0d})); wound.position.z = -DEPTH / 2; wound.visible = false; T.add(wound);
+
+// ---- force arrows (drawn on the cut face) ----
+const arrows = new THREE.Group(); T.add(arrows);
+function arrowMesh(color){ const sh = new THREE.Shape([new THREE.Vector2(0, -.32), new THREE.Vector2(1, -.32), new THREE.Vector2(1, -.75), new THREE.Vector2(1.8, 0), new THREE.Vector2(1, .75), new THREE.Vector2(1, .32), new THREE.Vector2(0, .32)]);
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshBasicMaterial({color, depthTest:false, transparent:true})); m.renderOrder = 30; arrows.add(m); return m; }
+function setArrow(m, x, y, ang, len, op = 1){ m.position.set(x, y, .9); m.rotation.z = ang; m.scale.set(Math.max(.01, len) / 1.8, Math.min(1.2, .55 + len * .15), 1); m.material.opacity = op; m.visible = len > .05 && op > .02; }
+const AR = {recoil:[], wall:[], dia:[], air:null, rib:[]};
+for (let i = 0; i < 2; i++){ AR.recoil.push(arrowMesh(0xd32f2f)); AR.wall.push(arrowMesh(0x2e7d32)); AR.dia.push(arrowMesh(0x6d1b1b)); }
+AR.air = arrowMesh(0x1565c0);
+
+// ---- air particles ----
+const NP = 110, airGeo = new THREE.BufferGeometry(), airPos = new Float32Array(NP * 3), seeds = Array.from({length:NP}, (_, i) => (i * .6180339) % 1);
+airGeo.setAttribute('position', new THREE.BufferAttribute(airPos, 3));
+const airPts = new THREE.Points(airGeo, new THREE.PointsMaterial({color:0x1e63d6, size:.55, transparent:true, opacity:.9, depthTest:false})); airPts.renderOrder = 31; T.add(airPts);
+
+let L = {}; // live anchor points for labels
+let hiSet = new Set(), showForces = true, stepForces = true, fSet = new Set();
+function focusSet(){ const f = new Set(hiSet); const has = k => f.has(k);
+  if (has('fluid') || has('parietal') || has('visceral')) ['parietal', 'fluid', 'visceral', 'lung'].forEach(k => f.add(k));
+  if (has('rib') || has('eicm') || has('iicm')) ['rib', 'eicm', 'iicm', 'spine'].forEach(k => f.add(k));
+  if (['dia', 'eicm', 'iicm', 'abdm', 'acc'].some(has)) f.add('lung'); if (has('lung')) ['visceral', 'trachea'].forEach(k => f.add(k)); if (has('abdm') || has('abdo')) ['abdo', 'liver', 'stomach'].forEach(k => f.add(k)); if (has('heart')) ['aorta', 'svc', 'pulm'].forEach(k => f.add(k)); return f; }
+const SM = {}; const sm = (k, v, a = .12) => (SM[k] = SM[k] == null ? v : SM[k] + (v - SM[k]) * a);
+// x where a polygon edge crosses height y, on the outer (lateral) side: smooth, no jumping between points
+function xAt(poly, y, side){ let best = null; for (let i = 0; i < poly.length; i++){ const a = poly[i], b = poly[(i + 1) % poly.length]; if ((a[1] - y) * (b[1] - y) > 0 || a[1] === b[1]) continue;
+  const x = a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]); if (best == null || side * x > side * best) best = x; } return best ?? 0; }
+function updateCutaway(s, now){
+  const st = chestState(s); G = st;
+  const pulse = .5 + .5 * Math.sin(now / 260);
+  // chest wall: ribs + intercostal muscles, both sides
+  for (const side of [-1, 1]){ const S = side > 0 ? 'L' : 'R';
+    const ribP = RIB_Y.map(y0 => { const y = y0 + st.lift(y0); const xo = outerX(st, y0, side); return [xo - side * WALL / 2, y, xo]; });
+    ribs.filter(r => r.userData.side === side).forEach(r => { const i = r.userData.i, [x, y] = ribP[i];
+      const tEnd = Math.sqrt(Math.max(0, 1 - (2.6 / Math.abs(x)) ** 2)), pts = [];
+      for (let k = 0; k <= 14; k++){ const t = tEnd * Math.sin(k / 14 * Math.PI / 2), F = Math.sqrt(1 - t * t); pts.push(new THREE.Vector3(x * F, y, -RD * t)); }
+      pts.push(new THREE.Vector3(side * 2.2, y + .3, -RD * tEnd - .6));
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 26, .74, 9); g.addGroup(0, g.index.count, 0); setGeo(r, g);
+      r.userData.cap.position.set(x, y, .02);
+      // the removed front half: rib → costal cartilage → sternum (faint)
+      if (i < 10){ const [fb, fc] = frontRibs[i]; front.visible = frontOn && (frontStep || simMode === 'x');
+        if (front.visible){ const zS = 8.6 + .5 * st.E, yS = i < 7 ? 14.0 - i * 2.05 + st.lift(14 - i * 2) * 1.2 : 14.0 - 6 * 2.05 - (i - 6) * 1.5 + st.lift(2);
+          const end = i < 7 ? [side * 1.6, yS, zS] : [side * (2.4 + (i - 6) * 1.9), yS, zS - (i - 6) * 1.3];
+          const cv = new THREE.CatmullRomCurve3([new THREE.Vector3(x, y, 0), new THREE.Vector3(x * .93, y - .5, 3.4), new THREE.Vector3(x * .62, lerp(y, end[1], .55) - .4, 6.6), new THREE.Vector3(...end)]);
+          const cut = i < 7 ? .64 : .55, pb = [], pc = []; for (let k = 0; k <= 12; k++){ pb.push(cv.getPoint(cut * k / 12)); pc.push(cv.getPoint(cut + (1 - cut) * k / 12)); }
+          fb.geometry.dispose(); fb.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pb), 16, .7, 8); fc.geometry.dispose(); fc.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pc), 10, .62, 8); } } });
+    if (side > 0 && front.visible){ sternum.position.set(0, 7.6 + st.lift(8) * 1.2, 8.9 + .5 * st.E); }
+    for (let i = 0; i < RIB_Y.length - 1; i++){ // muscle between rib i and i+1: outer half = external, inner half = internal
+      const a = ribP[i], b = ribP[i + 1], ya = a[1] - .62, yb = b[1] + .62;
+      const xo = y => { const y0 = y - st.lift(y); return outerX(st, y0, side); };
+      const band = (f0, f1) => { const pts = []; for (let k = 0; k <= 4; k++){ const y = lerp(ya, yb, k / 4); pts.push([xo(y) - side * WALL * f0, y]); } for (let k = 4; k >= 0; k--){ const y = lerp(ya, yb, k / 4); pts.push([xo(y) - side * WALL * f1, y]); } return pts; };
+      setGeo(parts[`eicm${S}${i}`], prism(band(0, .5))); setGeo(parts[`iicm${S}${i}`], prism(band(.5, 1))); }
+    L['rib' + S] = [ribP[3][0], ribP[3][1]]; L['eicm' + S] = [lerp(ribP[4][2], ribP[4][0], .5), (ribP[4][1] + ribP[5][1]) / 2]; L['iicm' + S] = [lerp(ribP[6][0], ribP[6][0] - side * WALL * .5, .6), (ribP[6][1] + ribP[7][1]) / 2];
+    // pleura, fluid, lung
+    const cav = cavity(st, side), pIn = cavity(st, side, P_THK);
+    const hil = [side * 5.2, 7.5];
+    let lungO = cavity(st, side, P_THK + GAP), lungI = cavity(st, side, P_THK + GAP + V_THK);
+    const collapse = side > 0 ? s.coll : 0;
+    const LR = .95; let lungC = cavity(st, side, P_THK + GAP + V_THK + LR);
+    if (collapse){ const k = 1 - .58 * collapse; lungO = toward(lungO, hil, k); lungI = toward(lungI, hil, k); lungC = toward(lungC, hil, k); }
+    setGeo(parts['parietal' + S], prism(cav, [pIn]));
+    setGeo(parts['fluid' + S], prism(pIn, [lungO], DEPTH - .3));
+    setGeo(parts['visceral' + S], prism(lungO, [lungI]));
+    { const bb = bbox(lungI), uvL = (x, y) => [(x - bb[0]) / (bb[2] - bb[0]), (y - bb[1]) / (bb[3] - bb[1])], cen = [(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2];
+      const gF = loft(lungI, [], 0, {front:3.6 * (1 - .45 * collapse), c:cen, uv:uvL, one:true, n:110}), gB = loft(lungI, [], 10.2, {cy:cen[1], uv:uvL, one:true, n:110});
+      const g = mergeGeometries([gF, gB]); g.clearGroups(); g.addGroup(0, g.index.count, 0); gF.dispose(); gB.dispose(); setGeo(parts['lung' + S], g);
+      const B = branches[S], b0 = B.userData.bb0 ??= bb, sx = (bb[2] - bb[0]) / (b0[2] - b0[0]), sy = (bb[3] - bb[1]) / (b0[3] - b0[1]), h = HIL[S];
+      const hx = collapse ? lerp(h[0], hil[0], 1) : h[0]; B.scale.set(sx, sy, 1); B.position.set(hx * (1 - sx), h[1] * (1 - sy), 0); }
+    parts['fluid' + S].material[0].color.set(collapse > .05 ? '#dcecff' : C.fluid).lerp(new THREE.Color(C.fluid), 1 - collapse);
+    // label anchors: lateral side, half-way down
+    // label anchors on the outer (lateral) side of each layer, at a few heights
+    L['parietal' + S] = [(xAt(cav, 4.6, side) + xAt(pIn, 4.6, side)) / 2, 4.6];
+    L['fluid' + S] = [(xAt(pIn, 2.2, side) + xAt(lungO, 2.2, side)) / 2, 2.2];
+    L['visceral' + S] = [(xAt(lungO, -.2, side) + xAt(lungI, -.2, side)) / 2, -.2];
+    const lc = lungI.reduce((a, p) => [a[0] + p[0] / lungI.length, a[1] + p[1] / lungI.length], [0, 0]); L['lung' + S] = [sm('lcx' + S, lc[0] + side * 1.5, .2), sm('lcy' + S, lc[1] + 1.5, .2), 3];
+    L['pip' + S] = L['fluid' + S]; L['alv' + S] = [lc[0], lc[1] - 2.5];
+    // abdominal wall and neck muscles
+    const ab = []; const yTop = st.yb + st.lift(st.yb) - .2; for (let k = 0; k <= 8; k++){ const y = lerp(yTop, -16.5, k / 8); ab.push([side * (lerp(12.0, 10.8, k / 8) * (1 + .02 * st.E) - st.abdIn * Math.sin(Math.PI * k / 8)), y]); }
+    for (let k = 8; k >= 0; k--){ const y = lerp(yTop, -16.5, k / 8); ab.push([side * (lerp(12.0, 10.8, k / 8) * (1 + .02 * st.E) - 1.8 - st.abdIn * Math.sin(Math.PI * k / 8)), y]); }
+    setGeo(parts['abdm' + S], prism(ab)); L['abdm' + S] = [ab[4][0] - side * .9, ab[4][1]];
+    const nk = [[side * 2.2, 27], [side * 3.4, 27], [side * (8.5 + .4 * st.E), 16.6 + st.lift(16)], [side * (6.8 + .4 * st.E), 16.6 + st.lift(16)]];
+    setGeo(parts['acc' + S], prism(nk, [], 3)); L['acc' + S] = [side * 4.6, 22];
+    // force arrows (only one pair per side, at a fixed height, so they never jump):
+    // red = the lung pulling inward (recoil), green = the chest wall pulling outward
+    const on = showForces && (stepForces || simMode) ? 1 : 0, onM = showForces ? 1 : 0, Ptp = PTP(s.chest), yy = 7.6;
+    const xLung = xAt(lungI, yy, side), xWall = xAt(cav, yy, side), lenR = sm('lr' + S, on * (side > 0 ? 1 - collapse : 1) * (1.2 + Ptp * .12), .08);
+    setArrow(AR.recoil[side > 0 ? 0 : 1], xLung - side * .4, yy, side > 0 ? Math.PI : 0, lenR, 1);
+    setArrow(AR.wall[side > 0 ? 0 : 1], xWall + side * .15, yy, side > 0 ? 0 : Math.PI, sm('lw' + S, on * (1.8 + (side > 0 ? collapse * .6 : 0)), .08), 1);
+    // diaphragm arrow: smoothed, points down while it contracts and up while it relaxes
+    const want = onM * clamp(-s.f / (s.ph === 'fin' || s.ph === 'fout' ? 1200 : 260), -1.3, 1.3), dv = sm('dia' + S, want, .06);
+    setArrow(AR.dia[side > 0 ? 1 : 0], side * 6, st.top - 3, dv >= 0 ? -Math.PI / 2 : Math.PI / 2, Math.abs(dv) * 2.2, clamp(Math.abs(dv) * 3, 0, 1));
+  }
+  // diaphragm: one sheet from wall to wall, two domes, under the heart in the middle
+  { const top = [], bot = []; const [xl, yl] = wallFoot(st, -1), [xr, yr] = wallFoot(st, 1), yb = Math.min(yl, yr);
+    for (let k = 0; k <= 48; k++){ const x = lerp(xl, xr, k / 48), y = domeY(st, x, x > 0 ? 1 : -1); top.push([x, y]); bot.push([x, y - 1.1]); }
+    setGeo(parts.dia, loft([[xl - WALL * .5, yl - .6], ...top, [xr + WALL * .5, yr - .6], ...bot.reverse()], [], 11, {uv:(x, y) => [(x + 14) / 28, y / 3], n:120}));
+    L.dia = [ -6.2, st.top - .5]; L.diaL = [6.2, st.top - .9];
+    // abdominal organs fill the space below
+    const ab = [...bot.slice().reverse().map(p => [p[0], p[1] - .05]), [xr - 1.2 - st.abdIn, -16.5], [xl + 1.2 + st.abdIn, -16.5]];
+    setGeo(parts.abdo, prism(ab, [], DEPTH - 1.5));
+    const und = x => domeY(st, x, x > 0 ? 1 : -1) - 1.25;
+    const lv = []; for (let k = 0; k <= 24; k++){ const x = lerp(xl + 1.4, 4.2, k / 24); lv.push([x, und(x)]); } lv.push([3.6, und(4.2) - 2.6], [-2, -11.2], [xl + 3, -13], [xl + 1.6, -10]);
+    const lc2 = [-5, -8]; setGeo(parts.liver, loft(chaikin(lv, 2), [], 4, {front:2.4, c:lc2, cb:lc2, one:true, n:80}));
+    const sto = []; for (let k = 0; k <= 16; k++){ const x = lerp(4.8, xr - 1.6, k / 16); sto.push([x, und(x)]); } sto.push([xr - 1.4, und(xr - 1.6) - 3.6], [xr - 3.6, -12.2], [6.2, -12.6], [4.6, -9.6]);
+    setGeo(parts.stomach, loft(chaikin(sto, 2), [], 3.5, {front:2.2, c:[7.4, -8], cb:[7.4, -8], one:true, n:70}));
+    L.abdo = [-5, -9, 2]; L.liver = L.abdo; L.stomach = [7.4, -8.5, 2]; }
+  // mediastinum + heart (sit on the diaphragm)
+  { const pts = []; const yTop = 15.4, yBot = st.top - .6; for (let k = 0; k <= 20; k++){ const y = lerp(yTop, yBot, k / 20); pts.push([medX(y, 1) - .2, y]); } for (let k = 20; k >= 0; k--){ const y = lerp(yTop, yBot, k / 20); pts.push([medX(y, -1) + .2, y]); }
+    setGeo(parts.medi, prism(pts, [], DEPTH - .4));
+    const hc = [1.1, yBot + 3.7], hp = []; for (let k = 0; k < 48; k++){ const a = k / 48 * Math.PI * 2; let rx = 3.1 * (Math.cos(a) > 0 ? 1.05 : .82), ry = 2.9;
+      const apex = 1.5 * Math.exp(-((Math.atan2(Math.sin(a - (-.75)), Math.cos(a - (-.75)))) ** 2) / .16); hp.push([hc[0] + (rx + apex) * Math.cos(a), hc[1] + (ry + apex * .8) * Math.sin(a)]); }
+    setGeo(parts.heart, loft(hp, [], 3.2, {front:2.8, c:hc, cb:hc, one:true, n:70})); parts.heart.position.z = .1; L.heart = [2.4, yBot + 4.2, 2.4]; L.trachea = [0, 21];
+    const top = hc[1] + 2.6, tube = (pts, r) => { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), 40, r, 10); g.addGroup(0, g.index.count, 0); return g; };
+    setGeo(parts.aorta, tube([[.8, top - 1, 1.2], [.9, top + 1.5, 1.2], [1.2, 15.2, -.6], [2.3, 15.8, -4.4], [2.6, 13, -7.2], [2.7, 6, -7.6], [2.7, -11, -7.6]], .95));
+    setGeo(parts.svc, tube([[-1.6, top - .8, .9], [-2.1, top + 2, .6], [-2.4, 17, .2]], .82));
+    setGeo(parts.pulm, tube([[.1, top - 1.4, 1.9], [.5, top + .5, 1.6], [2.6, 8.6, .4], [4.6, 7.8, -.3]], .7)); }
+  // wound: between the 4th and 5th ribs on the left
+  wound.visible = mode === 'stab' && simT > stabAt - .3; if (wound.visible){ const y = (RIB_Y[4] + RIB_Y[5]) / 2, y2 = y + st.lift(y); wound.position.set(outerX(st, y, 1) - WALL / 2, y2, -1.2); wound.rotation.z = .32; L.wound = [outerX(st, y, 1), y2]; }
+  // muscle colours: contracting muscles glow, the taught part pulses
+  const work = new Set(WORK[s.ph] || []), k = clamp(Math.abs(s.f) / (s.ph === 'fin' || s.ph === 'fout' ? 1500 : 300), 0, 1);
+  for (const [name, m] of Object.entries(parts)){
+    const grp = name.replace(/[RL]\d*$/, '').replace(/\d+$/, ''), active = work.has(grp === 'dia' ? 'dia' : grp) ? .3 + .7 * k : 0;
+    const mats = Array.isArray(m.material) ? m.material : [m.material];
+    const dimT = focusOn && fSet.size && !simMode && !fSet.has(grp) ? 1 : 0; m.userData.dim = (m.userData.dim || 0) + (dimT - (m.userData.dim || 0)) * .12;
+    if (m.userData.base0){ const b = grp === 'fluid' ? mats[0].color : m.userData.base0; mats[0].color.copy(b).lerp(GREY, .68 * m.userData.dim); if (mats[1]) mats[1].color.copy(m.userData.base1).lerp(GREY2, .68 * m.userData.dim); }
+    mats[0].emissive.set(active ? '#ff1a1a' : hiSet.has(grp) ? '#ffd54f' : '#000000'); mats[0].emissiveIntensity = active ? .25 + .35 * active : hiSet.has(grp) ? (focusOn ? .04 + .06 * pulse : .15 + .2 * pulse) : 0;
+    m.userData.active = active > 0;
+  }
+  // air arrow at the top of the trachea
+  fadeAir();
+  const fl = sm('air', (showForces ? 1 : 0) * clamp(-s.f / 300, -1.4, 1.4), .06); setArrow(AR.air, 0, fl > 0 ? 25.5 : 19.5, fl >= 0 ? -Math.PI / 2 : Math.PI / 2, Math.abs(fl) * 2.2, clamp(Math.abs(fl) * 3, 0, 1));
+}
+// materials are shared per colour, so the glow above must not leak: give every part its own front material
+const GREY = new THREE.Color('#e4e1dc'), GREY2 = new THREE.Color('#cfcbc4'); let focusOn = true;
+function ownMaterials(){ for (const m of Object.values(parts)){ const mats = Array.isArray(m.material) ? m.material : [m.material]; mats[0] = mats[0].clone(); if (mats[1]) mats[1] = mats[1].clone();
+  m.userData.base0 = mats[0].color.clone(); if (mats[1]) m.userData.base1 = mats[1].color.clone(); m.material = mats.length > 1 ? mats : mats[0]; } }
+function fadeAir(){ const d = focusOn && fSet.size && !simMode && !fSet.has('trachea') ? 1 : 0; airMat.userData.dim = (airMat.userData.dim || 0) + (d - (airMat.userData.dim || 0)) * .12; airMat.color.set(C.air).lerp(GREY, .8 * airMat.userData.dim); }
+
+function moveAir(s, dt){
+  const inflow = -s.f;
+  for (let i = 0; i < NP; i++){
+    let u = seeds[i];
+    if (i < 80){ u = (u + inflow * dt / 2400 + 1) % 1; seeds[i] = u;
+      const side = i % 2 ? 1 : -1, path = [...airPaths.trachea, ...airPaths[side > 0 ? 'L' : 'R'].slice(1)];
+      const fx = u * (path.length - 1), k = Math.min(path.length - 2, Math.floor(fx)), t = fx - k; let x = lerp(path[k][0], path[k + 1][0], t), y = lerp(path[k][1], path[k + 1][1], t);
+      x += Math.sin(i * 7.3) * .5; y += Math.cos(i * 3.1) * .3;
+      const off = Math.abs(s.f) < 12 || (side > 0 && s.coll > .9 && u > .6) || layerHidden;
+      airPos.set(off ? [0, -999, 0] : [x, y, 1.3], i * 3);
+    } else { const on = mode === 'stab' && simT > stabAt && wound.visible; const rush = on ? (simT - stabAt < 3 ? 1 : Math.max(0, inflow) / 300 * .7) : 0;
+      u = (u + rush * dt * .8) % 1; seeds[i] = u; const y = wound.position.y + Math.sin(i * 5.3) * .6, x0 = wound.position.x + 3.5, x1 = wound.position.x - 3.2;
+      airPos.set(on && rush > .05 ? [lerp(x0, x1, u), y, 1.3] : [0, -999, 0], i * 3); } }
+  airGeo.attributes.position.needsUpdate = true;
+}
+let layerHidden = false;
+
+// =============== labels (boxes at the sides with leader lines) ===============
+const LCOL = {rib:C.bone, eicm:C.eicm, iicm:C.iicm, parietal:C.parietal, fluid:C.fluid, visceral:C.visceral, lung:C.lung, dia:C.dia, heart:C.heart, abdm:C.abdm, abdo:C.abdo, trachea:C.air, acc:C.acc, wound:'#3a0d0d', pip:'#4dd0e1', alv:'#f48fa0'};
+const LTXT = {rib:'Rib (cut across)', eicm:'External intercostal (EICM)', iicm:'Internal intercostal (IICM)', parietal:'Parietal pleura', fluid:'Pleural fluid', visceral:'Visceral pleura', lungR:'Right lung', lungL:'Left lung', dia:'Diaphragm', heart:'Heart', abdm:'Abdominal muscles', abdo:'Abdominal organs', trachea:'Trachea → bronchi', acc:'Neck muscle', wound:'Stab wound'};
+let LBL = []; // [key, side ('l' screen-left / 'r' screen-right)]
+const DEF_LBL = [['ribR', 'l'], ['eicmR', 'l'], ['iicmR', 'l'], ['parietalR', 'l'], ['fluidR', 'l'], ['visceralR', 'l'], ['lungR', 'l'], ['dia', 'l'], ['trachea', 'r'], ['lungL', 'r'], ['heart', 'r'], ['pipL', 'r'], ['alvL', 'r'], ['abdmL', 'r']];
+let showLabels = true, ORD = {}, LORD = {};
+function drawLabels(s){
+  const box = $('lbls'), svg = $('lsvg'); const r = stage.getBoundingClientRect();
+  if (!showLabels || viewMode !== 'cut' || anim){ box.querySelectorAll('.lb').forEach(e => e.remove()); svg.innerHTML = ''; return; }
+  const small0 = r.width < 600; let want = LBL.filter(([k]) => !/^(pip|alv)/.test(k)).filter(([k]) => L[k] && (k !== 'wound' || wound.visible) && !(k === 'accL' || k === 'accR') || (k.startsWith('acc') && (layersOn.acc)));
+  if (small0){ const key = want.filter(([k]) => hiSet.has(k.replace(/[RL]$/, '')) || k === 'wound' || parts[k]?.userData.active); want = (key.length >= 2 ? key : want.filter(([k]) => !/^(rib|alv|heart|abdo|trachea)/.test(k))).slice(0, 5); }
+  const proj = ([x, y, z = .5]) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; };
+  // chest edges on screen
+  const eL = proj([-14.5, 0])[0], eR = proj([14.5, 0])[0]; const small = r.width < 600;
+  const items = want.map(([k, sd]) => { const [x, y] = proj(L[k]); return {k, sd, x, y}; });
+  const html = [], lines = [];
+  // place each side's boxes in a fixed order, spaced evenly around their anchors; ease them so they glide
+  for (const sd of ['l', 'r']){ if (!LORD[sd]) LORD[sd] = items.filter(i => i.sd === sd).sort((a, b) => a.y - b.y).map(i => i.k); const list = items.filter(i => i.sd === sd).sort((a, b) => (LORD[sd].indexOf(a.k) + 1 || 99) - (LORD[sd].indexOf(b.k) + 1 || 99)); let last = -1e9;
+    for (const it of list){ it.ly = Math.max(it.y, last + (small ? 22 : 34)); last = it.ly; } }
+  const yMax = r.height - $('gauges').offsetHeight - 30; for (const sd of ['l', 'r']){ const list = items.filter(i => i.sd === sd).sort((a, b) => b.ly - a.ly); let nxt = yMax; for (const it of list){ it.ly = Math.min(it.ly, nxt); nxt = it.ly - (small ? 22 : 34); } }
+  for (const it of items){ it.ly = sm('ly' + it.k, it.ly, .2); }
+  const ex = box.querySelectorAll('.lb'); ex.forEach(e => e.dataset.keep = '');
+  for (const it of items){ const base = it.k.replace(/[RL]$/, ''); let el = box.querySelector(`.lb[data-k="${it.k}"]`);
+    if (!el){ el = document.createElement('div'); el.className = 'lb'; el.dataset.k = it.k; box.append(el); }
+    el.dataset.keep = '1';
+    let txt = LTXT[it.k] || LTXT[base] || base, extra = '';
+    if (base === 'pip'){ txt = 'Pleural pressure'; extra = `<small>${fmt(it.k.endsWith('L') ? s.pipL : s.pipR)} mm Hg</small>`; }
+    if (base === 'alv'){ txt = 'Alveolar pressure'; extra = `<small>${fmt(s.pa)} mm Hg</small>`; }
+    if (base === 'fluid' && it.k.endsWith('L') && s.coll > .05){ txt = 'Air in pleural space'; }
+    const act = parts[it.k]?.userData.active || (base === 'eicm' || base === 'iicm') && parts[`${base}${it.k.slice(-1)}3`]?.userData.active || (base === 'dia' && parts.dia.userData.active) || (base === 'abdm' && parts[it.k]?.userData.active);
+    if (act) extra += '<small style="color:#c62828">contracting</small>';
+    const html1 = `<i style="background:${LCOL[base] || '#ccc'}"></i>${esc(txt)}${extra}`; if (el._h !== html1){ el.innerHTML = html1; el._h = html1; }
+    el.classList.toggle('hi', hiSet.has(base)); el.classList.toggle('act', !!act); el.classList.toggle('dim', focusOn && fSet.size > 0 && !simMode && !fSet.has(base) && base !== 'wound' && !act);
+    const w = el.offsetWidth, rp = $('breathe').offsetWidth ? $('breathe').offsetWidth + 22 : 4; const lx = it.sd === 'l' ? Math.max(4, Math.min(eL - 24 - w, it.x - 40 - w)) : Math.min(r.width - w - rp, Math.max(eR + 24, it.x + 40));
+    el.style.left = lx + 'px'; el.style.top = it.ly + 'px';
+    lines.push(`<line x1="${it.sd === 'l' ? lx + w : lx}" y1="${it.ly}" x2="${it.x}" y2="${it.y}" stroke="#2b2b2b" stroke-width="2"/><circle cx="${it.x}" cy="${it.y}" r="4.5" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>`); }
+  box.querySelectorAll('.lb').forEach(e => { if (!e.dataset.keep) e.remove(); });
+  svg.innerHTML = lines.join('');
+}
+
+// =============== REAL 3D anatomy (second view) ===============
+const NB = 26; const U = {uRib:{value:Array.from({length:NB}, () => new THREE.Matrix4())}, uDia:{value:0}};
+const DEFORM = `
+uniform mat4 uRib[${NB}]; uniform float uDia; uniform float uColl; uniform vec3 uHilum; uniform vec3 uPush;
+attribute vec2 _ribi; attribute vec2 _ribw; attribute float _diaw;
+vec3 deformP(vec3 p){ int a = int(_ribi.x + .5), b = int(_ribi.y + .5);
+  vec3 d = _ribw.x * ((uRib[a] * vec4(p, 1.)).xyz - p) + _ribw.y * ((uRib[b] * vec4(p, 1.)).xyz - p); d.y -= uDia * _diaw;
+  vec3 q = p + d * (1. - uColl) + uPush * (1. - min(1., _ribw.x + _ribw.y)); return mix(q, uHilum + (p - uHilum) * .4, uColl); }`;
+function deformable(m){ const own = {uColl:{value:0}, uHilum:{value:new THREE.Vector3()}, uPush:{value:new THREE.Vector3()}};
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U, own); sh.vertexShader = sh.vertexShader.replace('void main() {', DEFORM + '\nvoid main() {').replace('#include <begin_vertex>', 'vec3 transformed = deformP(vec3(position));'); };
+  m.customProgramCacheKey = () => 'deform'; return own; }
+const RBASE = {rib:'#efe3c8', cart:'#a9d8e6', sternum:'#efe3c8', spine:'#e2d6bf', clav:'#e2d6bf', dia:'#b23a3a', eicm:C.eicm, iicm:C.iicm, abd:C.abdm, acc:C.acc, pleura:'#64b5f6', air:C.air, lung:C.lung};
+const R = new THREE.Group(); R.visible = false; scene.add(R);
+const rgroups = {}; let RIBS = [], realLoaded = false, realLoading = false;
+const rLayers = {rib:'glass', cart:'glass', sternum:'glass', spine:'solid', clav:'off', dia:'solid', eicm:'auto', iicm:'auto', abd:'auto', acc:'auto', lung:'solid', pleura:'off', air:'solid'};
+function styleReal(){ for (const [g, list] of Object.entries(rgroups)) for (const m of list){ const how = rLayers[g]; m.visible = how !== 'off'; const glass = how !== 'solid';
+  m.material.transparent = glass; m.material.opacity = how === 'glass' ? .28 : how === 'auto' ? 0 : 1; m.material.depthWrite = !glass; m.renderOrder = glass ? 5 : 0; m.material.side = glass || g === 'dia' ? THREE.DoubleSide : THREE.FrontSide; } }
+function toGLB(j){ const raw = atob(j.buffers[0].uri.split(',')[1]); const bin = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+  delete j.buffers[0].uri; const js = new TextEncoder().encode(JSON.stringify(j)); const jp = (4 - js.length % 4) % 4, bp = (4 - bin.length % 4) % 4;
+  const total = 28 + js.length + jp + bin.length + bp, out = new ArrayBuffer(total), dv = new DataView(out), u8 = new Uint8Array(out);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true); dv.setUint32(12, js.length + jp, true); dv.setUint32(16, 0x4E4F534A, true); u8.set(js, 20); u8.fill(0x20, 20 + js.length, 20 + js.length + jp);
+  const o = 20 + js.length + jp; dv.setUint32(o, bin.length + bp, true); dv.setUint32(o + 4, 0x004E4942, true); u8.set(bin, o + 8); return out; }
+function bake(m){ const g = m.geometry; m.updateMatrixWorld(true); const M = m.matrixWorld.clone();
+  for (const a of ['position', 'normal']){ const at = g.attributes[a]; const f = new Float32Array(at.count * 3); for (let i = 0; i < at.count; i++){ f[i * 3] = at.getX(i); f[i * 3 + 1] = at.getY(i); f[i * 3 + 2] = at.getZ(i); } g.setAttribute(a, new THREE.BufferAttribute(f, 3)); }
+  g.applyMatrix4(M); m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); g.computeBoundingBox(); g.computeBoundingSphere(); }
+async function loadReal(){
+  if (realLoading) return; realLoading = true; const lp = $('lp');
+  document.body.insertAdjacentHTML('beforeend', ''); $('loading2')?.remove();
+  stage.insertAdjacentHTML('beforeend', '<div id="loading2" style="position:absolute;inset:0;display:grid;place-items:center;z-index:6;pointer-events:none"><div class="card"><b>Loading the real 3D chest…</b><p id="lp2">0%</p></div></div>');
+  try { const res = await fetch('breathing.json'); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = +res.headers.get('content-length') || 3400000, rd = res.body.getReader(), ps = []; let got = 0;
+    for (;;){ const {done, value} = await rd.read(); if (done) break; ps.push(value); got += value.length; $('lp2').textContent = Math.min(99, Math.round(got / total * 100)) + '%'; }
+    const j = JSON.parse(new TextDecoder().decode(await new Blob(ps).arrayBuffer())); RIBS = j.extras.ribs;
+    new GLTFLoader().parse(toGLB(j), '', gl => { const found = []; gl.scene.traverse(o => { if (o.isMesh) found.push(o); });
+      for (const o of found){ bake(o); R.add(o); const g = o.userData.group, bone = o.userData.bone;
+        o.material = new THREE.MeshStandardMaterial({color:RBASE[g] || '#e2d6bf', roughness:.6}); o.userData.base = o.material.color.clone();
+        if (o.geometry.attributes._ribi){ o.userData.own = deformable(o.material); o.frustumCulled = false; } else if (bone != null) o.matrixAutoUpdate = false;
+        (rgroups[g] ??= []).push(o); }
+      for (const m of rgroups.lung){ const c = m.geometry.boundingBox.getCenter(new THREE.Vector3()); m.userData.own.uHilum.value.set(/left/.test(m.name) ? 2.5 : -2.5, 130, -1).lerp(c, .25); }
+      realLoaded = true; styleReal(); $('loading2')?.remove(); }, e => { $('lp2').textContent = 'Could not load: ' + e; }); }
+  catch (e) { $('lp2').textContent = 'Could not load the real 3D model (' + e.message + ').'; }
+}
+const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3(), tmpA = new THREE.Vector3(), tmpN = new THREE.Matrix4();
+function poseReal(s){ if (!realLoaded) return;
+  const e = s.chest / TV, deg = e >= 0 ? 2.5 * X * Math.min(e, 1) + 1.25 * Math.max(e - 1, 0) : 2.2 * e, cm = e >= 0 ? 1.1 * X * Math.min(e, 1) + .95 * Math.max(e - 1, 0) : 1.25 * e;
+  RIBS.forEach((r, i) => { const d = (deg + (i < 12 ? 2.5 * s.coll : 0)) * r.amp; tmpQ.setFromAxisAngle(tmpA.fromArray(r.axis), THREE.MathUtils.degToRad(d)); const P = tmpV.fromArray(r.pivot);
+    U.uRib.value[i].makeTranslation(P.x, P.y, P.z).multiply(tmpM.makeRotationFromQuaternion(tmpQ)).multiply(tmpN.makeTranslation(-P.x, -P.y, -P.z)); });
+  const d = new THREE.Vector3(); for (const i of [1, 2, 3, 4, 5, 6, 13, 14, 15, 16, 17, 18]){ const f = new THREE.Vector3().fromArray(RIBS[i].front); d.add(f.clone().applyMatrix4(U.uRib.value[i]).sub(f)); } d.divideScalar(12);
+  U.uRib.value[24].makeTranslation(d.x, d.y, d.z); U.uRib.value[25].identity(); U.uDia.value = cm;
+  for (const list of Object.values(rgroups)) for (const m of list){ const b = m.userData.bone; if (b != null && !m.userData.own){ m.matrix.copy(U.uRib.value[b]); m.matrixWorldNeedsUpdate = true; } }
+  for (const m of rgroups.lung || []) if (/left/.test(m.name)) m.userData.own.uColl.value = s.coll;
+  const work = new Set(WORK[s.ph] || []), k = clamp(Math.abs(s.f) / (s.ph === 'fin' || s.ph === 'fout' ? 1500 : 300), 0, 1);
+  for (const g of ['dia', 'eicm', 'iicm', 'abd', 'acc']) for (const m of rgroups[g] || []){ const act = work.has(g) ? .3 + .7 * k : 0;
+    m.material.emissive.set(act ? '#ff1a1a' : '#000'); m.material.emissiveIntensity = act * .5;
+    if (rLayers[g] === 'auto'){ const o = m.userData.fade = (m.userData.fade || 0) + ((act ? .7 : 0) - (m.userData.fade || 0)) * .12; m.material.opacity = o; m.visible = o > .02; } }
+}
+
+// =============== views & camera ===============
+let viewMode = 'cut', anim = null;
+function fly(pos, tgt, ms){ const p0 = camera.position.clone(), t0 = controls.target.clone(), s = performance.now();
+  anim = now => { let k = ms ? Math.min(1, (now - s) / ms) : 1; k = k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, tgt, k); if (k >= 1) anim = null; }; }
+// cutaway views
+const CV = {front:[[.3, .16, 1], [0, 3.5, 0], 100], tilt:[[.55, .2, 1], [0, 3.5, -2], 106], pleura:[[.1, .05, 1], [-10, 3, 0], 40], ribs:[[.1, .05, 1], [-11, 3, 0], 46], dia:[[.15, .1, 1], [0, -4, 0], 62], wound:[[.15, .05, 1], [9, 4, 0], 48], airway:[[.15, .05, 1], [0, 14, 0], 55]};
+const RV3 = {front:[[0, .1, 1], [0, 126, 1], 120], frontL:[[.7, .25, 1], [0, 126, 1], 118], left:[[1, .08, .05], [0, 126, 1], 115], low:[[.35, -.35, 1], [0, 120, 1], 112]};
+function view(v, instant){ const [dir, tgt, dist] = (viewMode === 'cut' ? CV[v] || CV.front : RV3[v] || RV3.frontL); const r = stage.getBoundingClientRect(), fit = r.width / r.height < 1 ? 1.45 : 1;
+  const d = new THREE.Vector3(...dir).normalize(), t = new THREE.Vector3(...tgt); fly(t.clone().addScaledVector(d, dist * fit), t, instant ? 0 : 1000); }
+function setView(m, v){ viewMode = m; T.visible = m === 'cut'; R.visible = m === 'real'; $('tCutV').classList.toggle('on', m === 'cut'); $('tRealV').classList.toggle('on', m === 'real'); $('scalenote').style.display = m === 'cut' ? '' : 'none';
+  if (m === 'real' && !realLoaded) loadReal(); view(v || (m === 'cut' ? (STEPS[idx].cv || 'front') : (STEPS[idx].rv || 'frontL')), false); }
+$('tCutV').onclick = () => setView('cut'); $('tRealV').onclick = () => setView('real');
+
+// =============== insets ===============
+function slidesSVG(now){
+  const t = (now / 1000) % 6, slide = t < 3 ? Math.sin(t / 3 * Math.PI * 2) * 40 : 0, pull = t >= 3 ? Math.sin((t - 3) / 3 * Math.PI) : 0, lift = pull * 3;
+  $('svgSlides').innerHTML = `<rect width="400" height="190" fill="#fff"/>
+    <rect x="${80 + slide}" y="${58 - lift}" width="240" height="16" rx="3" fill="#cfe8f7" stroke="#2b2b2b" stroke-width="2"/>
+    <rect x="${80 + slide}" y="${74 - lift}" width="240" height="${6 + lift}" fill="#4dd0e1" opacity=".85"/>
+    <rect x="80" y="80" width="240" height="16" rx="3" fill="#cfe8f7" stroke="#2b2b2b" stroke-width="2"/>
+    <text x="330" y="70" font-size="12" font-weight="800" fill="#7e57c2">visceral pleura</text><text x="330" y="88" font-size="12" font-weight="800" fill="#4dd0e1">fluid</text><text x="330" y="104" font-size="12" font-weight="800" fill="#1565c0">parietal pleura</text>
+    ${t < 3 ? `<path d="M 150 40 h 100 m -10 -7 l 10 7 l -10 7 M 150 40 m 10 -7 l -10 7 l 10 7" stroke="#2e7d32" stroke-width="3" fill="none"/><text x="120" y="140" font-size="15" font-weight="800" fill="#2e7d32">Slides sideways easily ✓</text><text x="120" y="160" font-size="13" font-weight="600" fill="#555">(the lung glides on the chest wall while breathing)</text>`
+      : `<path d="M 200 50 v -32 m -7 10 l 7 -10 l 7 10" stroke="#c62828" stroke-width="3" fill="none"/><text x="214" y="30" font-size="13" font-weight="800" fill="#c62828">pull</text><text x="90" y="140" font-size="15" font-weight="800" fill="#c62828">Can’t be pulled apart ✗</text><text x="90" y="160" font-size="13" font-weight="600" fill="#555">(so the lung stays stuck to the chest wall and is held open)</text>`}`;
+}
+function jarSVG(s){ const e = s.chest / TV, sheet = 205 + 9 * clamp(e, -1, 1.6), r = 24 + 6 * clamp(e, -.8, 1.6);
+  $('svgJar').innerHTML = `<rect width="400" height="260" fill="#fff"/>
+    <path d="M 110 205 L 110 70 Q 110 40 140 40 L 260 40 Q 290 40 290 70 L 290 205" fill="#eef7fb" stroke="#2b2b2b" stroke-width="3"/>
+    <path d="M 110 205 Q 200 ${sheet + 18} 290 205" fill="${C.dia}" stroke="#2b2b2b" stroke-width="3"/>
+    <line x1="200" y1="10" x2="200" y2="95" stroke="#2b2b2b" stroke-width="6"/><path d="M 200 95 L 165 125 M 200 95 L 235 125" stroke="#2b2b2b" stroke-width="5" fill="none"/>
+    <circle cx="160" cy="${130 + r * .55}" r="${r}" fill="${C.lung}" stroke="#2b2b2b" stroke-width="2.5"/><circle cx="240" cy="${130 + r * .55}" r="${r}" fill="${C.lung}" stroke="#2b2b2b" stroke-width="2.5"/>
+    <g font-size="13" font-weight="800" fill="#2b2b2b"><text x="208" y="24">Y-tube = trachea + bronchi</text><text x="300" y="140">Balloons = lungs</text><text x="300" y="158" font-weight="600" fill="#555">Jar = chest wall</text><text x="300" y="${sheet + 20}">Rubber sheet</text><text x="300" y="${sheet + 36}" font-weight="600" fill="#555">= diaphragm</text></g>
+    <text x="10" y="250" font-size="13" font-weight="700" fill="#555">${s.f > 15 ? 'Sheet pulled down → jar bigger → pressure falls → air rushes in' : s.f < -15 ? 'Sheet released → jar smaller → pressure rises → air pushed out' : 'At rest: pressure inside = outside'}</text>`; }
+
+// =============== monitor graph ===============
+const HIST = 10, hist = [];
+function drawGraph(){ const c = $('graph'); if (!c) return; const W = c.clientWidth, H = c.clientHeight; if (!W) return; const d = devicePixelRatio; if (c.width !== W * d){ c.width = W * d; c.height = H * d; }
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+  const big = mode === 'forced' || mode === 'spiro', pmax = big ? 20 : 8, pmin = -pmax, top = 6, mid = H * .52, y1 = p => top + (pmax - p) / (pmax - pmin) * (mid - top - 4);
+  const x = t => W - (hist.length ? hist[hist.length - 1][0] - t : 0) / HIST * W;
+  g.strokeStyle = '#ddd'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y1(0)); g.lineTo(W, y1(0)); g.stroke(); g.fillStyle = '#666'; g.font = '700 10px Plus Jakarta Sans, sans-serif'; g.fillText('0 (air outside)', 4, y1(0) - 3); g.fillText((big ? '±20' : '±8') + ' mm Hg', W - 62, 12);
+  const line = (k, col) => { g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath(); hist.forEach((h, i) => i ? g.lineTo(x(h[0]), y1(h[k])) : g.moveTo(x(h[0]), y1(h[k]))); g.stroke(); };
+  line(1, '#e91e63'); line(2, '#00acc1'); if (mode === 'stab') line(3, '#7e57c2');
+  const vtop = mid + 6, vbot = H - 4, yv = v => vbot - v / 6000 * (vbot - vtop);
+  g.strokeStyle = '#e3e3e3'; for (const v of [RV, FRC, FRC + TV, 5800]){ g.beginPath(); g.moveTo(0, yv(v)); g.lineTo(W, yv(v)); g.stroke(); }
+  g.fillStyle = '#666'; g.fillText('RV', 4, yv(RV) - 2); g.fillText('FRC', 4, yv(FRC) - 2); g.fillText('TLC', 4, yv(5800) + 10);
+  g.strokeStyle = '#3949ab'; g.lineWidth = 2.5; g.beginPath(); hist.forEach((h, i) => i ? g.lineTo(x(h[0]), yv(h[4])) : g.moveTo(x(h[0]), yv(h[4]))); g.stroke();
+  if (mode === 'spiro'){ const br = (xx, v0, v1, t, col) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(xx, yv(v0)); g.lineTo(xx, yv(v1)); g.stroke(); g.fillStyle = col; g.font = '800 10px Plus Jakarta Sans, sans-serif'; g.fillText(t, xx + 3, (yv(v0) + yv(v1)) / 2 + 3); };
+    br(W - 150, FRC, FRC + TV, 'TV', '#2e7d32'); br(W - 150, FRC + TV, FRC + TV + IRV, 'IRV', '#1b5e20'); br(W - 150, RV, FRC, 'ERV', '#c62828'); br(W - 150, 0, RV, 'RV', '#666'); br(W - 105, RV, 5800, 'VC', '#3949ab'); br(W - 70, 0, 5800, 'TLC', '#222'); br(W - 30, 0, FRC, 'FRC', '#7e57c2'); } }
+function keyHTML(){ const k = [['#e91e63', 'Alveolar'], ['#00acc1', mode === 'stab' ? 'Pleural (left)' : 'Intrapleural']]; if (mode === 'stab') k.push(['#7e57c2', 'Pleural (right)']); k.push(['#3949ab', 'Air in lungs (lower)']);
+  $('gkey').innerHTML = k.map(([c, t]) => `<span style="--c:${c}">${t}</span>`).join(''); }
+function monitor(s){ const [ph, pc] = PHASE[s.ph] || PHASE.rest; $('phase').innerHTML = `<i style="background:${pc}"></i>${esc(ph)}`;
+  $('vAlv').innerHTML = fmt(s.pa) + '<em>mm Hg</em>'; $('vPip').innerHTML = fmt(s.pipL) + '<em>mm Hg</em>'; $('vPipR').innerHTML = fmt(s.pipR) + '<em>mm Hg</em>';
+  $('lPip').textContent = mode === 'stab' ? 'Intrapleural (left, stabbed)' : 'Intrapleural pressure'; $('boxPipR').hidden = mode !== 'stab';
+  $('vVol').innerHTML = Math.round((FRC + s.v) / 10) * 10 + '<em>mL</em>';
+  const w = WORK[s.ph] || []; $('musc').innerHTML = 'Muscles working: <b>' + (w.length ? w.map(m => MNAME[m]).join(' + ') : 'none (lungs and chest wall recoil)') + '</b>'; }
+
+// =============== big gauges on the stage ===============
+const DIAL = (id) => { $(id).innerHTML = `<path d="M10 62 A50 50 0 0 1 60 12" fill="none" stroke="#90caf9" stroke-width="9"/><path d="M60 12 A50 50 0 0 1 110 62" fill="none" stroke="#ef9a9a" stroke-width="9"/>
+  <line x1="60" y1="6" x2="60" y2="20" stroke="#222" stroke-width="2.5"/><text x="2" y="70" font-size="13" font-weight="800" fill="#1565c0">−</text><text x="109" y="70" font-size="13" font-weight="800" fill="#c62828">+</text><text x="66" y="12" font-size="9" font-weight="800" fill="#444">0</text>
+  <g class="nd2"><line x1="60" y1="62" x2="60" y2="20" stroke="#7e57c2" stroke-width="3.5" stroke-linecap="round" opacity=".75"/></g><g class="nd"><line x1="60" y1="62" x2="60" y2="16" stroke="#222" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="62" r="5" fill="#222"/>`; };
+DIAL('gA'); DIAL('gP');
+let rangeSm = 8;
+const needle = (id, cls, p, show = true) => { const g = $(id).querySelector(cls); g.setAttribute('transform', `rotate(${clamp(p / rangeSm, -1.08, 1.08) * 90} 60 62)`); g.style.display = show ? '' : 'none'; };
+function gauges(s){
+  const big = mode === 'forced' || mode === 'spiro' || (MAN.on && (MAN.v > TV + 80 || MAN.v < -80)); rangeSm += ((big ? 20 : 8) - rangeSm) * .06;
+  needle('gA', '.nd', s.pa); needle('gA', '.nd2', 0, false);
+  const stb = mode === 'stab'; needle('gP', '.nd', s.pipL); needle('gP', '.nd2', s.pipR, stb);
+  $('gAv').innerHTML = fmt(s.pa) + '<small> mm Hg</small>';
+  $('gPl').firstChild.textContent = stb ? 'Pleural: L black, R purple' : 'Pleural (intrapleural)'; $('gPv').innerHTML = fmt(s.pipL) + '<small> mm Hg</small>';
+  const vol = FRC + s.v; $('gVv').textContent = Math.round(vol / 10) * 10 + ' mL'; $('gVf').style.width = clamp(vol / 5800 * 100, 0, 100) + '%';
+  const [ph, pc] = PHASE[s.ph] || PHASE.rest; $('gPh').textContent = MAN.on ? (s.f > 20 ? 'You are breathing in' : s.f < -20 ? 'You are breathing out' : 'Holding') : ph; $('gPh').style.color = pc;
+  const w = WORK[s.ph] || []; $('gMu').textContent = w.length ? 'Working: ' + w.map(m => MNAME[m]).join(', ') : 'No muscle working: recoil';
+  // hints
+  const r = stage.getBoundingClientRect(), pr = ([x, y]) => { const v = new THREE.Vector3(x, y, .5).project(camera); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; };
+  const sh = $('stabHint'); sh.hidden = !(mode === 'stab' && stabAt === Infinity);
+  if (!sh.hidden){ if (viewMode === 'cut'){ const [x, y] = pr([outerX(G, -2, 1), -2]); sh.style.left = clamp(x, sh.offsetWidth / 2 + 8, r.width - sh.offsetWidth / 2 - $('breathe').offsetWidth - 26) + 'px'; sh.style.top = y + 'px'; } else { sh.style.left = '50%'; sh.style.top = '22%'; } }
+  const dh = $('dragHint'), showDH = viewMode === 'cut' && mode !== 'spiro' && !anim && (MAN.on || hiSet.has('dia') || simMode) && !document.body.classList.contains('pen');
+  dh.style.display = showDH ? 'block' : 'none'; if (showDH){ const [x, y] = pr([-6, G.top - 1.6]); dh.style.left = x + 'px'; dh.style.top = y + 'px'; }
+  if (!MAN.on) MAN.p = V2P(s.chest);
+  $('knob').style.bottom = (MAN.p * 100) + '%'; $('track').setAttribute('aria-valuenow', Math.round(MAN.p * 100));
+}
+
+// =============== lesson ===============
+const LB_WALL = [['ribR', 'l'], ['eicmR', 'l'], ['iicmR', 'l']], LB_PL = [['parietalR', 'l'], ['fluidR', 'l'], ['visceralR', 'l'], ['lungR', 'l']], LB_P = [['pipL', 'r'], ['alvL', 'r']];
+const STEPS = [
+ {sec:'Setup', short:'The chest box', front:1, title:'An air-tight box', side:'The thoracic chamber, cut open from the front', mode:'quiet', cv:'tilt', rv:'frontL', hi:['rib', 'dia'], lbl:[...LB_WALL, ['dia', 'l'], ['lungR', 'l'], ['lungL', 'r'], ['heart', 'r'], ['trachea', 'r'], ['abdo', 'r']],
+  why:'The lungs sit in the thoracic chamber, an anatomically air-tight chamber. It is formed by the vertebral column at the back (dorsal), the sternum in front (ventral), the ribs on the sides, and the dome-shaped diaphragm below. Here the front half has been removed so you can look inside.',
+  neet:'Change the volume of this box and the lungs must follow, because it is air-tight. That is the whole trick of breathing.'},
+ {sec:'Setup', short:'Lungs and airways', title:'Lungs and airways', side:'Right lung 3 lobes · left lung 2 lobes', mode:'quiet', cv:'front', rv:'front', hi:['lung', 'trachea'], lbl:[['lungR', 'l'], ['lungL', 'r'], ['trachea', 'r'], ['heart', 'r'], ['alvL', 'r']],
+  why:'Air enters through the trachea, which divides into the right and left primary bronchi. Inside each lung the bronchi branch again and again and end in millions of alveoli. Watch the blue dots: air moves down in inspiration and up in expiration.',
+  extra:'<span class="tag">BEYOND NCERT</span> The left lung is smaller because the heart takes up space on the left.'},
+ {sec:'Setup', short:'Pleura', title:'The pleura', side:'Two layers with fluid between them', mode:'rest', cv:'pleura', rv:'frontL', hi:['parietal', 'fluid', 'visceral'], lbl:[...LB_PL, ['ribR', 'l'], ['eicmR', 'l']],
+  why:'Each lung is wrapped in a double-layered pleura. The parietal pleura (blue) lines the inside of the chest wall and the top of the diaphragm. The visceral pleura (purple) is stuck to the surface of the lung. Between them is a thin film of pleural fluid (cyan).',
+  neet:'NCERT: lungs are covered by a double-layered pleura with pleural fluid between them, which reduces friction on the lung surface. The outer pleura is in close contact with the thoracic lining; the inner pleura with the lung surface.',
+  extra:'<span class="tag">NOT TO SCALE</span> The real fluid layer is only a few thousandths of a millimetre thick. It is drawn thicker here so you can see it.'},
+ {sec:'Setup', short:'Suction', forces:1, title:'Why the lungs don’t collapse', side:'Negative intrapleural pressure', mode:'rest', cv:'pleura', rv:'frontL', inset:'slides', hi:['fluid'], lbl:[...LB_PL, ['pipR', 'l']],
+  why:'The stretched lung always tries to shrink (red arrows). The chest wall always tries to spring outward (green arrows). They pull away from each other, but the pleural fluid between them cannot be stretched, just like two wet glass slides that can slide but cannot be pulled apart. This tug-of-war creates a suction in the pleural fluid: about −4 mm Hg at rest.',
+  neet:'This negative intrapleural pressure keeps the lungs stretched open against the chest wall. Lose it and the lung collapses (see the stab-wound step).',
+  mist:[['“Intrapleural pressure is −5 to −7 mm Hg”', 'About −4 mm Hg at rest, falling to about −6 mm Hg at the end of a quiet breath in. The values −5 to −7.5 come from Guyton, which uses cm of water, not mm Hg.'],
+        ['“Intrapleural pressure is always negative”', 'True in quiet breathing. In a forceful breath out (coughing, shouting) it becomes positive for a moment.']]},
+ {sec:'Setup', short:'Volume link', title:'We can’t change lung volume directly', side:'The lungs only follow the chest', mode:'quiet', cv:'front', rv:'front', hi:['lung'], lbl:[...LB_PL.slice(0, 3), ['lungR', 'l'], ['lungL', 'r'], ...LB_P, ['dia', 'l']],
+  why:'There are no muscles in the lungs. The chest wall and diaphragm move; the pleural fluid holds the lungs to them; so the lungs get bigger and smaller with the chest. Watch the pink lungs grow and shrink with every breath.',
+  neet:'NCERT: any change in the volume of the thoracic cavity is reflected in the lung (pulmonary) cavity. Such an arrangement is essential for breathing, as we cannot directly alter the pulmonary volume.'},
+ {sec:'Inspiration', short:'Diaphragm', title:'Diaphragm', side:'Main muscle of quiet breathing', mode:'quiet', cv:'dia', rv:'low', hi:['dia'], lbl:[['dia', 'l'], ['lungR', 'l'], ['lungL', 'r'], ['heart', 'r'], ['abdo', 'r']],
+  why:'At rest the diaphragm is a dome (two domes) bulging up into the chest. When it contracts it flattens and moves down, so the chest gets longer from top to bottom. The lungs are pulled down with it.',
+  neet:'NCERT: contraction of the diaphragm increases the volume of the thoracic chamber in the antero-posterior axis. It does about 75% of the work in quiet breathing (2/3 to 3/4 in different books).',
+  mist:[['“Antero-posterior” means front-to-back here', 'In NCERT (zoology naming) antero-posterior is the head-to-tail axis, which in a standing human is top-to-bottom. The diaphragm makes the chest longer, not deeper.']]},
+ {sec:'Inspiration', short:'EICM', front:1, title:'External intercostal muscles', side:'Lift the ribs and sternum', mode:'quiet', cv:'ribs', rv:'left', hi:['eicm', 'rib'], lbl:[...LB_WALL, ['parietalR', 'l'], ['lungR', 'l']],
+  why:'Between every two ribs there are two muscle layers: the external intercostals (red, outer) and the internal intercostals (purple, inner). In inspiration the external intercostals contract and lift the ribs and the sternum up and out.',
+  neet:'NCERT: contraction of the external intercostal muscles lifts up the ribs and the sternum, increasing the volume of the thoracic chamber in the dorso-ventral axis. The internal intercostals stay relaxed in quiet breathing.'},
+ {sec:'Inspiration', short:'Pump and bucket', title:'Pump handle and bucket handle', side:'Two ways a rib swings', mode:'quiet', cv:'front', rv:'left', view:'real', hi:['rib'], lbl:[],
+  why:'This step uses the real 3D skeleton. Upper ribs (2–6) swing like a pump handle: their front ends and the sternum go up and forward, so the chest gets deeper. Lower ribs (7–10) swing like a bucket handle: their middles go up and outward, so the chest gets wider.',
+  extra:'<span class="tag">BEYOND NCERT</span> Turn the model: see the sternum rise from the side, and the lower ribs flare out from the front.'},
+ {sec:'Inspiration', short:'Inspiration', title:'Inspiration', side:'Active · about 2 s', mode:'quiet', cv:'front', rv:'frontL', hi:['dia', 'eicm'], lbl:[['eicmR', 'l'], ['parietalR', 'l'], ['fluidR', 'l'], ['lungR', 'l'], ['dia', 'l'], ...LB_P, ['trachea', 'r']],
+  why:'Diaphragm and external intercostals contract → chest gets bigger → pleural fluid pulls the lungs bigger → pressure in the alveoli drops just below the air outside → air flows in until the pressures are equal.',
+  neet:'Watch the gauges under the chest: alveolar pressure falls by only about 1 mm Hg, enough to pull in 500 mL. Intrapleural pressure goes from about −4 to about −6 mm Hg.',
+  mist:[['“Intra-pulmonary pressure falls by 3–5 mm Hg”', 'In quiet breathing it falls by only about 1 mm Hg (to about 759 mm Hg). Bigger drops happen only in forceful breathing.']]},
+ {sec:'Expiration', short:'Expiration', title:'Expiration', side:'Passive · about 3 s', mode:'quiet', cv:'front', rv:'frontL', hi:['lung'], lbl:[['eicmR', 'l'], ['lungR', 'l'], ['dia', 'l'], ...LB_P, ['trachea', 'r']],
+  why:'The diaphragm and external intercostals relax. The diaphragm domes up again and the ribs drop. The stretched lungs recoil like a rubber band, the alveolar pressure rises just above the air outside (about +1 mm Hg), and air flows out.',
+  neet:'No muscle works in quiet expiration: it is elastic recoil.',
+  mist:[['“The lungs are compressed”', 'In quiet breathing the lungs are not squeezed; they recoil on their own. They are pushed only in forceful expiration.']]},
+ {sec:'Forceful', short:'Forced in', title:'Forceful inspiration', side:'Deep breath in', mode:'forced', cv:'tilt', rv:'frontL', hi:['dia', 'eicm', 'acc'], lbl:[['eicmR', 'l'], ['dia', 'l'], ['lungR', 'l'], ['accL', 'r'], ...LB_P],
+  why:'In a deep breath the diaphragm contracts harder and goes down further, and the ribs are lifted higher, helped by neck muscles (sternocleidomastoid and scalenes). About 2500–3000 mL extra can be taken in (IRV).',
+  extra:'<span class="tag">BEYOND NCERT</span> Forceful values on the monitor are typical examples; real ones depend on how hard you breathe.'},
+ {sec:'Forceful', short:'Forced out', title:'Forceful expiration', side:'IICM + abdominal muscles', mode:'forced', cv:'tilt', rv:'frontL', hi:['iicm', 'abdm'], lbl:[['iicmR', 'l'], ['dia', 'l'], ['abdmR', 'l'], ['lungL', 'r'], ['abdo', 'r'], ...LB_P],
+  why:'Now expiration is active. The internal intercostals pull the ribs down and in. The abdominal muscles squeeze the belly; the abdominal organs push the diaphragm up higher into the chest. The chest gets much smaller and air is driven out fast.',
+  neet:'NCERT: we can increase the strength of inspiration and expiration with additional muscles in the abdomen. A forceful breath out removes up to 1000–1100 mL more (ERV).',
+  mist:[['Pleural pressure in a hard breath out', 'It becomes positive (above the air outside) because the muscles squeeze the chest. So “always negative” is not exactly true.']]},
+ {sec:'Muscles', short:'All muscles', title:'All the muscles of breathing', side:'Quiet and forceful, in one place', mode:'forced', cv:'tilt', rv:'frontL', hi:['dia', 'eicm', 'iicm', 'acc', 'abdm'], lbl:[['accL', 'r'], ['eicmR', 'l'], ['iicmR', 'l'], ['dia', 'l'], ['abdmR', 'l'], ['lungL', 'r'], ['abdo', 'r']],
+  why:'Every breathing muscle is shown here. Watch which one glows red: a glowing muscle is contracting. First a deep breath in (diaphragm, external intercostals, neck muscles), then a hard breath out (internal intercostals, abdominal muscles).',
+  table:[['Muscle', 'When it works', 'What it does'],
+         ['Diaphragm', 'Every inspiration', 'Flattens and moves down; chest gets longer (top to bottom)'],
+         ['External intercostals (EICM)', 'Every inspiration', 'Lift ribs and sternum up and out; chest gets deeper and wider'],
+         ['Neck muscles: sternocleidomastoid, scalenes', 'Forceful inspiration only', 'Pull the sternum and top ribs up further'],
+         ['Internal intercostals (IICM)', 'Forceful expiration only', 'Pull the ribs down and in'],
+         ['Abdominal muscles (rectus, obliques, transversus)', 'Forceful expiration only', 'Squeeze the belly; organs push the diaphragm up'],
+         ['None', 'Quiet expiration', 'Elastic recoil of the lungs and chest; no muscle needed']],
+  neet:'Quiet breathing: only the diaphragm and EICM, and only during inspiration. Forceful breathing adds neck muscles for inspiration and IICM + abdominal muscles for expiration.',
+  extra:'<span class="tag">BEYOND NCERT</span> Neck muscles are called accessory muscles of inspiration. NCERT only names the extra muscles “in the abdomen”.'},
+ {sec:'Injury', short:'Stab wound', forces:1, title:'A stab in the chest wall', side:'Open pneumothorax', mode:'stab', cv:'front', rv:'frontL', inset:'slides', hi:['fluid'], lbl:[['wound', 'r'], ['fluidL', 'r'], ['pipL', 'r'], ['lungL', 'r'], ['visceralR', 'l'], ['fluidR', 'l'], ['pipR', 'l'], ['lungR', 'l']],
+  why:'Watch the left side. The knife opens the left pleural space to the outside air. Because that space is at −4 mm Hg, air is sucked in (a “sucking chest wound”) until its pressure is 0, the same as outside. The “wet slides” are now separated by air, nothing holds the left lung stretched, so it recoils and collapses toward its root, and the left chest wall springs slightly outward.',
+  neet:'The right lung keeps working, because each lung has its own pleural sac. The person can still breathe, but with only one lung.',
+  extra:'<span class="tag">BEYOND NCERT</span> If the hole is large (about 2/3 the width of the trachea), more air enters through the wound than through the trachea. First aid: a sealed dressing taped on three sides, then a chest tube in hospital.'},
+ {sec:'Physics', short:'Bell jar', title:'Boyle’s law and the bell jar', side:'Volume ↑ → pressure ↓', mode:'quiet', cv:'front', rv:'front', inset:'jar', hi:['dia', 'lung'], lbl:[['dia', 'l'], ['lungR', 'l'], ['lungL', 'r'], ['trachea', 'r'], ['alvL', 'r']],
+  why:'At a fixed temperature, the pressure of a gas falls when its volume increases (Boyle’s law). Pulling the rubber sheet down makes the jar bigger, the pressure inside falls, and air rushes into the balloons, just like the diaphragm and lungs.',
+  extra:'<span class="tag">MODEL LIMIT</span> The jar’s walls cannot move, but the real chest wall can (ribs). And around the balloons there is air; around the lungs there is only a thin film of fluid.'},
+ {sec:'Volumes', short:'Lung volumes', title:'Lung volumes and capacities', side:'Measured with a spirometer', mode:'spiro', cv:'front', rv:'front', hi:['lung'], lbl:[['lungR', 'l'], ['lungL', 'r'], ['dia', 'l'], ['alvL', 'r']],
+  why:'Watch the lower graph: 3 normal breaths, then the deepest breath in, then the hardest breath out. The labels show the volumes.',
+  table:[['Tidal volume (TV)', '≈ 500 mL', 'one normal breath'], ['Inspiratory reserve (IRV)', '2500–3000 mL', 'extra in, after a normal breath in'], ['Expiratory reserve (ERV)', '1000–1100 mL', 'extra out, after a normal breath out'], ['Residual volume (RV)', '1100–1200 mL', 'stays even after the hardest breath out'],
+         ['Inspiratory capacity', 'TV + IRV', ''], ['Expiratory capacity', 'TV + ERV', ''], ['Functional residual capacity', 'ERV + RV', ''], ['Vital capacity (VC)', 'ERV + TV + IRV', ''], ['Total lung capacity', 'VC + RV', '']],
+  neet:'Residual volume can never be breathed out, so a spirometer cannot measure RV, FRC or TLC directly.'},
+ {sec:'Summary', short:'Summary table', title:'Inspiration vs expiration', side:'Quiet breathing, corrected values', mode:'quiet', cv:'front', rv:'frontL', hi:[], lbl:DEF_LBL,
+  table:[['', 'Inspiration', 'Expiration'], ['Process', 'Active', 'Passive (recoil)'], ['Time', '≈ 2 s', '≈ 2–3 s'], ['Diaphragm + EICM', 'Contract', 'Relax'], ['Chest volume', 'Increases', 'Decreases'], ['Lungs', 'Expand', 'Recoil'], ['Alveolar pressure', '≈ −1 mm Hg', '≈ +1 mm Hg'], ['Intrapleural pressure', '−4 → −6 mm Hg', '−6 → −4 mm Hg']],
+  why:'All pressures are compared with the air outside (760 mm Hg = 0).', neet:'Forceful breathing adds the internal intercostals and abdominal muscles for expiration, and neck muscles for inspiration.'},
+];
+let idx = 0, simMode = false;
+const layersOn = {acc:false};
+const CHMAP = {Setup:'Setup', Inspiration:'Breathing', Expiration:'Breathing', Forceful:'Forceful', Muscles:'Forceful', Injury:'Stab wound', Physics:'Extras', Volumes:'Extras', Summary:'Extras'};
+const CHAPS = []; STEPS.forEach((st, i) => { const c = CHMAP[st.sec] || st.sec; let ch = CHAPS.find(x => x.name === c); if (!ch) CHAPS.push(ch = {name:c, steps:[]}); ch.steps.push(i); });
+$('steps').innerHTML = CHAPS.map((c, k) => `<button class="chap" data-c="${k}"><b>${esc(c.name)}</b><span class="dots">${c.steps.map(i => `<i data-i="${i}" title="${esc(STEPS[i].short)}"></i>`).join('')}</span></button>`).join('');
+$('steps').addEventListener('click', e => { const d = e.target.closest('i[data-i]'), b = e.target.closest('.chap'); if (d) go(+d.dataset.i); else if (b){ const ch = CHAPS[+b.dataset.c]; go(ch.steps.includes(idx) ? ch.steps[(ch.steps.indexOf(idx) + 1) % ch.steps.length] : ch.steps[0]); } });
+function setMode(m){ if (m !== mode){ mode = m; } simT = 0; hist.length = 0; keyHTML(); MAN.on = false; if (!playing) togglePlay(); stabAt = mode === 'stab' && simMode ? Infinity : STAB_AT; document.body.classList.toggle('spiro', mode === 'spiro'); document.querySelectorAll('.sb').forEach(b => b.classList.toggle('on', b.dataset.m === mode)); }
+function showAcc(on){ layersOn.acc = on; parts.accR.visible = parts.accL.visible = on; }
+function go(i, instant){
+  idx = clamp(i, 0, STEPS.length - 1); const st = STEPS[idx]; setMode(st.mode);
+  hiSet = new Set(st.hi || []); fSet = focusSet(); LBL = st.lbl || DEF_LBL; ORD = Object.fromEntries(LBL.map(([k], i) => [k, i])); stepForces = !!st.forces; frontStep = !!st.front; $('tFront').firstChild.textContent = frontStep ? 'Front ribs: on' : 'Front ribs: off'; $('tFront').classList.toggle('on', frontStep); for (const k in SM) if (/^ly/.test(k)) delete SM[k]; LORD = {}; setTimeout(() => LORD = {}, 1100); showAcc(st.mode === 'forced');
+  $('insSlides').classList.toggle('show', st.inset === 'slides'); $('insJar').classList.toggle('show', st.inset === 'jar');
+  $('sec').innerHTML = `<span>Breathing mechanism</span><span class="chip">${esc(st.sec)}</span>`; $('title').innerHTML = '<span>' + esc(st.title) + '</span>'; $('side').textContent = st.side || '';
+  let h = '';
+  if (st.why) h += `<div class="card"><b>What happens</b><p>${esc(st.why)}</p></div>`;
+  if (st.table) h += `<div class="card"><table class="tbl">${st.table.map((r, j) => `<tr>${r.map(c => j === 0 && (st.sec === 'Summary' || st.sec === 'Muscles') ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  if (st.neet) h += `<div class="card neet"><b>NEET point</b><p>${esc(st.neet)}</p></div>`;
+  if (st.mist) h += st.mist.map(([w, r]) => `<div class="card mist"><b>Common mistake</b><p class="x">${esc(w)}</p><p>${esc(r)}</p></div>`).join('');
+  if (st.extra) h += `<div class="card"><p style="font-size:16px">${st.extra}</p></div>`;
+  $('body').innerHTML = h;
+  CHAPS.forEach((c, k) => { const b = document.querySelector(`.chap[data-c="${k}"]`); b.classList.toggle('on', c.steps.includes(idx)); b.classList.toggle('done', Math.max(...c.steps) < idx);
+    b.querySelectorAll('i').forEach(d => { const i = +d.dataset.i; d.className = i === idx ? 'on' : i < idx ? 'done' : ''; }); });
+  document.querySelector('.chap.on')?.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+  $('sec').innerHTML = `<span>Breathing mechanism</span><span class="chip">${esc(st.sec)}</span><span class="stepno">${CHAPS.find(c => c.steps.includes(idx)).steps.indexOf(idx) + 1} / ${CHAPS.find(c => c.steps.includes(idx)).steps.length}</span>`;
+  if (st.view === 'real'){ Object.assign(rLayers, {rib:'solid', cart:'solid', sternum:'solid', eicm:'off', iicm:'off', abd:'off', acc:'off'}); if (realLoaded) styleReal(); setView('real', st.rv); }
+  else if (rLayers.rib === 'solid'){ Object.assign(rLayers, {rib:'glass', cart:'glass', sternum:'glass', eicm:'auto', iicm:'auto', abd:'auto', acc:'auto'}); if (realLoaded) styleReal(); }
+  if (st.view === 'real'){} else if (viewMode !== 'cut') setView('cut', st.cv); else view(st.cv, instant);
+}
+$('prev').onclick = () => go(idx - 1); $('next').onclick = () => go(idx + 1);
+const NOTE = {quiet:'Normal breathing: 12 breaths a minute, 500 mL each. Watch the lungs, the gauges below the chest and the muscles that light up red. Take over with the Breathe slider, or drag the diaphragm.', forced:'Deepest breath in, then the hardest breath out. Watch the pleural pressure go above 0 during the hard breath out. Forceful values are typical examples.', spiro:'A spirometer test. The graph below is labelled with the lung volumes.', stab:'Tap the left chest wall to stab it. Watch air enter the left pleural space, its pressure rise to 0 and the left lung collapse.'};
+document.querySelectorAll('.sb').forEach(b => b.onclick = () => { setMode(b.dataset.m); $('simnote').textContent = NOTE[mode]; hiSet = new Set(); showAcc(mode === 'forced');
+  LBL = mode === 'stab' ? STEPS.find(s => s.mode === 'stab').lbl : DEF_LBL; LORD = {}; setTimeout(() => LORD = {}, 1100); ORD = Object.fromEntries(LBL.map(([k], i) => [k, i])); $('insSlides').classList.toggle('show', mode === 'stab'); $('insJar').classList.remove('show');
+  if (viewMode === 'cut') view(mode === 'stab' ? 'front' : 'front'); else view('frontL'); });
+function setSim(on){ simMode = on; document.body.classList.toggle('simmode', on); $('mLesson').classList.toggle('on', !on); $('mSim').classList.toggle('on', on);
+  if (on) document.querySelector(`.sb[data-m="${mode === 'rest' ? 'quiet' : mode}"]`).click(); else go(idx); }
+$('mLesson').onclick = () => setSim(false); $('mSim').onclick = () => setSim(true);
+
+// ---- tools ----
+const pctx = $('pen').getContext('2d');
+function togglePlay(){ if (MAN.on){ MAN.on = false; playing = false; } playing = !playing; $('tPlay').firstChild.textContent = playing ? 'Pause' : 'Play'; $('tPlay').classList.toggle('on', !playing); $('breathe').classList.toggle('man', MAN.on); }
+function toggleFocus(){ focusOn = !focusOn; $('tFocus').firstChild.textContent = focusOn ? 'Focus: on' : 'Focus: off'; $('tFocus').classList.toggle('on', focusOn); }
+function toggleFront(){ frontStep = !frontStep; $('tFront').firstChild.textContent = frontStep ? 'Front ribs: on' : 'Front ribs: off'; $('tFront').classList.toggle('on', frontStep); }
+$('tFront').onclick = toggleFront; $('tFocus').onclick = toggleFocus; $('tFocus').classList.add('on');
+$('tMenu').onclick = e => { e.stopPropagation(); const m = $('menu'); m.hidden = !m.hidden; $('tMenu').setAttribute('aria-expanded', !m.hidden); $('tMenu').classList.toggle('on', !m.hidden); };
+addEventListener('pointerdown', e => { if (!e.target.closest('#menu, #tMenu')){ $('menu').hidden = true; $('tMenu').classList.remove('on'); $('tMenu').setAttribute('aria-expanded', 'false'); } });
+// ---- Breathe slider: the student controls the lungs ----
+let lastS = {chest:0};
+function grabManual(){ if (!MAN.on){ MAN.on = true; MAN.v = lastS.chest; MAN.f = 0; MAN.p = V2P(MAN.v); if (playing){ playing = false; $('tPlay').firstChild.textContent = 'Play'; $('tPlay').classList.add('on'); } $('breathe').classList.add('man'); } }
+function setP(p){ MAN.p = clamp(p, 0, 1); }
+{ const tr = $('track'); let dragging = false;
+  const at = e => { const r = tr.getBoundingClientRect(); return 1 - (e.clientY - r.top) / r.height; };
+  tr.addEventListener('pointerdown', e => { dragging = true; tr.setPointerCapture(e.pointerId); grabManual(); setP(at(e)); e.preventDefault(); });
+  tr.addEventListener('pointermove', e => { if (dragging) setP(at(e)); });
+  tr.addEventListener('pointerup', () => dragging = false); tr.addEventListener('pointercancel', () => dragging = false);
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); e.stopPropagation(); grabManual(); setP(MAN.p + (e.key === 'ArrowUp' ? .05 : -.05)); } }); }
+$('bAuto').onclick = () => { if (MAN.on) togglePlay(); };
+// ---- drag the diaphragm itself ----
+function diaScreen(){ const r = stage.getBoundingClientRect(), pts = []; for (let x = -11; x <= 11; x += 1){ const side = x > 0 ? 1 : -1; const v = new THREE.Vector3(x, domeY(G, x, side), .3).project(camera); pts.push([(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]); } return pts; }
+function nearDia(e){ if (viewMode !== 'cut' || mode === 'spiro' || !G.top || document.body.classList.contains('pen')) return false; const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, tol = e.pointerType === 'mouse' ? 16 : 30;
+  return diaScreen().some(([px, py]) => Math.hypot(px - x, py - y) < tol); }
+{ let d = null; const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => { if (!nearDia(e)) return; e.stopImmediatePropagation(); controls.enabled = false; grabManual(); d = {y:e.clientY, p:MAN.p, h:stage.getBoundingClientRect().height}; cv.setPointerCapture(e.pointerId); }, {capture:true});
+  cv.addEventListener('pointermove', e => { if (d){ setP(d.p + (e.clientY - d.y) / (d.h * .35)); return; } if (e.pointerType === 'mouse') cv.style.cursor = nearDia(e) ? 'ns-resize' : ''; }, {capture:true});
+  const end = () => { if (d){ d = null; controls.enabled = true; } }; cv.addEventListener('pointerup', end, {capture:true}); cv.addEventListener('pointercancel', end, {capture:true}); }
+// ---- tap to stab ----
+function doStab(){ if (mode === 'stab' && !(simT > stabAt)){ stabAt = simT; $('stabHint').hidden = true; } }
+$('stabHint').onclick = doStab;
+function toggleF(){ showForces = !showForces; $('tF').firstChild.textContent = showForces ? 'Forces: on' : 'Forces: off'; }
+function toggleX(){ X = X === 3 ? 1 : 3; $('tX').firstChild.textContent = X === 3 ? 'Motion: ×3' : 'Motion: real'; }
+function toggleSlow(){ speed = speed === 1 ? .5 : speed === .5 ? .25 : 1; $('tSlow').firstChild.textContent = 'Speed: ' + (speed === 1 ? '1×' : speed === .5 ? '½×' : '¼×'); }
+function togglePen(){ document.body.classList.toggle('pen'); $('tPen').classList.toggle('on'); }
+function clearPen(){ pctx.clearRect(0, 0, $('pen').width, $('pen').height); }
+function toggleLbl(){ showLabels = !showLabels; $('tLbl').firstChild.textContent = showLabels ? 'Labels: on' : 'Labels: off'; }
+function fs(){ try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} }
+$('tPlay').onclick = togglePlay; $('tF').onclick = toggleF; $('tX').onclick = toggleX; $('tSlow').onclick = toggleSlow; $('tPen').onclick = togglePen; $('tClr').onclick = clearPen; $('tLbl').onclick = toggleLbl; $('tFs').onclick = fs;
+$('tRst').onclick = () => simMode ? view(viewMode === 'cut' ? 'front' : 'frontL') : view(viewMode === 'cut' ? STEPS[idx].cv : STEPS[idx].rv);
+let drawing = false;
+$('pen').addEventListener('pointerdown', e => { drawing = true; pctx.beginPath(); const d = devicePixelRatio; pctx.moveTo(e.offsetX * d, e.offsetY * d); });
+$('pen').addEventListener('pointermove', e => { if (!drawing) return; const d = devicePixelRatio; pctx.lineTo(e.offsetX * d, e.offsetY * d); pctx.strokeStyle = '#c62828'; pctx.lineWidth = 5 * d; pctx.lineCap = 'round'; pctx.lineJoin = 'round'; pctx.stroke(); });
+addEventListener('pointerup', () => drawing = false);
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea')) return; const k = e.key.toLowerCase();
+  if (k === 'arrowright' || k === 'pagedown'){ e.preventDefault(); if (!simMode) go(idx + 1); } else if (k === 'arrowleft' || k === 'pageup'){ e.preventDefault(); if (!simMode) go(idx - 1); }
+  else if (k === ' '){ e.preventDefault(); togglePlay(); } else if (k === 'a') toggleF(); else if (k === 'x') toggleX(); else if (k === 's') toggleSlow(); else if (k === 'p') togglePen(); else if (k === 'c') clearPen();
+  else if (k === 'l') toggleLbl(); else if (k === 'o') toggleFocus(); else if (k === 'k') toggleFront(); else if (k === 'r') $('tRst').click(); else if (k === 'f') fs(); else if (k === 'm') setSim(!simMode); else if (k === 'v') setView(viewMode === 'cut' ? 'real' : 'cut'); });
+
+// tap / hover → name of the part
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+const PNAME = {spine:'Vertebral column', aorta:'Aorta', svc:'Superior vena cava', pulm:'Pulmonary artery', liver:'Liver', stomach:'Stomach', parietal:'Parietal pleura', fluid:'Pleural fluid (pleural space)', visceral:'Visceral pleura', lung:'Lung', eicm:'External intercostal muscle', iicm:'Internal intercostal muscle', rib:'Rib', dia:'Diaphragm', medi:'Mediastinum (between the lungs)', heart:'Heart', abdo:'Abdominal organs', abdm:'Abdominal muscles', acc:'Neck muscle (sternocleidomastoid / scalenes)'};
+function nameAt(e){ const r = renderer.domElement.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, camera);
+  const objs = viewMode === 'cut' ? [...Object.values(parts), ...airway.children].filter(m => m.visible) : Object.values(rgroups).flat().filter(m => m.visible && (!m.material.transparent || m.material.opacity > .25));
+  const h = ray.intersectObjects(objs, false)[0]; if (!h) return [null, r]; const o = h.object;
+  if (viewMode === 'cut'){ if (airway.children.includes(o)) return ['Trachea / bronchus', r]; const n = Object.keys(parts).find(k => parts[k] === o) || ''; const b = n.replace(/[RL]\d*$/, '').replace(/\d+$/, ''); const sd = /L\d*$/.test(n) ? ' (left)' : /R\d*$/.test(n) ? ' (right)' : ''; return [(PNAME[b] || b) + sd, r]; }
+  return [o.name.replace(/_/g, ' ').replace(/([a-z])(l|r)$/, (a, c, s) => c + (s === 'l' ? ' (left)' : ' (right)')), r]; }
+renderer.domElement.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const [n, r] = nameAt(e), tip = $('tip'); if (n){ tip.textContent = n; tip.style.display = 'block'; tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 14) + 'px'; } else tip.style.display = 'none'; });
+let downXY = [0, 0]; renderer.domElement.addEventListener('pointerdown', e => downXY = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => { if (Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) > 10) return;
+  if (mode === 'stab' && stabAt === Infinity){ const [n0] = nameAt(e); if (n0 && /left/.test(n0) && !/lung/i.test(n0) || n0 && /\(left\)/.test(n0)) { doStab(); return; } }
+  if (e.pointerType === 'mouse') return; const [n, r] = nameAt(e), tip = $('tip');
+  if (!n){ tip.style.display = 'none'; return; } tip.textContent = n; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX - r.left + 10, r.width - 200) + 'px'; tip.style.top = (e.clientY - r.top - 40) + 'px'; clearTimeout(tip._t); tip._t = setTimeout(() => tip.style.display = 'none', 1800); });
+renderer.domElement.addEventListener('pointerleave', () => $('tip').style.display = 'none');
+
+// =============== start ===============
+ownMaterials();
+{ const setMap = (m, t, bump) => { const a = Array.isArray(m.material) ? m.material[0] : m.material; a.map = t; if (bump){ a.bumpMap = t; a.bumpScale = bump; } a.needsUpdate = true; };
+  setMap(parts.lungR, lungTex(-1), 1.6); setMap(parts.lungL, lungTex(1), 1.6);
+  const fA = fibre(.7), fB = fibre(-.7), fV = fibre(0, 8, .16);
+  for (const [n, m] of Object.entries(parts)){ if (/^eicm/.test(n)) setMap(m, fA); else if (/^iicm/.test(n)) setMap(m, fB); else if (/^(abdm|acc)/.test(n)) setMap(m, fV); else if (/^rib|^spine/.test(n)) setMap(m, boneTex); }
+  const d = Array.isArray(parts.dia.material) ? parts.dia.material[0] : parts.dia.material; d.color.set('#ffffff'); d.map = diaTex; d.needsUpdate = true; parts.dia.userData.base0 = d.color.clone(); }
+$('loading').remove(); resize(); keyHTML(); go(0, true);
+let last = performance.now(), gT = 0;
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing || MAN.on) simT += dt * (MAN.on ? 1 : speed); if (MAN.on) manStep(dt);
+  const s = sample(simT); lastS = s;
+  if (viewMode === 'cut'){ updateCutaway(s, now); moveAir(s, playing || MAN.on ? dt * (MAN.on ? 1 : speed) : 0); } else poseReal(s);
+  if ((playing || MAN.on) && (!hist.length || simT - hist[hist.length - 1][0] > .05)){ hist.push([simT, s.pa, s.pipL, s.pipR, FRC + s.v]); while (hist.length && simT - hist[0][0] > HIST) hist.shift(); }
+  gauges(s); gT += dt; if (gT > .08){ gT = 0; monitor(s); drawGraph(); if ($('insJar').classList.contains('show')) jarSVG(s); }
+  if ($('insSlides').classList.contains('show')) slidesSVG(now);
+  if (anim) anim(now); controls.update(); renderer.render(scene, camera); drawLabels(s);
+});
+controls.addEventListener('start', () => { anim = null; });
+}
+</script>
+</body>
+</html>
