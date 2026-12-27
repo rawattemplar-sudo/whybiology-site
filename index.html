@@ -42,7 +42,7 @@ header .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:
 .logo .q{width:36px;height:36px;border-radius:50%;background:#fff6e4;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--red)}
 .logo .pill{background:var(--ink);border-radius:999px;padding:5px 13px;font-weight:800;font-size:15px;letter-spacing:.02em;color:#fff6e4}.logo .pill i{font-style:normal;color:var(--mus)}
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:9px}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 8px;border-radius:9px}
 nav a:hover{background:#fbefc4}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:17px;border:2.5px solid var(--ink);border-radius:12px;padding:12px 18px;min-height:48px;background:var(--card);box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
@@ -118,7 +118,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="WhyBiology home"><span class="q">?</span><span class="pill">WHY<i>BIOLOGY</i></span></a>
-    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#chapters">Chapters</a><a href="#notes">Notes</a><a href="#tools">3D Skeleton</a><a href="#brain">3D Brain</a><a href="#breathing">3D Breathing</a><a href="#shorts">Shorts</a></nav>
+    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#chapters">Chapters</a><a href="#notes">Notes</a><a href="#tools">3D Skeleton</a><a href="#brain">3D Brain</a><a href="#breathing">3D Breathing</a><a href="#brawl">Game</a><a href="#shorts">Shorts</a></nav>
     <a class="btn red sm" href="scan/">Scan a page</a>
   </div>
 </header>
@@ -278,7 +278,24 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   </section>
 
 
-  <section class="band" id="shorts">
+  <section class="band" id="brawl">
+    <div class="wrap tool">
+      <div>
+        <span class="tag">Free 3D game · New</span>
+        <h2>Bio Brawl</h2>
+        <p class="lead" style="margin-bottom:18px">A 3D fighting game where the biology is the weapon.</p>
+        <ul class="ticks">
+          <li>Five fighters: Akshat Sir, a killer T cell, a motor neuron and two cancer cells, each with a power from NCERT</li>
+          <li>Quiz Clash: 133 questions from Class 11 and 12, and the ones you miss come back</li>
+          <li>Play the computer, a friend beside you, or a friend online with a room code</li>
+        </ul>
+        <a class="btn mus" href="brawl/">Play Bio Brawl →</a>
+      </div>
+      <a class="frame" href="brawl/" aria-label="Play Bio Brawl"><img src="brawl/preview.webp" width="1280" height="720" loading="lazy" alt="Bio Brawl title screen: Akshat Sir with a killer T cell, a motor neuron and two cancer cells in a 3D classroom"></a>
+    </div>
+  </section>
+
+  <section id="shorts">
     <div class="wrap">
       <span class="tag">YouTube Shorts</span>
       <h2>One idea per Short.</h2>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/brawl/">
+<title>Bio Brawl: the WhyBiology fighting game</title>
+<meta name="description" content="Bio Brawl: a free 3D fighting game for Class 11 and 12 biology. Fight as Akshat Sir, a killer T cell, a motor neuron or a cancer cell, answer NCERT questions for power-ups, and play a friend online.">
+<link rel="canonical" href="https://whybiology.in/brawl/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:title" content="Bio Brawl">
+<meta property="og:description" content="Bio Brawl: a free 3D fighting game for Class 11 and 12 biology. Fight as Akshat Sir, a killer T cell, a motor neuron or a cancer cell, answer NCERT questions for power-ups, and play a friend online.">
+<meta property="og:url" content="https://whybiology.in/brawl/">
+<meta property="og:image" content="https://whybiology.in/brawl/preview.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="style.css?v=985e88e4d3">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="Fight view"></canvas>
+<div id="fx" aria-hidden="true"></div>
+<div id="fps" aria-hidden="true" hidden></div>
+<div id="hud" hidden>
+  <div class="side p0"><img id="face0" alt=""><div class="bars"><b id="name0"></b><div class="hp"><i id="lag0"></i><i id="hp0"></i></div><div class="row"><span class="atp"><i id="atp0"></i><em>ATP</em></span><span class="wins" id="wins0"></span><span class="boost" id="boost0"></span><span class="boost pow" id="pow0"></span></div></div></div>
+  <div id="clock">60</div>
+  <div class="side p1"><img id="face1" alt=""><div class="bars"><b id="name1"></b><div class="hp"><i id="lag1"></i><i id="hp1"></i></div><div class="row"><span class="atp"><i id="atp1"></i><em>ATP</em></span><span class="wins" id="wins1"></span><span class="boost" id="boost1"></span><span class="boost pow" id="pow1"></span></div></div></div>
+  <button id="pauseBtn" aria-label="Pause">II</button>
+  <div class="combo c0" id="combo0"></div><div class="combo c1" id="combo1"></div>
+  <div class="named c0" id="named0"></div><div class="named c1" id="named1"></div>
+  <div id="readout" hidden></div>
+</div>
+<div id="cutin" hidden><img id="cutImg" alt=""><p id="cutText"></p></div>
+<div id="net" hidden></div>
+<div id="call" aria-live="polite"></div>
+<aside id="train" hidden></aside>
+<div id="pads"></div>
+<main id="ui"><section id="load"><h1>Bio Brawl</h1><p id="loadText">Starting</p><div class="hp"><i id="loadBar" style="width:4%"></i></div></section></main>
+<script src="js/site.js?v=985e88e4d3"></script>
+<script src="vendor/three.bundle.js?v=985e88e4d3"></script>
+<script src="js/config.js?v=985e88e4d3"></script>
+<script src="js/questions.js?v=985e88e4d3"></script>
+<script src="js/progress.js?v=985e88e4d3"></script>
+<script src="js/body.js?v=985e88e4d3"></script>
+<script src="js/fighters.js?v=985e88e4d3"></script>
+<script src="js/anim.js?v=985e88e4d3"></script>
+<script src="js/moves.js?v=985e88e4d3"></script>
+<script src="js/fight.js?v=985e88e4d3"></script>
+<script src="js/ai.js?v=985e88e4d3"></script>
+<script src="js/stage.js?v=985e88e4d3"></script>
+<script src="js/gfx.js?v=985e88e4d3"></script>
+<script src="js/props.js?v=985e88e4d3"></script>
+<script src="js/audio.js?v=985e88e4d3"></script>
+<script src="js/net.js?v=985e88e4d3"></script>
+<script src="js/main.js?v=985e88e4d3"></script>
+</body>
+</html>
